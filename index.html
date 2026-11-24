@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas Muscular — Biblioteca de Exercícios</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 0 16 8 8 16 0 8Z%22 fill=%22%23e0364f%22/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      const t = localStorage.getItem('am.tema') || 'sistema';
+      const escuro = t === 'escuro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+    })();
+  </script>
+</head>
+<body>
+  <aside class="lateral" aria-label="Navegação principal">
+    <a href="#/" class="logo" title="Início"><span>◆</span></a>
+    <nav>
+      <a href="#/" data-rota="inicio"><i>🧍</i><span>Mapa</span></a>
+      <a href="#/exercicios" data-rota="exercicios"><i>📚</i><span>Exercícios</span></a>
+      <a href="#/gerador" data-rota="gerador"><i>⚡</i><span>Gerador</span></a>
+      <a href="#/treinar" data-rota="treinar"><i>▶️</i><span>Treinar</span></a>
+      <a href="#/planos" data-rota="planos"><i>📅</i><span>Planos</span></a>
+      <a href="#/progresso" data-rota="progresso"><i>📈</i><span>Progresso</span></a>
+      <a href="#/treinos" data-rota="treinos"><i>🗂️</i><span>Meus treinos</span></a>
+      <a href="#/favoritos" data-rota="favoritos"><i>★</i><span>Favoritos</span></a>
+      <a href="#/sobre" data-rota="sobre"><i>ℹ️</i><span>Sobre</span></a>
+    </nav>
+  </aside>
+
+  <div class="principal">
+    <header class="topo">
+      <a href="#/" class="marca">Atlas<b>Muscular</b></a>
+      <a href="#/gerador" class="btn btn-primario topo-gerador">⚡ Gerar treino</a>
+      <div class="busca">
+        <input id="busca" type="search" placeholder="Buscar exercício ou músculo…" autocomplete="off" aria-label="Buscar">
+        <div id="busca-resultados" class="busca-resultados" hidden></div>
+      </div>
+      <div class="seletor-modelo" role="group" aria-label="Modelo">
+        <button data-modelo="m" title="Modelo masculino">♂</button>
+        <button data-modelo="f" title="Modelo feminino">♀</button>
+      </div>
+      <button id="tema" class="btn-icone" title="Tema"></button>
+      <a id="conta-btn" class="conta-btn" href="#/conta" title="Conta">👤</a>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer class="rodape">
+      <span>Atlas Muscular · projeto de estudo. Consulte um profissional antes de iniciar um treino.</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="body.js"></script>
+  <script src="planos.js"></script>
+  <script src="videos-data.js" onerror="window.VIDEOS_PRONTOS = {}"></script>
+  <script src="extras.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="sync.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
