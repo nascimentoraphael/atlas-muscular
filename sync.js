@@ -1,7 +1,7 @@
 // Conta e sincronização na nuvem (Supabase) do Atlas Muscular.
 (function () {
   const CFG = window.ATLAS_CONFIG || {};
-  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil'];
+  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes'];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = () => document.getElementById('app');
@@ -24,8 +24,28 @@
   const salvarMeta = m => origSet.call(localStorage, 'am.sync', JSON.stringify(m));
 
   // Detecta qualquer alteração nos dados sincronizados, venha de onde vier
-  Storage.prototype.setItem = function (k, v) { origSet.call(this, k, v); if (this === localStorage && CHAVES.includes(k)) marcarAlterado(); };
-  Storage.prototype.removeItem = function (k) { origRem.call(this, k); if (this === localStorage && CHAVES.includes(k)) marcarAlterado(); };
+  Storage.prototype.setItem = function (k, v) {
+    const vigiar = this === localStorage && CHAVES.includes(k);
+    const antes = vigiar ? this.getItem(k) : null;
+    origSet.call(this, k, v);
+    if (vigiar && antes !== String(v)) marcarAlterado();
+  };
+  Storage.prototype.removeItem = function (k) {
+    const vigiar = this === localStorage && CHAVES.includes(k) && this.getItem(k) !== null;
+    origRem.call(this, k);
+    if (vigiar) marcarAlterado();
+  };
+  // O servidor devolve "…+00:00" e o navegador gera "…Z": compara como instante, nunca como texto
+  const mesmoInstante = (a, b) => !!a && !!b && Date.parse(a) === Date.parse(b);
+
+  // Trava contra recarregamento em loop: no máximo 2 recargas da sincronização a cada 60 s
+  function recarregar() {
+    const agora = Date.now();
+    const r = (parse(sessionStorage.getItem('am.syncRecargas')) || []).filter(t => agora - t < 60000);
+    if (r.length >= 2) { console.warn('[sync] recarga bloqueada para evitar loop'); window.AM?.render?.(); return; }
+    r.push(agora); sessionStorage.setItem('am.syncRecargas', JSON.stringify(r));
+    location.reload();
+  }
 
   function marcarAlterado() {
     if (aplicando) return;
@@ -95,6 +115,8 @@
       'am.gerador': l['am.gerador'] ?? r['am.gerador'] ?? null,
       'am.modelo': l['am.modelo'] ?? r['am.modelo'] ?? null,
       'am.perfil': { ...(r['am.perfil'] || {}), ...(l['am.perfil'] || {}) },
+      'am.ia': l['am.ia'] ?? r['am.ia'] ?? null,
+      'am.iaOpcoes': l['am.iaOpcoes'] ?? r['am.iaOpcoes'] ?? null,
     };
   }
 
@@ -105,11 +127,13 @@
     if (!navigator.onLine) return definirStatus('offline');
     enviando = true; definirStatus('sincronizando');
     const inicio = Date.now(), agora = new Date().toISOString();
-    const { error } = await sb.from('dados_usuario').upsert({ user_id: usuario.id, dados: coletar(), atualizado_em: agora });
+    const { data: gravado, error } = await sb.from('dados_usuario')
+      .upsert({ user_id: usuario.id, dados: coletar(), atualizado_em: agora })
+      .select('atualizado_em').maybeSingle();
     enviando = false;
     if (error) return definirStatus('erro', error.message);
     const m = meta();
-    salvarMeta({ ...m, usuario: usuario.id, remotoEm: agora, ultimoSync: inicio });
+    salvarMeta({ ...m, usuario: usuario.id, remotoEm: gravado?.atualizado_em || agora, ultimoSync: inicio });
     definirStatus((m.alteradoEm || 0) > inicio ? 'pendente' : 'ok');
     if ((m.alteradoEm || 0) > inicio) agendarEnvio();
   }
@@ -129,21 +153,21 @@
     if (m.usuario && m.usuario !== usuario.id && temDadosLocais) {
       const trocar = confirm('Este aparelho tem dados de outra conta. Substituir pelos dados da conta que acabou de entrar?\n\n(Cancelar mantém os dados atuais sem sincronizar.)');
       if (!trocar) { await sb.auth.signOut(); return; }
-      if (data) { aplicar(data.dados, data.atualizado_em); location.reload(); }
-      else { CHAVES.forEach(k => origRem.call(localStorage, k)); salvarMeta({ usuario: usuario.id }); await enviar(); location.reload(); }
+      if (data) { aplicar(data.dados, data.atualizado_em); recarregar(); }
+      else { CHAVES.forEach(k => origRem.call(localStorage, k)); salvarMeta({ usuario: usuario.id }); await enviar(); recarregar(); }
       return;
     }
     if (!data) { await enviar(); return; } // primeira vez nesta conta: sobe o que já existe no aparelho
 
-    const remotoNovo = data.atualizado_em !== m.remotoEm;
+    const remotoNovo = !mesmoInstante(data.atualizado_em, m.remotoEm);
     const localMudou = (m.alteradoEm || 0) > (m.ultimoSync || 0) || (!m.usuario && temDadosLocais);
     if (!remotoNovo && !localMudou) return definirStatus('ok');
     if (!remotoNovo) return enviar();
-    if (!localMudou) { aplicar(data.dados, data.atualizado_em); location.reload(); return; }
+    if (!localMudou) { aplicar(data.dados, data.atualizado_em); recarregar(); return; }
     // Os dois lados mudaram: junta tudo e sobe o resultado
     aplicar(mesclar(coletar(), data.dados), data.atualizado_em);
     await enviar();
-    location.reload();
+    recarregar();
   }
 
   // ---------- Sessão ----------
@@ -157,8 +181,9 @@
       if (u.searchParams.has('code')) { u.searchParams.delete('code'); history.replaceState(null, '', u); }
       setTimeout(() => {
         definirStatus(usuario ? 'ok' : 'desligado');
-        if (usuario && usuario.id !== antes) puxar();
+        if (usuario && usuario.id !== antes && Date.now() - ultimaPuxada > 3000) puxar();
         if (location.hash.startsWith('#/conta')) paginaConta();
+        else if (location.hash.startsWith('#/ia')) window.EXTRA.rotas.ia?.();
       }, 0);
     });
     document.addEventListener('visibilitychange', () => {
@@ -314,7 +339,7 @@
   }
 
   window.EXTRA.rotas.conta = paginaConta;
-  window.SYNC = { configurado, mesclar, get usuario() { return usuario; } };
+  window.SYNC = { configurado, mesclar, sb, get usuario() { return usuario; } };
   document.addEventListener('DOMContentLoaded', () => definirStatus(status.tipo));
   if (document.readyState !== 'loading') setTimeout(() => definirStatus(status.tipo), 0);
 })();

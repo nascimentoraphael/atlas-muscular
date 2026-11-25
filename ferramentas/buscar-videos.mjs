@@ -105,7 +105,22 @@ const BUSCA = {
   'alongamento-de-quadriceps-em-pe': 'alongamento de quadríceps em pé',
   'borboleta-alongamento': 'alongamento borboleta adutores sentado',
   'mergulho-no-banco': 'tríceps mergulho no banco',
+  'hundred': 'hundred pilates exercício abdominal cem',
+  'slam-com-bola-medicinal': 'medicine ball slam arremessar bola medicinal no chão',
+  'kettlebell-gorilla-row': 'gorilla row kettlebell remada',
+  'arremesso-de-bola-medicinal-no-peito': 'chest pass arremesso de peito bola medicinal',
+  'pinca-com-anilhas': 'plate pinch pegada em pinça anilhas antebraço',
+  'paralelas': 'mergulho nas paralelas dips tríceps',
+  'rosca-no-cabo': 'rosca bíceps na polia baixa barra',
+  'hiperextensao-lombar': 'hiperextensão lombar banco romano',
+  'caminhada-do-fazendeiro': 'farmer walk caminhada do fazendeiro',
+  'kettlebell-press': 'kettlebell press desenvolvimento unilateral',
+  'suspensao-na-barra': 'dead hang suspensão passiva na barra fixa',
+  'rosca-biceps-no-trx': 'rosca bíceps no TRX suspensão',
+  'agachamento-com-peso-corporal': 'agachamento livre sem peso air squat',
 };
+// Abaixo desta nota o vídeo costuma ser de outro exercício: não vai para o site e é buscado de novo uma vez
+const NOTA_MINIMA = 30;
 async function buscar(ex, genero) {
   const base = BUSCA[ex.id] || ex.nome;
   const q = genero === 'f' ? `${base} execução correta mulher` : `${base} execução correta`;
@@ -134,7 +149,10 @@ async function buscar(ex, genero) {
 
 function gerarSaida() {
   const dados = {};
-  for (const [k, v] of Object.entries(estado)) dados[k] = v.itens.map(({ id, titulo, canal, dur }) => ({ id, titulo, canal, dur }));
+  for (const [k, v] of Object.entries(estado)) {
+    const bons = v.itens.filter(x => (x.nota ?? 100) >= NOTA_MINIMA);
+    if (bons.length) dados[k] = bons.map(({ id, titulo, canal, dur }) => ({ id, titulo, canal, dur }));
+  }
   fs.writeFileSync(SAIDA, `// Gerado por ferramentas/buscar-videos.mjs em ${new Date().toISOString()}. Não edite à mão.\nwindow.VIDEOS_PRONTOS = ${JSON.stringify(dados)};\n`);
 }
 
@@ -164,13 +182,20 @@ if (args.includes('--reavaliar')) {
 }
 
 let feitas = 0, pulos = 0;
-const pendentes = ordem.flatMap(ex => ['m', 'f'].map(g => [ex, g])).filter(([ex, g]) => refazer.has(ex.id) || !estado[`${ex.id}|${g}`]);
+const fraco = k => estado[k] && !estado[k].refeito && (estado[k].itens[0]?.nota ?? 100) < NOTA_MINIMA;
+const pendentes = ordem.flatMap(ex => ['m', 'f'].map(g => [ex, g]))
+  .filter(([ex, g]) => refazer.has(ex.id) || !estado[`${ex.id}|${g}`])
+  .concat(ordem.flatMap(ex => ['m', 'f'].map(g => [ex, g])).filter(([ex, g]) => fraco(`${ex.id}|${g}`)));
 console.log(`Pendentes: ${pendentes.length} de ${EXERCICIOS.length * 2}`);
 try {
   for (const [ex, g] of pendentes) {
     if (feitas >= limite) break;
     const itens = await buscar(ex, g);
-    if (itens.length) estado[`${ex.id}|${g}`] = { ts: Date.now(), itens };
+    const k = `${ex.id}|${g}`, eraFraco = fraco(k);
+    if (eraFraco) { // junta os antigos com os novos e fica com os melhores
+      const vistos = new Map([...estado[k].itens, ...itens].map(v => [v.id, v]));
+      estado[k] = { ts: Date.now(), refeito: true, itens: ordenar([...vistos.values()], ex, g).slice(0, 8) };
+    } else if (itens.length) estado[k] = { ts: Date.now(), itens };
     feitas++;
     fs.writeFileSync(ESTADO, JSON.stringify(estado, null, 1));
     const top = itens[0];

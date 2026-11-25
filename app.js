@@ -138,7 +138,26 @@
   // ---------- Páginas ----------
   function paginaInicio() {
     const contar = m => filtrar(EXERCICIOS).filter(e => e.musculo === m).length;
+    const nVideos = new Set(Object.keys(window.VIDEOS_PRONTOS || {}).map(k => k.split('|')[0])).size;
+    const nTreinos = ler('am.historico', []).length;
     app.innerHTML = `
+      <section class="hero">
+        <div class="hero-txt">
+          <span class="selo">Biblioteca de exercícios</span>
+          <h1>Escolha um músculo.<br><span>Treine com método.</span></h1>
+          <p>${EXERCICIOS.length} exercícios com passo a passo e vídeo, gerador de treinos, planos prontos e um treinador com IA que monta tudo para você.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-primario btn-grande" href="#/ia">✨ Montar treino com IA</a>
+            <a class="btn btn-grande btn-vidro" href="#/exercicios">📚 Ver exercícios</a>
+          </div>
+        </div>
+        <div class="hero-nums">
+          <div><b>${EXERCICIOS.length}</b><span>exercícios</span></div>
+          <div><b>${Object.keys(MUSCULOS).length}</b><span>grupos musculares</span></div>
+          <div><b>${nVideos || '—'}</b><span>com vídeo</span></div>
+          <div><b>${nTreinos}</b><span>treinos seus</span></div>
+        </div>
+      </section>
       <div class="home">
         <section class="mapa">
           <div class="mapa-corpos">
@@ -533,6 +552,7 @@
         <li>Mapa corporal interativo (frente e costas), com modelo masculino e feminino.</li>
         <li>Filtros por equipamento e dificuldade, que ficam salvos no navegador.</li>
         <li>Página de cada exercício com passo a passo, dicas e músculos trabalhados.</li>
+        <li>Treino com IA: descreva o que quer e a IA monta treinos e planos usando só exercícios do Atlas.</li>
         <li>Gerador de treino por objetivo, nível, duração e equipamento disponível.</li>
         <li>Registro de treinos com séries, cargas, cronômetro de descanso e recordes pessoais.</li>
         <li>Progresso com gráficos semanais, mapa de calor muscular e evolução por exercício.</li>
@@ -592,7 +612,7 @@
   // ---------- Roteador ----------
   function render() {
     const [, rota = '', param] = (location.hash.replace(/^#/, '') || '/').split('/');
-    const mapaRota = { '': 'inicio', musculo: 'inicio', exercicio: 'exercicios', exercicios: 'exercicios', gerador: 'gerador', treinos: 'treinos', favoritos: 'favoritos', sobre: 'sobre', config: 'sobre', conta: 'conta', treinar: 'treinar', progresso: 'progresso', historico: 'progresso', planos: 'planos' };
+    const mapaRota = { '': 'inicio', musculo: 'inicio', exercicio: 'exercicios', exercicios: 'exercicios', gerador: 'gerador', treinos: 'treinos', favoritos: 'favoritos', sobre: 'sobre', config: 'sobre', conta: 'conta', treinar: 'treinar', progresso: 'progresso', historico: 'progresso', planos: 'planos', ia: 'ia' };
     $$('.lateral nav a').forEach(a => a.classList.toggle('ativo', a.dataset.rota === mapaRota[rota]));
     const p = param && decodeURIComponent(param);
     switch (rota) {
