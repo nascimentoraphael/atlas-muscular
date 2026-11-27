@@ -1,5 +1,6 @@
-// Atlas Muscular: gera treinos com IA (Claude) a partir do catálogo de exercícios do site.
-// Segredo necessário: ANTHROPIC_API_KEY (Supabase → Edge Functions → Secrets).
+// Atlas Muscular: gera treinos com IA a partir do catálogo de exercícios do site.
+// Segredos (Supabase → Edge Functions → Secrets): OPENAI_API_KEY (usa a OpenAI; modelo opcional em OPENAI_MODEL)
+// ou ANTHROPIC_API_KEY (usa o Claude). Se as duas existirem, a OpenAI tem prioridade.
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { CATALOGO, EQUIPAMENTOS, IDS, MUSCULOS } from "./catalogo.ts";
@@ -71,6 +72,63 @@ const limpa = (v: unknown, max = 400) => String(v ?? "").slice(0, max);
 const lista = (v: unknown, validos: Record<string, string>) =>
   (Array.isArray(v) ? v : []).filter((x) => typeof x === "string" && x in validos);
 
+type Resultado = { texto: string } | { erro: string; status: number };
+const GRANDE = { erro: "O treino ficou grande demais. Peça menos dias ou menos exercícios.", status: 422 };
+const RECUSA = { erro: "A IA não pôde montar esse treino. Reformule o pedido.", status: 422 };
+
+async function viaOpenAI(chave: string, pedido: string): Promise<Resultado> {
+  const modelo = Deno.env.get("OPENAI_MODEL") || "gpt-5-mini";
+  const raciocinio = /^(gpt-5|o\d)/.test(modelo);
+  let res: Response;
+  try {
+    res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${chave}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: modelo,
+        ...(raciocinio ? { reasoning_effort: "low", max_completion_tokens: 16000 } : { max_tokens: 8000 }),
+        response_format: { type: "json_schema", json_schema: { name: "treino", strict: true, schema: SCHEMA } },
+        messages: [{ role: "system", content: SYSTEM }, { role: "user", content: pedido }],
+      }),
+    });
+  } catch {
+    return { erro: "Não foi possível falar com a IA.", status: 502 };
+  }
+  const corpo = await res.json().catch(() => ({}));
+  if (res.status === 429) return { erro: "A IA está ocupada ou sem créditos. Tente em alguns segundos.", status: 429 };
+  if (!res.ok) {
+    console.error("OpenAI", res.status, corpo?.error?.message);
+    return { erro: `Erro da IA (${res.status}).`, status: 502 };
+  }
+  const escolha = corpo.choices?.[0];
+  if (escolha?.message?.refusal) return RECUSA;
+  if (escolha?.finish_reason === "length") return GRANDE;
+  return { texto: escolha?.message?.content ?? "" };
+}
+
+async function viaClaude(chave: string, pedido: string): Promise<Resultado> {
+  const client = new Anthropic({ apiKey: chave });
+  let r;
+  try {
+    r = await client.beta.messages.create({
+      model: "claude-opus-5-5",
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+      system: SYSTEM,
+      messages: [{ role: "user", content: pedido }],
+    });
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError) return { erro: "A IA está ocupada. Tente em alguns segundos.", status: 429 };
+    if (e instanceof Anthropic.APIError) return { erro: `Erro da IA (${e.status}).`, status: 502 };
+    return { erro: "Não foi possível falar com a IA.", status: 502 };
+  }
+  if (r.stop_reason === "refusal") return RECUSA;
+  if (r.stop_reason === "max_tokens") return GRANDE;
+  return { texto: r.content.filter((c) => c.type === "text").map((c) => (c as { text: string }).text).join("") };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ erro: "Use POST." }, 405);
@@ -81,8 +139,9 @@ Deno.serve(async (req) => {
   const { data: u } = await admin.auth.getUser(auth.replace(/^Bearer\s+/i, ""));
   if (!u?.user) return json({ erro: "Entre na sua conta para usar o treino com IA." }, 401);
 
+  const chaveOpenAI = Deno.env.get("OPENAI_API_KEY");
   const chave = Deno.env.get("ANTHROPIC_API_KEY");
-  if (!chave) return json({ erro: "A IA ainda não foi configurada (falta ANTHROPIC_API_KEY no Supabase)." }, 503);
+  if (!chaveOpenAI && !chave) return json({ erro: "A IA ainda não foi configurada (falta OPENAI_API_KEY ou ANTHROPIC_API_KEY no Supabase)." }, 503);
 
   // 2) Limite diário por pessoa
   const desde = new Date(Date.now() - 864e5).toISOString();
@@ -108,28 +167,11 @@ Deno.serve(async (req) => {
     `Pedido da pessoa, com suas palavras: ${limpa(b.texto, 1200) || "(nenhum detalhe extra)"}`,
   ].join("\n");
 
-  // 4) Claude
-  const client = new Anthropic({ apiKey: chave });
-  let r;
-  try {
-    r = await client.beta.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-      system: SYSTEM,
-      messages: [{ role: "user", content: pedido }],
-    });
-  } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return json({ erro: "A IA está ocupada. Tente em alguns segundos." }, 429);
-    if (e instanceof Anthropic.APIError) return json({ erro: `Erro da IA (${e.status}).` }, 502);
-    return json({ erro: "Não foi possível falar com a IA." }, 502);
-  }
-  if (r.stop_reason === "refusal") return json({ erro: "A IA não pôde montar esse treino. Reformule o pedido." }, 422);
-  if (r.stop_reason === "max_tokens") return json({ erro: "O treino ficou grande demais. Peça menos dias ou menos exercícios." }, 422);
+  // 4) IA
+  const r = chaveOpenAI ? await viaOpenAI(chaveOpenAI, pedido) : await viaClaude(chave!, pedido);
+  if ("erro" in r) return json({ erro: r.erro }, r.status);
+  const texto = r.texto;
 
-  const texto = r.content.filter((c) => c.type === "text").map((c) => (c as { text: string }).text).join("");
   let treino;
   try { treino = JSON.parse(texto); } catch { return json({ erro: "Resposta da IA veio incompleta. Tente de novo." }, 502); }
   for (const d of treino.dias ?? []) d.itens = (d.itens ?? []).filter((it: { id: string }) => IDS.has(it.id));
