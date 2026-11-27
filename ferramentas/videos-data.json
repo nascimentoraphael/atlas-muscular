@@ -4907,14 +4907,15 @@
   ]
  },
  "alongamento-de-posteriores-sentado|f": {
-  "ts": 1795621851894,
+  "ts": 1795778033042,
+  "refeito": true,
   "itens": [
    {
     "id": "d55z6suktuo",
     "titulo": "5 Exercícios de MOBILIDADE DE QUADRIL ! #exerciciofisico #tutorial #dicas #pilates #pilatesbrasil",
     "canal": "Thayna Vonder",
     "dur": 38,
-    "views": 340320,
+    "views": 341940,
     "nota": 7.8,
     "fem": false
    },
@@ -4923,7 +4924,7 @@
     "titulo": "Músculos rotadores externos de quadril: localização e fortalecimento #cinesioterapia #exercícios",
     "canal": "Além da Cinesioterapia",
     "dur": 16,
-    "views": 698546,
+    "views": 700815,
     "nota": 6.6,
     "fem": false
    },
@@ -4941,7 +4942,7 @@
     "titulo": "Tonifique a parte posterior da coxa - Seja em casa ou na academia",
     "canal": "Secafit - App para você treinar e emagrecer",
     "dur": 5,
-    "views": 945500,
+    "views": 947847,
     "nota": -25.1,
     "fem": false
    },
@@ -4950,7 +4951,7 @@
     "titulo": "CADEIRA FLEXORA DO JEITO CERTO: Evite lesões e maximize o resultado nos posteriores!",
     "canal": "Hosaka Personal",
     "dur": 11,
-    "views": 247741,
+    "views": 248360,
     "nota": -25.8,
     "fem": false
    },
@@ -4959,8 +4960,17 @@
     "titulo": "Técnica correta cadeira extensora",
     "canal": "Juarez Trancoso",
     "dur": 5,
-    "views": 718355,
+    "views": 722295,
     "nota": -31.4,
+    "fem": false
+   },
+   {
+    "id": "c4SMuGBjTzY",
+    "titulo": "CADEIRA EXTENSORA x CADEIRA FLEXORA",
+    "canal": "Vane Fit",
+    "dur": 11,
+    "views": 292684,
+    "nota": -50.3,
     "fem": false
    }
   ]
@@ -5116,14 +5126,15 @@
   ]
  },
  "pike-push-up|f": {
-  "ts": 1795621853260,
+  "ts": 1795778033378,
+  "refeito": true,
   "itens": [
    {
     "id": "FyhRWcdJbAo",
     "titulo": "Como fazer a sua primeira flexão 💪🏼 #força #flexão #calistenia",
     "canal": "Zeka Ramos",
     "dur": 46,
-    "views": 1718318,
+    "views": 1720114,
     "nota": 17,
     "fem": false
    },
@@ -5134,6 +5145,15 @@
     "dur": 28,
     "views": 513197,
     "nota": 14.3,
+    "fem": false
+   },
+   {
+    "id": "j7sixDdwarQ",
+    "titulo": "Movimento é vida ✅ #calistenia #treino #fitnesslifestyle",
+    "canal": "Floripa Calistenia",
+    "dur": 27,
+    "views": 282983,
+    "nota": 13.6,
     "fem": false
    },
    {
@@ -5155,27 +5175,37 @@
     "fem": false
    },
    {
+    "id": "PY2zqP7D80Q",
+    "titulo": "FLEXÃO DIAMANTE 💎 COMO FAZER CORRETAMENTE? #academia #musculação #treino #maromba #fit #calistenia",
+    "canal": "Personal Trainer Fabio Lima",
+    "dur": 7,
+    "views": 148750,
+    "nota": -37.1,
+    "fem": false
+   },
+   {
     "id": "IED65msJZU4",
     "titulo": "Flexão no solo, apoio no solo, flexão de braço",
     "canal": "Cleibsys Mendes",
     "dur": 9,
-    "views": 1470863,
+    "views": 1475470,
     "nota": -41,
     "fem": false
    },
    {
-    "id": "yMjNpLqQ8Wk",
-    "titulo": "Flexão de  braço inclinada #dicasdetreino #personaltrainer #blfitness #academia #hashtags #fitness",
-    "canal": "BL FITNESS",
-    "dur": 6,
-    "views": 20449,
-    "nota": -45.2,
+    "id": "Gc7KJHMiNQ0",
+    "titulo": "TREINO DE PERNAS COMPLETO #musculação #academia #workout #training #fit #ilustracaofitness #treino",
+    "canal": "Nilfitreinador ",
+    "dur": 8,
+    "views": 2300230,
+    "nota": -43,
     "fem": false
    }
   ]
  },
  "rosca-martelo|f": {
-  "ts": 1795621853695,
+  "ts": 1795778033745,
+  "refeito": true,
   "itens": [
    {
     "id": "Jow6Kh5PjAA",
@@ -5191,7 +5221,7 @@
     "titulo": "Rosca martelo simultânea",
     "canal": "oseutreino",
     "dur": 6,
-    "views": 8761,
+    "views": 8783,
     "nota": 34.9,
     "fem": false
    },
@@ -5200,7 +5230,7 @@
     "titulo": "ROSCA MARTELO HALTER",
     "canal": "Marcus Menezes Personal Trainer",
     "dur": 12,
-    "views": 1119048,
+    "views": 1126167,
     "nota": 12,
     "fem": false
    },
@@ -5209,7 +5239,7 @@
     "titulo": "ROSCA MARTELO POLIA CORDA",
     "canal": "Marcus Menezes Personal Trainer",
     "dur": 12,
-    "views": 800103,
+    "views": 804640,
     "nota": 3.8,
     "fem": false
    },
@@ -5218,7 +5248,7 @@
     "titulo": "Rosca Martelo Sentado",
     "canal": "Ricardo Cipolli",
     "dur": 6,
-    "views": 169356,
+    "views": 169961,
     "nota": -1.9,
     "fem": false
    },
@@ -6150,7 +6180,8 @@
   ]
  },
  "arremesso-de-bola-medicinal-no-peito|m": {
-  "ts": 1795621859993,
+  "ts": 1795778034020,
+  "refeito": true,
   "itens": [
    {
     "id": "ogYNywWMX-E",
@@ -6184,7 +6215,7 @@
     "titulo": "Med Ball Chest Pass",
     "canal": "CresseyPerf",
     "dur": 18,
-    "views": 127642,
+    "views": 128489,
     "nota": 12.8,
     "fem": false
    },
@@ -6227,7 +6258,8 @@
   ]
  },
  "arremesso-de-bola-medicinal-no-peito|f": {
-  "ts": 1795621860260,
+  "ts": 1795778034178,
+  "refeito": true,
   "itens": [
    {
     "id": "zSzb0q7ROeE",
@@ -7098,8 +7130,27 @@
   ]
  },
  "rosca-no-cabo|f": {
-  "ts": 1795621865735,
+  "ts": 1795778034562,
+  "refeito": true,
   "itens": [
+   {
+    "id": "yoACjFMTgsM",
+    "titulo": "COMO FAZER ROSCA BÍCEPS NA POLIA",
+    "canal": "Juliana Kisner | Personal Trainer",
+    "dur": 59,
+    "views": 34623,
+    "nota": 45.3,
+    "fem": true
+   },
+   {
+    "id": "wcpCGLuXFfU",
+    "titulo": "FAÇA O TRÍCEPS FRANCÊS NO CABO DO JEITO CERTO!",
+    "canal": "Hosaka Personal",
+    "dur": 17,
+    "views": 255803,
+    "nota": 37.5,
+    "fem": false
+   },
    {
     "id": "ej70jhGdow4",
     "titulo": "Como Fazer Face Pull (Macete para Nunca Mais Esquecer a Execução)",
@@ -7108,6 +7159,15 @@
     "views": 24570,
     "nota": 25,
     "fem": true
+   },
+   {
+    "id": "wLf-LLOzpsk",
+    "titulo": "Rosca direta com barra na polia",
+    "canal": "Team Olympus Class",
+    "dur": 17,
+    "views": 125282,
+    "nota": 8.7,
+    "fem": false
    },
    {
     "id": "vDWPtEMrzeU",
@@ -7128,21 +7188,21 @@
     "fem": true
    },
    {
+    "id": "LxOzoOKerUk",
+    "titulo": "Tríceps na Polia com Barra",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 42,
+    "views": 327665,
+    "nota": -10.2,
+    "fem": true
+   },
+   {
     "id": "XgUNGgqhVCo",
     "titulo": "Rosca no Cabo Polia #short #shorts #biceps #exercício  #treino",
     "canal": "Caio Furtado",
     "dur": 6,
     "views": 11040,
     "nota": -12.9,
-    "fem": false
-   },
-   {
-    "id": "-9QOMRXUSIg",
-    "titulo": "✅ Treino de Tríceps na Corda da forma Correta #treino #triceps",
-    "canal": "Secafit - App para você treinar e emagrecer",
-    "dur": 8,
-    "views": 672229,
-    "nota": -31.4,
     "fem": false
    }
   ]
@@ -7878,7 +7938,8 @@
   ]
  },
  "paralelas|f": {
-  "ts": 1795621870288,
+  "ts": 1795778034912,
+  "refeito": true,
   "itens": [
    {
     "id": "x5tQIamTUkA",
@@ -7887,6 +7948,15 @@
     "dur": 11,
     "views": 1921,
     "nota": 17.2,
+    "fem": false
+   },
+   {
+    "id": "5L57z6DfPJs",
+    "titulo": "Um dos melhores exercícios pra construir força 💪🏼 #sejanatural #força #paralela",
+    "canal": "Zeka Ramos",
+    "dur": 52,
+    "views": 237083,
+    "nota": 13.4,
     "fem": false
    },
    {
@@ -7941,15 +8011,6 @@
     "dur": 5,
     "views": 18050,
     "nota": -37.4,
-    "fem": false
-   },
-   {
-    "id": "6jBx5YwAb7E",
-    "titulo": "❌ Nunca mais erre no supino inclinado com barra #academia #musculação #dieta",
-    "canal": "Jézer Trevisan",
-    "dur": 15,
-    "views": 961843,
-    "nota": -41,
     "fem": false
    }
   ]
@@ -8703,7 +8764,8 @@
   ]
  },
  "caminhada-do-fazendeiro|f": {
-  "ts": 1795621874917,
+  "ts": 1795778035222,
+  "refeito": true,
   "itens": [
    {
     "id": "kLcc6ALEUgw",
@@ -8724,12 +8786,30 @@
     "fem": false
    },
    {
+    "id": "kEnokNx_rXo",
+    "titulo": "Por que a Caminhada do Fazendeiro Transforma Completamente o Corpo Humano",
+    "canal": "Sempre Saudável",
+    "dur": 568,
+    "views": 11818,
+    "nota": 48.2,
+    "fem": false
+   },
+   {
     "id": "JVkZlgdmYIM",
     "titulo": "Porque você deveria fazer a caminhada do fazendeiro unilateral",
     "canal": "Mateus Mendes",
     "dur": 46,
-    "views": 26779,
+    "views": 26898,
     "nota": 36.1,
+    "fem": false
+   },
+   {
+    "id": "VZ-E-YYbYEg",
+    "titulo": "Exercício Farmer Walk, como fazer e qual benefício?",
+    "canal": "CT Powerfit",
+    "dur": 328,
+    "views": 11796,
+    "nota": 20.2,
     "fem": false
    },
    {
@@ -8758,24 +8838,6 @@
     "views": 296502,
     "nota": 5.7,
     "fem": false
-   },
-   {
-    "id": "XKbZF4JR5Go",
-    "titulo": "Afundo com Halter.",
-    "canal": "Isabella Duarte Personal Online ",
-    "dur": 59,
-    "views": 498573,
-    "nota": -1.8,
-    "fem": true
-   },
-   {
-    "id": "HDoNIkik8r8",
-    "titulo": "Offset Farmer's Carry",
-    "canal": "Girls Gone Strong | Women's Health & Fitness",
-    "dur": 9,
-    "views": 678242,
-    "nota": -5.4,
-    "fem": true
    }
   ]
  },
@@ -8889,8 +8951,18 @@
   ]
  },
  "pinca-com-anilhas|m": {
-  "ts": 1795621875953,
+  "ts": 1795778035536,
+  "refeito": true,
   "itens": [
+   {
+    "id": "C3wj_uWHkM4",
+    "titulo": "Como melhorar pegada fraca #shorts",
+    "canal": "Leandro Twin",
+    "dur": 59,
+    "views": 336284,
+    "nota": 19.8,
+    "fem": false
+   },
    {
     "id": "WohNAGIQQn4",
     "titulo": "POSIÇÃO CORRETA NO TERRA✅️ #musculação #crossfit #treinodeforça",
@@ -8923,8 +8995,26 @@
     "titulo": "Treino de antebraço  com isométrica",
     "canal": " Evolução Brutal",
     "dur": 37,
-    "views": 2642,
+    "views": 2647,
     "nota": 8.6,
+    "fem": false
+   },
+   {
+    "id": "TNK0NEmQNhM",
+    "titulo": "EXERCÍCIO: PERDIGUEIRO (MOBILIDADE ARTICULAR)",
+    "canal": "VE Fit Academia",
+    "dur": 22,
+    "views": 2796,
+    "nota": 8.6,
+    "fem": false
+   },
+   {
+    "id": "DwCIcSc-t5s",
+    "titulo": "Exercises for iron grip | Develop hand strength",
+    "canal": "Online Coach-Greg",
+    "dur": 267,
+    "views": 2227,
+    "nota": 8.4,
     "fem": false
    },
    {
@@ -8932,41 +9022,15 @@
     "titulo": "Fortalecimento antebraço isométrico - segurando anilha.",
     "canal": "Hugo Siqueira",
     "dur": 18,
-    "views": 1294,
+    "views": 1296,
     "nota": 7.8,
-    "fem": false
-   },
-   {
-    "id": "07nFs9k2dnw",
-    "titulo": "Fortalecimento Antebraço com Anilha",
-    "canal": "Vanio Formigari",
-    "dur": 21,
-    "views": 219,
-    "nota": 5.9,
-    "fem": false
-   },
-   {
-    "id": "6RVzD0aBVWQ",
-    "titulo": "Treino de antebraço com halteres e anilha #treinodeantebraço #treinocomhalter",
-    "canal": "Alcateia De Monstros",
-    "dur": 16,
-    "views": 4042,
-    "nota": 1,
-    "fem": false
-   },
-   {
-    "id": "dkbR_BSHv2Q",
-    "titulo": "Rosca Punho Invertida com Variação",
-    "canal": "Adrenalina Training",
-    "dur": 41,
-    "views": 617,
-    "nota": -17,
     "fem": false
    }
   ]
  },
  "pinca-com-anilhas|f": {
-  "ts": 1795621876232,
+  "ts": 1795778035803,
+  "refeito": true,
   "itens": [
    {
     "id": "Gl5cvZ3-xZw",
@@ -8975,6 +9039,15 @@
     "dur": 24,
     "views": 2392068,
     "nota": 15,
+    "fem": false
+   },
+   {
+    "id": "C3wj_uWHkM4",
+    "titulo": "Como melhorar pegada fraca #shorts",
+    "canal": "Leandro Twin",
+    "dur": 59,
+    "views": 336284,
+    "nota": -10.2,
     "fem": false
    },
    {
@@ -10027,14 +10100,15 @@
   ]
  },
  "kettlebell-gorilla-row|f": {
-  "ts": 1795621882474,
+  "ts": 1795778036095,
+  "refeito": true,
   "itens": [
    {
     "id": "a9b2QP1agss",
     "titulo": "10 Minute Full Body Kettlebell Workout for Women over 40",
     "canal": "Jessica Cooke",
     "dur": 601,
-    "views": 222322,
+    "views": 223510,
     "nota": 13,
     "fem": true
    },
@@ -10109,7 +10183,8 @@
   ]
  },
  "hiperextensao-lombar|f": {
-  "ts": 1795621883191,
+  "ts": 1795778036413,
+  "refeito": true,
   "itens": [
    {
     "id": "KtP2EMfyiuw",
@@ -10118,6 +10193,33 @@
     "dur": 48,
     "views": 1313313,
     "nota": 27,
+    "fem": true
+   },
+   {
+    "id": "-ilwYHfX8p8",
+    "titulo": "APRENDA A UTILIZAR O BANCO PARA LOMBAR CORRETAMENTE | FABRICIO PACHOLOK",
+    "canal": "Fabricio Pacholok",
+    "dur": 165,
+    "views": 50693,
+    "nota": 41.8,
+    "fem": false
+   },
+   {
+    "id": "l7SDw-10WzY",
+    "titulo": "Como GANHAR BUMBUM e FORTALECER LOMBAR no Banco Romano",
+    "canal": "Guilherme Ern",
+    "dur": 205,
+    "views": 15166,
+    "nota": 30.5,
+    "fem": false
+   },
+   {
+    "id": "UAFP97Auvwc",
+    "titulo": "Extensão de coluna (lombar) no banco romano",
+    "canal": "Rafa Santos",
+    "dur": 12,
+    "views": 20498,
+    "nota": 22.8,
     "fem": true
    },
    {
@@ -10134,7 +10236,7 @@
     "titulo": "Banco Romano, descubra agora como fazer!",
     "canal": "Hosaka Personal",
     "dur": 21,
-    "views": 130021,
+    "views": 131020,
     "nota": 14.8,
     "fem": false
    },
@@ -10148,21 +10250,12 @@
     "fem": true
    },
    {
-    "id": "ToE6yT5pHZ0",
-    "titulo": "MELHOR exercício de glúteo na polia!",
-    "canal": "Victor Barreto Personal",
-    "dur": 24,
-    "views": 1592683,
-    "nota": -21,
-    "fem": false
-   },
-   {
-    "id": "lNDaqKJ2sec",
-    "titulo": "Levantamento Terra Sumô: ajustes que fazem a diferença! 🔥",
-    "canal": "Hosaka Personal",
-    "dur": 20,
-    "views": 520039,
-    "nota": -29.7,
+    "id": "sqoaD6hnsT0",
+    "titulo": "Extensão lombar banco romano",
+    "canal": "Treinador Daniel ",
+    "dur": 13,
+    "views": 44785,
+    "nota": -8.4,
     "fem": false
    }
   ]
@@ -10612,8 +10705,72 @@
   ]
  },
  "hundred|m": {
-  "ts": 1795621885897,
+  "ts": 1795778036855,
+  "refeito": true,
   "itens": [
+   {
+    "id": "8g3mlu1k7j4",
+    "titulo": "THE HUNDRED",
+    "canal": "Seu Personal Max",
+    "dur": 32,
+    "views": 23,
+    "nota": 58.5,
+    "fem": false
+   },
+   {
+    "id": "pLHERANy4Rk",
+    "titulo": "Posição 01 \"The Hundred\" do Método Pilates Solo",
+    "canal": "Corpo Pilates",
+    "dur": 148,
+    "views": 21129,
+    "nota": 57.8,
+    "fem": false
+   },
+   {
+    "id": "7oI0oDcNKJg",
+    "titulo": "Como contrair o ABDÔMEN?",
+    "canal": "Emy Oliveira ",
+    "dur": 60,
+    "views": 250734,
+    "nota": 13.5,
+    "fem": false
+   },
+   {
+    "id": "4dLQZ6aDSkw",
+    "titulo": "4 Simple Chair Exercises to Sculpt Your Abs, Tighten Your Waist, and Strengthen Your Core at Home",
+    "canal": "Fitness Happy Time",
+    "dur": 19,
+    "views": 38926,
+    "nota": 11.5,
+    "fem": false
+   },
+   {
+    "id": "8pI3EX5aM-w",
+    "titulo": "Do 100 Daily! Tighten Your Lower Belly & Close Ab Separation (Diastasis Recti-Friendly)",
+    "canal": "Fitness and Fitness",
+    "dur": 26,
+    "views": 7262,
+    "nota": 9.7,
+    "fem": false
+   },
+   {
+    "id": "vRi105QOGKU",
+    "titulo": "ABDOMINAL RODINHA - 3 DICAS PARA FAZER CERTO",
+    "canal": "Fit Nerdz",
+    "dur": 219,
+    "views": 142080,
+    "nota": 4.9,
+    "fem": false
+   },
+   {
+    "id": "suNnWHT3s2c",
+    "titulo": "Como contrair o abdômen durante o exercício",
+    "canal": "Bárbara Letícia",
+    "dur": 43,
+    "views": 83198,
+    "nota": 0.3,
+    "fem": true
+   },
    {
     "id": "U9y14C-iw1U",
     "titulo": "Dica infalível para fazer o AGACHAMENTO AFUNDO",
@@ -10622,75 +10779,58 @@
     "views": 1238797,
     "nota": -1,
     "fem": false
-   },
-   {
-    "id": "vZ58FOW5y_o",
-    "titulo": "Execução na Barra Fixa - Melhor execução!",
-    "canal": "Bizu do TAF",
-    "dur": 39,
-    "views": 617518,
-    "nota": -11.5,
-    "fem": false
-   },
-   {
-    "id": "aFSpzKujvZk",
-    "titulo": "Forma CORRETA! De fazer BURPEE",
-    "canal": "TREINO TOP",
-    "dur": 8,
-    "views": 363245,
-    "nota": -16.1,
-    "fem": false
-   },
-   {
-    "id": "poAnWrA7DSU",
-    "titulo": "Afundo! Aprenda a fazer corretamente sem sentir dores no joelho.",
-    "canal": "JHONATHAN PERSONAL",
-    "dur": 10,
-    "views": 914186,
-    "nota": -23.1,
-    "fem": false
-   },
-   {
-    "id": "pRzxpe5_LLk",
-    "titulo": "PARE com esse ERRO na flexão! #musculação #academia Laercio refundini #treino #maromba #fitness",
-    "canal": "Laércio Refundini",
-    "dur": 13,
-    "views": 2395952,
-    "nota": -27,
-    "fem": false
-   },
-   {
-    "id": "lzfBPaGyXwM",
-    "titulo": "A Flexão Perfeita🔥",
-    "canal": "Gabriel Macineli",
-    "dur": 13,
-    "views": 264685,
-    "nota": -28.4,
-    "fem": false
-   },
-   {
-    "id": "b82pQ7Ndfr8",
-    "titulo": "Agachamento livre sem peso",
-    "canal": "Vibe On Fit",
-    "dur": 5,
-    "views": 871878,
-    "nota": -49.1,
-    "fem": false
-   },
-   {
-    "id": "YuKJyUweGHY",
-    "titulo": "TREINO DE BÍCEPS COM HALTER! #renatocariani #treino #academia #biceps #musculacao #dieta #nutrição",
-    "canal": "Master Class Renato Cariani",
-    "dur": 5,
-    "views": 3260793,
-    "nota": -55,
-    "fem": false
    }
   ]
  },
  "hundred|f": {
-  "ts": 1795621886265,
+  "ts": 1795778037182,
+  "refeito": true,
   "itens": [
+   {
+    "id": "suNnWHT3s2c",
+    "titulo": "Como contrair o abdômen durante o exercício",
+    "canal": "Bárbara Letícia",
+    "dur": 43,
+    "views": 83198,
+    "nota": 32.3,
+    "fem": true
+   },
+   {
+    "id": "GMeM0iVdYd8",
+    "titulo": "Aprenda a contrair o abdômen",
+    "canal": "VOCÊ FITNESS",
+    "dur": 29,
+    "views": 235855,
+    "nota": 23.4,
+    "fem": false
+   },
+   {
+    "id": "htfn3L8Efw8",
+    "titulo": "Check your form ✅ #deadbug #core #abs #coreexercise #absworkout #homeworkout",
+    "canal": "Vikki Power",
+    "dur": 15,
+    "views": 831364,
+    "nota": 14.8,
+    "fem": false
+   },
+   {
+    "id": "7oI0oDcNKJg",
+    "titulo": "Como contrair o ABDÔMEN?",
+    "canal": "Emy Oliveira ",
+    "dur": 60,
+    "views": 250734,
+    "nota": 13.5,
+    "fem": false
+   },
+   {
+    "id": "8pI3EX5aM-w",
+    "titulo": "Do 100 Daily! Tighten Your Lower Belly & Close Ab Separation (Diastasis Recti-Friendly)",
+    "canal": "Fitness and Fitness",
+    "dur": 26,
+    "views": 7262,
+    "nota": 9.7,
+    "fem": false
+   },
    {
     "id": "YGdPFxjIfR4",
     "titulo": "melhores exercícios para o glúteo🍑✨ #academia #gym #treino #gluteos #treinofeminino #fitness",
@@ -10701,48 +10841,21 @@
     "fem": false
    },
    {
+    "id": "F4IzWV8cg8g",
+    "titulo": "o jeito certo de fazer agachamento",
+    "canal": "viva saudavel",
+    "dur": 15,
+    "views": 1155631,
+    "nota": 7,
+    "fem": false
+   },
+   {
     "id": "lLGXAZvWmyA",
     "titulo": "VOCÊ SABE A POSIÇÃO DOS PÉS NOS EXERCÍCIOS ? 🔥",
     "canal": "Treinador Certo",
     "dur": 12,
     "views": 4605552,
     "nota": -25,
-    "fem": false
-   },
-   {
-    "id": "qRUa_H3um5I",
-    "titulo": "Agachamento sumô com halter",
-    "canal": "Treinador Allan Dutra",
-    "dur": 18,
-    "views": 291948,
-    "nota": -30.3,
-    "fem": false
-   },
-   {
-    "id": "a8Pi1R6UFls",
-    "titulo": "⚠️NÃO FAÇA ISSO NA ELEVAÇÃO PÉLVICA #rqxsystem #treino #fitness",
-    "canal": "RQX System",
-    "dur": 9,
-    "views": 981310,
-    "nota": -33,
-    "fem": false
-   },
-   {
-    "id": "9qwvgBHdml0",
-    "titulo": "Execução correta Agachamento Sumô",
-    "canal": "Jussara Thomaz",
-    "dur": 12,
-    "views": 304702,
-    "nota": -52.3,
-    "fem": false
-   },
-   {
-    "id": "BU_87JJzNA4",
-    "titulo": "STIFF COM HALTER",
-    "canal": "TEAM VIP ",
-    "dur": 11,
-    "views": 655160,
-    "nota": -61.5,
     "fem": false
    }
   ]
@@ -10952,7 +11065,8 @@
   ]
  },
  "slam-com-bola-medicinal|f": {
-  "ts": 1795621887765,
+  "ts": 1795778037484,
+  "refeito": true,
   "itens": [
    {
     "id": "sTC3WO-zDhU",
@@ -10986,8 +11100,8 @@
     "titulo": "💥已完結【重回末世前，我已是未來武神】巔峰強者重生高中時代！異星文明即將入侵，這一世我要提前崛起，守護整個人類世界！#末世危機 #熱血逆襲 #科幻修仙 #動態漫 #國漫",
     "canal": "次元漫劇社",
     "dur": 52366,
-    "views": 1127,
-    "nota": -32.4,
+    "views": 4651,
+    "nota": -30.8,
     "fem": false
    },
    {
@@ -11015,6 +11129,4003 @@
     "dur": 9,
     "views": 1341,
     "nota": -48.2,
+    "fem": false
+   }
+  ]
+ },
+ "pike-no-trx|m": {
+  "ts": 1795778012860,
+  "itens": [
+   {
+    "id": "LYZMXF4IdWs",
+    "titulo": "TRX Knee Tuck to Pike",
+    "canal": "Strongher Programming",
+    "dur": 49,
+    "views": 5150,
+    "nota": 74.3,
+    "fem": false
+   },
+   {
+    "id": "RkEHyudfkyM",
+    "titulo": "TRX Hamstring Curl",
+    "canal": "TRXtraining",
+    "dur": 103,
+    "views": 51165,
+    "nota": 51.8,
+    "fem": false
+   },
+   {
+    "id": "_wYRaVHVr6g",
+    "titulo": "Lets Fix your Pike Push-Ups!",
+    "canal": "STRIQfit",
+    "dur": 15,
+    "views": 1784351,
+    "nota": 47,
+    "fem": false
+   },
+   {
+    "id": "89-8waE2XKI",
+    "titulo": "Pike Push-Ups in 30 seconds💪🏾🔥",
+    "canal": "STRIQfit",
+    "dur": 20,
+    "views": 2671750,
+    "nota": 47,
+    "fem": false
+   },
+   {
+    "id": "B1OuF-SwGqM",
+    "titulo": "TRX- lunge unilateral",
+    "canal": "Jonnybuilderpt",
+    "dur": 26,
+    "views": 558,
+    "nota": 18.9,
+    "fem": false
+   },
+   {
+    "id": "iZ86ye5xdV4",
+    "titulo": "TRX T Raise",
+    "canal": "High Performance HQ",
+    "dur": 6,
+    "views": 6399,
+    "nota": 9.5,
+    "fem": false
+   },
+   {
+    "id": "EgY9WFxPFNU",
+    "titulo": "6 Best Pike Push-up Exercises",
+    "canal": "FitnessFAQs",
+    "dur": 8,
+    "views": 1557871,
+    "nota": 7,
+    "fem": false
+   },
+   {
+    "id": "Eg_GmmMiA38",
+    "titulo": "Ponte dinâmica bilateral com flexão de joelho no TRX",
+    "canal": "Renê Segabinazzi Nöller",
+    "dur": 10,
+    "views": 456,
+    "nota": -9.4,
+    "fem": false
+   }
+  ]
+ },
+ "pike-no-trx|f": {
+  "ts": 1795778013163,
+  "itens": [
+   {
+    "id": "KxLnNgBFsCg",
+    "titulo": "Flexão de joelho com caneleira",
+    "canal": "Vane Fit",
+    "dur": 47,
+    "views": 7082,
+    "nota": 1.6,
+    "fem": false
+   },
+   {
+    "id": "gdaOiVO282c",
+    "titulo": "30 MIN FULL BODY BEGINNER PILATES STRENGTH │BLOCK│AT HOME MAT PILATES",
+    "canal": "PILATES WITH TALESE",
+    "dur": 1888,
+    "views": 2080,
+    "nota": -39.7,
+    "fem": false
+   },
+   {
+    "id": "_k3WuBKThxs",
+    "titulo": "Sit ups w Shoulder Press",
+    "canal": "amgfitness78",
+    "dur": 12,
+    "views": 113,
+    "nota": -42.9,
+    "fem": false
+   },
+   {
+    "id": "tdCi66X9LR8",
+    "titulo": "The best workout for a slimmer and toned legs.",
+    "canal": "DhenzElle",
+    "dur": 1043,
+    "views": 72,
+    "nota": -53.3,
+    "fem": false
+   }
+  ]
+ },
+ "giro-russo|m": {
+  "ts": 1795778013525,
+  "itens": [
+   {
+    "id": "izyhHukwLac",
+    "titulo": "Abdominal Giro Russo com Carga",
+    "canal": "Adrenalina Training",
+    "dur": 20,
+    "views": 97419,
+    "nota": 69.5,
+    "fem": false
+   },
+   {
+    "id": "57Yw5UCy5RU",
+    "titulo": "ABDOMINAL GIRO RUSSO - Em casa #abdominal",
+    "canal": "Treinador Wagner Durigon",
+    "dur": 27,
+    "views": 62800,
+    "nota": 69,
+    "fem": false
+   },
+   {
+    "id": "_Mk9VHS_g_w",
+    "titulo": "Casa Abdominal giro russo com carga",
+    "canal": "Adrenalina Training",
+    "dur": 46,
+    "views": 39590,
+    "nota": 68.5,
+    "fem": false
+   },
+   {
+    "id": "ntvhYvpbgY0",
+    "titulo": "Abdominal Giro Russo",
+    "canal": "Adrenalina Training",
+    "dur": 22,
+    "views": 13384,
+    "nota": 67.3,
+    "fem": false
+   },
+   {
+    "id": "7B2M9msnQXo",
+    "titulo": "ABDOMINAL GIRO RUSSO | EXECUÇÃO | CONSULTORIA",
+    "canal": "Maycon Torres Personal",
+    "dur": 7,
+    "views": 6145,
+    "nota": 36.5,
+    "fem": false
+   },
+   {
+    "id": "ssclXiwXEnw",
+    "titulo": "Abdominal giro russo com carga - Execução correta",
+    "canal": "Aloisio Rocha - COLUNAsemDORES",
+    "dur": 13,
+    "views": 27,
+    "nota": 30.6,
+    "fem": false
+   },
+   {
+    "id": "bUw2gl1DkaE",
+    "titulo": "Abdominal Giro Russo",
+    "canal": "Ana Beatriz Valença",
+    "dur": 7,
+    "views": 36172,
+    "nota": 16.4,
+    "fem": true
+   },
+   {
+    "id": "I6m5haeVCzk",
+    "titulo": "Torções russas para treino de abdominais..",
+    "canal": " MEXA-SE_TREINOS",
+    "dur": 7,
+    "views": 104433,
+    "nota": -27.5,
+    "fem": false
+   }
+  ]
+ },
+ "giro-russo|f": {
+  "ts": 1795778013896,
+  "itens": [
+   {
+    "id": "bUw2gl1DkaE",
+    "titulo": "Abdominal Giro Russo",
+    "canal": "Ana Beatriz Valença",
+    "dur": 7,
+    "views": 36172,
+    "nota": 48.4,
+    "fem": true
+   },
+   {
+    "id": "L0a9hW37Nwc",
+    "titulo": "Abdominal principal que você tem que aprender",
+    "canal": "Tay Training",
+    "dur": 56,
+    "views": 12195188,
+    "nota": 27,
+    "fem": true
+   },
+   {
+    "id": "wWtaDcMwU20",
+    "titulo": "ABDOMINAL OBLÍQUO",
+    "canal": "Treinador Wagner Durigon",
+    "dur": 15,
+    "views": 411260,
+    "nota": 6,
+    "fem": false
+   },
+   {
+    "id": "fblfkWRNlR4",
+    "titulo": "Como fazer abdominal obliquo (russian twist) com anilha treino para idosos #exercício #training",
+    "canal": "Douglastronger Condicionamento Físico",
+    "dur": 19,
+    "views": 1203,
+    "nota": 1.7,
+    "fem": false
+   },
+   {
+    "id": "DAgYXDuBPQA",
+    "titulo": "Abdominal na Polia #treino #academia",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 59,
+    "views": 108401,
+    "nota": -3.4,
+    "fem": true
+   },
+   {
+    "id": "zp6uK1aE1Lc",
+    "titulo": "Aprenda a executar o exercício: abdominal supra na polia corretamente!  #musculação #dicasdetreino",
+    "canal": "GABRIEL RAMOS",
+    "dur": 19,
+    "views": 528408,
+    "nota": -23.7,
+    "fem": false
+   },
+   {
+    "id": "5c5G8z7gpjM",
+    "titulo": "como fazer Abdominal Russian Twist Sentado no Banco com Anilha  #motivation #personaltrainer",
+    "canal": "Douglastronger Condicionamento Físico",
+    "dur": 18,
+    "views": 627,
+    "nota": -27,
+    "fem": false
+   },
+   {
+    "id": "ffHr8a6DRvU",
+    "titulo": "A maneira correta de fazer prancha abdominal ✅",
+    "canal": "Hosaka Personal",
+    "dur": 10,
+    "views": 901818,
+    "nota": -31.1,
+    "fem": false
+   }
+  ]
+ },
+ "pallof-press|m": {
+  "ts": 1795778014288,
+  "itens": [
+   {
+    "id": "LuePuoHEt6s",
+    "titulo": "EXERCÍCIO MUITO IMPORTANTE PARA MELHORAR SEU DESEMPENHO ATLÉTICO - 3 DICAS DE EXECUÇÃO PALLOF PRESS",
+    "canal": "Fit Nerdz",
+    "dur": 285,
+    "views": 33040,
+    "nota": 86.3,
+    "fem": false
+   },
+   {
+    "id": "5aZ0IhJS8O8",
+    "titulo": "How to perform the pallof press (core exercise)",
+    "canal": "Beyond Measure Fitness Training",
+    "dur": 43,
+    "views": 1088381,
+    "nota": 70,
+    "fem": false
+   },
+   {
+    "id": "4Q8B14FfP7A",
+    "titulo": "Pallof Press - great core exercise #gym #fitness #movement #physicaltherapy #exercise",
+    "canal": "9to5Exercise",
+    "dur": 16,
+    "views": 503622,
+    "nota": 69.3,
+    "fem": false
+   },
+   {
+    "id": "uUcHRhMvTTo",
+    "titulo": "Pallof Press: Exercício Essencial para Estabilidade e Postura #PallofPress #academia",
+    "canal": "Anna Koffke Personal Online",
+    "dur": 31,
+    "views": 10382,
+    "nota": 67,
+    "fem": false
+   },
+   {
+    "id": "G84ceO6XX9w",
+    "titulo": "Pallof Press Polia Média",
+    "canal": "Seção de Educação Física - CBMES",
+    "dur": 26,
+    "views": 9498,
+    "nota": 46.9,
+    "fem": false
+   },
+   {
+    "id": "wDhOmU2CuRI",
+    "titulo": "Pallof press ou Antirotação do tronco",
+    "canal": "Jose Henrique Personal",
+    "dur": 10,
+    "views": 26935,
+    "nota": 42.1,
+    "fem": false
+   },
+   {
+    "id": "bnpqMNtaBIA",
+    "titulo": "Pallof Press Hold",
+    "canal": "Derek Ward",
+    "dur": 13,
+    "views": 696223,
+    "nota": 39.6,
+    "fem": false
+   },
+   {
+    "id": "tvzoG7Ua05Y",
+    "titulo": "Palloff Press",
+    "canal": "Life FitnessTraining",
+    "dur": 11,
+    "views": 521623,
+    "nota": 39.3,
+    "fem": false
+   }
+  ]
+ },
+ "pallof-press|f": {
+  "ts": 1795778014612,
+  "itens": [
+   {
+    "id": "RQJ-9NgZXYs",
+    "titulo": "Pallof Press With Rotation | Pallof Twist for Stronger Obliques & Core",
+    "canal": "FITBODY with Julie Lohre",
+    "dur": 123,
+    "views": 16342,
+    "nota": 75.5,
+    "fem": false
+   },
+   {
+    "id": "A6C1bZYa_CE",
+    "titulo": "pallof press polia",
+    "canal": "Franciele Oliveira",
+    "dur": 26,
+    "views": 4001,
+    "nota": 46,
+    "fem": false
+   },
+   {
+    "id": "yn2B1_Tjla0",
+    "titulo": "Como fazer leg press 45: até onde descer?",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 10,
+    "views": 118286,
+    "nota": 34.7,
+    "fem": true
+   },
+   {
+    "id": "sEw8EGZBC1w",
+    "titulo": "Prancha abdominal: jeito errado x certo! #shorts #abdomen #treino #musculação #fitness",
+    "canal": "ANA SENSOLO",
+    "dur": 33,
+    "views": 573074,
+    "nota": 18.4,
+    "fem": true
+   },
+   {
+    "id": "oMIugtPQ36A",
+    "titulo": "VOCÊ TÁ FAZENDO EXTENSÃO DE LOMBAR DO JEITO CERTO? VEJA ISSO!",
+    "canal": "Hosaka Personal",
+    "dur": 27,
+    "views": 226154,
+    "nota": 5.4,
+    "fem": false
+   },
+   {
+    "id": "k0PrwEG_la0",
+    "titulo": "common mistake you're making with bird dog exercise",
+    "canal": "Holly Dolke",
+    "dur": 30,
+    "views": 457221,
+    "nota": -11.8,
+    "fem": false
+   },
+   {
+    "id": "f77ORcYYJ5U",
+    "titulo": "Dead bug! Core",
+    "canal": "Júlio Borba Fisioterapia",
+    "dur": 17,
+    "views": 151544,
+    "nota": -15,
+    "fem": false
+   },
+   {
+    "id": "wo84GQdFvg4",
+    "titulo": "VOCÊ SABIA DESSA DIFERENÇA ENTRE OS TIPOS DE AFUNDO?",
+    "canal": "Hosaka Personal",
+    "dur": 14,
+    "views": 1407134,
+    "nota": -33,
+    "fem": false
+   }
+  ]
+ },
+ "lenhador-no-cabo|m": {
+  "ts": 1795778014950,
+  "itens": [
+   {
+    "id": "T7lloY9gAhs",
+    "titulo": "Lenhador",
+    "canal": "Marcio Corchs",
+    "dur": 25,
+    "views": 2396,
+    "nota": 48.4,
+    "fem": false
+   },
+   {
+    "id": "90Qh5XG6mqs",
+    "titulo": "Cable Wood Chopper",
+    "canal": "Proteus Training",
+    "dur": 39,
+    "views": 883404,
+    "nota": 14.9,
+    "fem": false
+   },
+   {
+    "id": "Y23N2BNZHgE",
+    "titulo": "Abdominal na polia alta ajoelhado com cabo 🔥",
+    "canal": "Laércio Refundini",
+    "dur": 64,
+    "views": 88723,
+    "nota": 14.4,
+    "fem": false
+   },
+   {
+    "id": "qzQtXT4L_so",
+    "titulo": "Abdominal Lenhador Polia Alta",
+    "canal": "Brenner Penido - Consultoria On-line",
+    "dur": 16,
+    "views": 8185,
+    "nota": 5.8,
+    "fem": false
+   },
+   {
+    "id": "SAQCfZLYejk",
+    "titulo": "ABDOMINAL LENHADOR",
+    "canal": "Bliss Academia",
+    "dur": 10,
+    "views": 11137,
+    "nota": 2.1,
+    "fem": false
+   },
+   {
+    "id": "zp6uK1aE1Lc",
+    "titulo": "Aprenda a executar o exercício: abdominal supra na polia corretamente!  #musculação #dicasdetreino",
+    "canal": "GABRIEL RAMOS",
+    "dur": 19,
+    "views": 528408,
+    "nota": -5.7,
+    "fem": false
+   },
+   {
+    "id": "dqfGJNYoYTg",
+    "titulo": "lenhador com halter",
+    "canal": "Codigo do Corpo",
+    "dur": 6,
+    "views": 958,
+    "nota": -20.5,
+    "fem": false
+   },
+   {
+    "id": "X-RcbV4KKig",
+    "titulo": "Abdominal lenhador polia alta.",
+    "canal": "Carlos Coach",
+    "dur": 3,
+    "views": 2552,
+    "nota": -29.5,
+    "fem": false
+   }
+  ]
+ },
+ "lenhador-no-cabo|f": {
+  "ts": 1795778015259,
+  "itens": [
+   {
+    "id": "XNNrsbua_dw",
+    "titulo": "Esse abdominal não é eficiente para o oblíquo",
+    "canal": "Tay Training",
+    "dur": 59,
+    "views": 194638,
+    "nota": 25.2,
+    "fem": true
+   },
+   {
+    "id": "dR_IncV-tys",
+    "titulo": "Abdominal no cabo",
+    "canal": "Geh Santos",
+    "dur": 55,
+    "views": 52,
+    "nota": 36.3,
+    "fem": false
+   },
+   {
+    "id": "mjFIZX68F_8",
+    "titulo": "A forma correta de fazer o Serrote",
+    "canal": "Fernando Cantarelli",
+    "dur": 30,
+    "views": 704959,
+    "nota": 24.6,
+    "fem": false
+   },
+   {
+    "id": "OcmCcvmOlQ0",
+    "titulo": "Wood Chop on Cable",
+    "canal": "Concentric Jiu Jitsu. Fitness. Wellness.",
+    "dur": 28,
+    "views": 285444,
+    "nota": 13.6,
+    "fem": false
+   },
+   {
+    "id": "DAgYXDuBPQA",
+    "titulo": "Abdominal na Polia #treino #academia",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 59,
+    "views": 108401,
+    "nota": -3.4,
+    "fem": true
+   },
+   {
+    "id": "w_5jMzr3f8c",
+    "titulo": "Remada Curvada com Halter.",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 40,
+    "views": 809072,
+    "nota": -9.2,
+    "fem": true
+   },
+   {
+    "id": "oNp0KjELeJY",
+    "titulo": "Cortador horizontal isométrico na polia",
+    "canal": "Diana Godinho",
+    "dur": 16,
+    "views": 5176,
+    "nota": -18.7,
+    "fem": false
+   },
+   {
+    "id": "zp6uK1aE1Lc",
+    "titulo": "Aprenda a executar o exercício: abdominal supra na polia corretamente!  #musculação #dicasdetreino",
+    "canal": "GABRIEL RAMOS",
+    "dur": 19,
+    "views": 528408,
+    "nota": -23.7,
+    "fem": false
+   }
+  ]
+ },
+ "flexao-lateral-com-halter|m": {
+  "ts": 1795778015676,
+  "itens": [
+   {
+    "id": "Qy-zXcgZHWU",
+    "titulo": "Elevação Lateral com Halter",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 36,
+    "views": 495621,
+    "nota": 42.6,
+    "fem": true
+   },
+   {
+    "id": "AXyz3LONUkY",
+    "titulo": "JULIO BALESTRIN EXPLICA COMO FAZER ELEVAÇÃO LATERAL CORRETAMENTE! #academia #atleta #disciplina",
+    "canal": "O Incrível Maromba",
+    "dur": 49,
+    "views": 141654,
+    "nota": 31.5,
+    "fem": false
+   },
+   {
+    "id": "nhQ4mdk0TmM",
+    "titulo": "A Elevação Lateral PERFEITA (7 Passos)",
+    "canal": "Laércio Refundini",
+    "dur": 60,
+    "views": 1466818,
+    "nota": 29.7,
+    "fem": false
+   },
+   {
+    "id": "ot9nwSC1JnA",
+    "titulo": "Elevação Lateral halteres",
+    "canal": "Ricardo Cipolli",
+    "dur": 5,
+    "views": 948332,
+    "nota": 21.3,
+    "fem": false
+   },
+   {
+    "id": "ftTanN1c5WA",
+    "titulo": "ERROS COMUNS NA ELEVAÇÃO LATERAL COM HALTERES",
+    "canal": "Hosaka Personal",
+    "dur": 14,
+    "views": 30548,
+    "nota": 11.5,
+    "fem": false
+   },
+   {
+    "id": "YuKJyUweGHY",
+    "titulo": "TREINO DE BÍCEPS COM HALTER! #renatocariani #treino #academia #biceps #musculacao #dieta #nutrição",
+    "canal": "Master Class Renato Cariani",
+    "dur": 5,
+    "views": 3270901,
+    "nota": -10.3,
+    "fem": false
+   }
+  ]
+ },
+ "flexao-lateral-com-halter|f": {
+  "ts": 1795778016053,
+  "itens": [
+   {
+    "id": "pWGhRO5grqs",
+    "titulo": "Prancha Lateral #tutorial",
+    "canal": "Coach Kika",
+    "dur": 31,
+    "views": 235952,
+    "nota": 32.1,
+    "fem": false
+   },
+   {
+    "id": "nhQ4mdk0TmM",
+    "titulo": "A Elevação Lateral PERFEITA (7 Passos)",
+    "canal": "Laércio Refundini",
+    "dur": 60,
+    "views": 1466828,
+    "nota": 11.7,
+    "fem": false
+   },
+   {
+    "id": "ftTanN1c5WA",
+    "titulo": "ERROS COMUNS NA ELEVAÇÃO LATERAL COM HALTERES",
+    "canal": "Hosaka Personal",
+    "dur": 14,
+    "views": 30548,
+    "nota": 11.5,
+    "fem": false
+   },
+   {
+    "id": "W5realbGSlo",
+    "titulo": "4 EXERCÍCIOS PARA DEFINIR OS OMBROS💁🏽‍♀️ #ombro #treinodeombros #treinofeminino",
+    "canal": "Simone Leal - Women's Coach",
+    "dur": 7,
+    "views": 1181447,
+    "nota": -5,
+    "fem": true
+   },
+   {
+    "id": "8EU8WQGY_98",
+    "titulo": "ELEVAÇÃO LATERAL: O DETALHE QUE MUDA TUDO NOS OMBROS!",
+    "canal": "Hosaka Personal",
+    "dur": 7,
+    "views": 2830327,
+    "nota": -16.3,
+    "fem": false
+   },
+   {
+    "id": "EDabw7xduFA",
+    "titulo": "TREINO DE OMBRO!! Treinos completos no canal! Já se inscreva para não perder!",
+    "canal": "Joicy Maromba",
+    "dur": 8,
+    "views": 338688,
+    "nota": -26.2,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-bulgaro|m": {
+  "ts": 1795778016421,
+  "itens": [
+   {
+    "id": "IGf9fR4Y7Iw",
+    "titulo": "Como fazer agachamento búlgaro",
+    "canal": "Leandro Twin",
+    "dur": 124,
+    "views": 155872,
+    "nota": 94,
+    "fem": false
+   },
+   {
+    "id": "XZpWTmbcMWY",
+    "titulo": "COMO EXECUTAR AGACHAMENTO BÚLGARO DA MANEIRA CERTA?",
+    "canal": "Fabricio Pacholok",
+    "dur": 309,
+    "views": 30662,
+    "nota": 92.2,
+    "fem": false
+   },
+   {
+    "id": "F6U-nsRnFWA",
+    "titulo": "AGACHAMENTO BÚLGARO 🔥⤵️O agachamento búlgaro é um dos exercícios mais poderosos para quem quer",
+    "canal": "Laércio Refundini",
+    "dur": 76,
+    "views": 59942,
+    "nota": 82.9,
+    "fem": false
+   },
+   {
+    "id": "pkEbfrswOkY",
+    "titulo": "Qual seu nível no agachamento búlgaro? 6 variações",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 15,
+    "views": 277282,
+    "nota": 66.6,
+    "fem": true
+   },
+   {
+    "id": "luFZWNBUMRc",
+    "titulo": "Como Fazer Agachamento Búlgaro Corretamente (Guia Completo)",
+    "canal": "André Albuquerque - Biomecânica",
+    "dur": 601,
+    "views": 33767,
+    "nota": 65.3,
+    "fem": false
+   },
+   {
+    "id": "v-bItsW7fUI",
+    "titulo": "BÚLGARO SEM ERRO: PASSO A PASSO PARA EXECUTAR CERTO!",
+    "canal": "Hosaka Personal",
+    "dur": 21,
+    "views": 410733,
+    "nota": 64,
+    "fem": false
+   },
+   {
+    "id": "HTedLXOg89Y",
+    "titulo": "O SEU GLÚTEO VAI EXPLODIR NO AGACHAMENTO BÚLGARO",
+    "canal": "Amanda Biuger | Academia",
+    "dur": 293,
+    "views": 153863,
+    "nota": 58,
+    "fem": true
+   },
+   {
+    "id": "VJFHersLOqU",
+    "titulo": "Faça essas variações no búlgaro #bulgaro #shorts",
+    "canal": "Fernando Cantarelli",
+    "dur": 13,
+    "views": 580953,
+    "nota": 14.4,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-bulgaro|f": {
+  "ts": 1795778016794,
+  "itens": [
+   {
+    "id": "HTedLXOg89Y",
+    "titulo": "O SEU GLÚTEO VAI EXPLODIR NO AGACHAMENTO BÚLGARO",
+    "canal": "Amanda Biuger | Academia",
+    "dur": 293,
+    "views": 153863,
+    "nota": 90,
+    "fem": true
+   },
+   {
+    "id": "u2nPEbmf4_0",
+    "titulo": "Você está fazendo o agachamento búlgaro da maneira correta? #musculação",
+    "canal": "Jézer Trevisan",
+    "dur": 39,
+    "views": 106463,
+    "nota": 75.6,
+    "fem": false
+   },
+   {
+    "id": "47Teg7mK-7U",
+    "titulo": "Posição do pé no búlgaro",
+    "canal": "Tay Training",
+    "dur": 57,
+    "views": 467064,
+    "nota": 74.2,
+    "fem": true
+   },
+   {
+    "id": "RUN-TJmo8J8",
+    "titulo": "Faça o Búlgaro assim para ganhar glúteo #dicasdetreino #legexercises #treino",
+    "canal": "Tay Training",
+    "dur": 60,
+    "views": 160123,
+    "nota": 65,
+    "fem": true
+   },
+   {
+    "id": "v-bItsW7fUI",
+    "titulo": "BÚLGARO SEM ERRO: PASSO A PASSO PARA EXECUTAR CERTO!",
+    "canal": "Hosaka Personal",
+    "dur": 21,
+    "views": 410733,
+    "nota": 64,
+    "fem": false
+   },
+   {
+    "id": "luFZWNBUMRc",
+    "titulo": "Como Fazer Agachamento Búlgaro Corretamente (Guia Completo)",
+    "canal": "André Albuquerque - Biomecânica",
+    "dur": 601,
+    "views": 33767,
+    "nota": 47.3,
+    "fem": false
+   },
+   {
+    "id": "VJFHersLOqU",
+    "titulo": "Faça essas variações no búlgaro #bulgaro #shorts",
+    "canal": "Fernando Cantarelli",
+    "dur": 13,
+    "views": 580953,
+    "nota": 14.4,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-no-smith|m": {
+  "ts": 1795778017127,
+  "itens": [
+   {
+    "id": "EiZnx6a0zyw",
+    "titulo": "Como Fazer o Agachamento no Smith",
+    "canal": "Laércio Refundini - Aulas",
+    "dur": 51,
+    "views": 6560,
+    "nota": 90.5,
+    "fem": false
+   },
+   {
+    "id": "rpTC9GAAqDk",
+    "titulo": "Como fazer AGACHAMENTO NO SMITH!",
+    "canal": "Anne Carletto Personal",
+    "dur": 101,
+    "views": 55639,
+    "nota": 86.9,
+    "fem": false
+   },
+   {
+    "id": "7bRB3qXkoyc",
+    "titulo": "Balestrin ensina a como fazer o agachamento no SMITH!📝💪🏻 #renatocariani #musculação #academia #dieta",
+    "canal": "Cortes de Peso",
+    "dur": 106,
+    "views": 24937,
+    "nota": 86,
+    "fem": false
+   },
+   {
+    "id": "N0vT1VQdnCw",
+    "titulo": "Agachamento Smith.",
+    "canal": "Manual do Treino",
+    "dur": 238,
+    "views": 51914,
+    "nota": 76.8,
+    "fem": false
+   },
+   {
+    "id": "avwqKr_Gv9k",
+    "titulo": "AGACHAMENTO SMITH",
+    "canal": "Karen Cadena",
+    "dur": 20,
+    "views": 18859,
+    "nota": 75.7,
+    "fem": false
+   },
+   {
+    "id": "7p_qycgzx4U",
+    "titulo": "AGACHAMENTO SMITH: Técnica Perfeita para Quadríceps e Glúteos (Passo a Passo)",
+    "canal": "Smart Fit ",
+    "dur": 62,
+    "views": 92294,
+    "nota": 71.4,
+    "fem": false
+   },
+   {
+    "id": "G_uC7h01XRs",
+    "titulo": "AGACHAMENTO NO SMITH (EXECUÇÃO CORRETA)",
+    "canal": "Adrenalit",
+    "dur": 11,
+    "views": 29745,
+    "nota": 46.2,
+    "fem": false
+   },
+   {
+    "id": "1oipoiTpbJA",
+    "titulo": "Agachamento Smith",
+    "canal": "Ricardo Cipolli",
+    "dur": 5,
+    "views": 401420,
+    "nota": 45,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-no-smith|f": {
+  "ts": 1795778017545,
+  "itens": [
+   {
+    "id": "7D9boQk3lEE",
+    "titulo": "AGACHAMENTO NO SMITH - 90% das pessoas erram esse exercício",
+    "canal": "Tay Training",
+    "dur": 345,
+    "views": 994606,
+    "nota": 100,
+    "fem": true
+   },
+   {
+    "id": "rpTC9GAAqDk",
+    "titulo": "Como fazer AGACHAMENTO NO SMITH!",
+    "canal": "Anne Carletto Personal",
+    "dur": 101,
+    "views": 55639,
+    "nota": 86.9,
+    "fem": false
+   },
+   {
+    "id": "7bRB3qXkoyc",
+    "titulo": "Balestrin ensina a como fazer o agachamento no SMITH!📝💪🏻 #renatocariani #musculação #academia #dieta",
+    "canal": "Cortes de Peso",
+    "dur": 106,
+    "views": 24935,
+    "nota": 86,
+    "fem": false
+   },
+   {
+    "id": "N0vT1VQdnCw",
+    "titulo": "Agachamento Smith.",
+    "canal": "Manual do Treino",
+    "dur": 238,
+    "views": 51914,
+    "nota": 76.8,
+    "fem": false
+   },
+   {
+    "id": "avwqKr_Gv9k",
+    "titulo": "AGACHAMENTO SMITH",
+    "canal": "Karen Cadena",
+    "dur": 20,
+    "views": 18859,
+    "nota": 75.7,
+    "fem": false
+   },
+   {
+    "id": "DcYYwHSuhzs",
+    "titulo": "Agachamento Barra Guiada",
+    "canal": "Mario Bolito",
+    "dur": 21,
+    "views": 336853,
+    "nota": 45.8,
+    "fem": false
+   },
+   {
+    "id": "aeh1iVIKiGs",
+    "titulo": "Agachamento na smith precisa ser feito da forma correta! 🍑",
+    "canal": "Personal 2You - Saúde e Bem-estar",
+    "dur": 10,
+    "views": 6043,
+    "nota": 44.5,
+    "fem": false
+   },
+   {
+    "id": "1oipoiTpbJA",
+    "titulo": "Agachamento Smith",
+    "canal": "Ricardo Cipolli",
+    "dur": 5,
+    "views": 401420,
+    "nota": 27,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-frontal|m": {
+  "ts": 1795778017949,
+  "itens": [
+   {
+    "id": "syfDrU220FU",
+    "titulo": "Como fazer agachamento frontal",
+    "canal": "Leandro Twin",
+    "dur": 158,
+    "views": 104600,
+    "nota": 93.5,
+    "fem": false
+   },
+   {
+    "id": "pgCQf0wmplI",
+    "titulo": "LUIZ SALLES EXPLICA A DIFERENÇA ENTRE AGACHAMENTO FRONTAL E NORMAL #SHORTS #TREINO #MUSCULAÇÃO",
+    "canal": "O CLÁSSICO ",
+    "dur": 71,
+    "views": 18062,
+    "nota": 75.6,
+    "fem": false
+   },
+   {
+    "id": "Ets0ZGbU99E",
+    "titulo": "Agachamento Frontal com Barra (Barbell Front Squat) - Execução",
+    "canal": "Treinador Paulinho Gomes",
+    "dur": 26,
+    "views": 763,
+    "nota": 74.2,
+    "fem": false
+   },
+   {
+    "id": "jxZhLBOoXJg",
+    "titulo": "AGACHAMENTO FRONTAL - Potencialize seu ganho de coxas.",
+    "canal": "Tay Training",
+    "dur": 302,
+    "views": 186127,
+    "nota": 66.2,
+    "fem": true
+   },
+   {
+    "id": "WpEbJmkWdr0",
+    "titulo": "Agachamento frontal #academia #musculacao",
+    "canal": "Tay Training",
+    "dur": 61,
+    "views": 95707,
+    "nota": 65.5,
+    "fem": true
+   },
+   {
+    "id": "Lk2bQ4INdlA",
+    "titulo": "AGACHAMENTO FRONTAL - 3 DICAS PARA FAZER CERTO",
+    "canal": "Fit Nerdz",
+    "dur": 371,
+    "views": 80850,
+    "nota": 50.3,
+    "fem": false
+   },
+   {
+    "id": "5zjT7n6FfGY",
+    "titulo": "Agachamento frontal com halteres",
+    "canal": "ALISSON BANDINI",
+    "dur": 8,
+    "views": 167974,
+    "nota": 30.1,
+    "fem": false
+   },
+   {
+    "id": "VagwTIgAG6c",
+    "titulo": "Agachamento Goblet OU agachamento frontal com halteres - Exercício para quadríceps",
+    "canal": "Amanda Pires - Treinadora & Atleta Wellness",
+    "dur": 14,
+    "views": 71431,
+    "nota": -18.9,
+    "fem": true
+   }
+  ]
+ },
+ "agachamento-frontal|f": {
+  "ts": 1795778018310,
+  "itens": [
+   {
+    "id": "jxZhLBOoXJg",
+    "titulo": "AGACHAMENTO FRONTAL - Potencialize seu ganho de coxas.",
+    "canal": "Tay Training",
+    "dur": 302,
+    "views": 186127,
+    "nota": 98.2,
+    "fem": true
+   },
+   {
+    "id": "F4IzWV8cg8g",
+    "titulo": "o jeito certo de fazer agachamento",
+    "canal": "viva saudavel",
+    "dur": 15,
+    "views": 1155631,
+    "nota": 55,
+    "fem": false
+   },
+   {
+    "id": "5zjT7n6FfGY",
+    "titulo": "Agachamento frontal com halteres",
+    "canal": "ALISSON BANDINI",
+    "dur": 8,
+    "views": 167974,
+    "nota": 30.1,
+    "fem": false
+   },
+   {
+    "id": "5kutNfBQ98U",
+    "titulo": "Agachamento frontal no Smith",
+    "canal": "Bliss Academia",
+    "dur": 6,
+    "views": 19994,
+    "nota": 7.8,
+    "fem": false
+   },
+   {
+    "id": "cKOGPq52LbU",
+    "titulo": "4 VARIAÇÕES DE AGACHAMENTOS COM 1 HALTER 🔥 #definir #tonificar #foco #agachamento",
+    "canal": "Simone Leal - Women's Coach",
+    "dur": 7,
+    "views": 634902,
+    "nota": 6.5,
+    "fem": true
+   },
+   {
+    "id": "9qwvgBHdml0",
+    "titulo": "Execução correta Agachamento Sumô",
+    "canal": "Jussara Thomaz",
+    "dur": 12,
+    "views": 306100,
+    "nota": -4.3,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-no-bosu|m": {
+  "ts": 1795778018666,
+  "itens": [
+   {
+    "id": "W7Y8J8yrsDA",
+    "titulo": "AGACHAMENTO NO BOSU   ISOMETRICO",
+    "canal": " GUSTAVO PERSONAL",
+    "dur": 53,
+    "views": 205,
+    "nota": 76.8,
+    "fem": false
+   },
+   {
+    "id": "SPKhS3vaZjw",
+    "titulo": "COMO FAZ? AGACHAMENTO ISOMÉTRICO NO BOSU INVERSO",
+    "canal": "Academia Status Sports l Santo André",
+    "dur": 28,
+    "views": 28,
+    "nota": 74.7,
+    "fem": false
+   },
+   {
+    "id": "_Q4I7YPyU-0",
+    "titulo": "COMO FAZ? AGACHAMENTO NO BOSU INVERSO",
+    "canal": "Academia Status Sports l Santo André",
+    "dur": 35,
+    "views": 8,
+    "nota": 73.4,
+    "fem": false
+   },
+   {
+    "id": "J71KL234THI",
+    "titulo": "AGACHAMENTO BOSU",
+    "canal": "Conquiste Saude Academia",
+    "dur": 15,
+    "views": 524,
+    "nota": 71.8,
+    "fem": false
+   },
+   {
+    "id": "hMro62yddxA",
+    "titulo": "COMO FAZ? AGACHAMENTO LIVRE NO BOSU",
+    "canal": "Academia Status Sports l Santo André",
+    "dur": 24,
+    "views": 6,
+    "nota": 65.1,
+    "fem": false
+   },
+   {
+    "id": "K09YoDnn3c4",
+    "titulo": "Treino de equilíbrio e estabilidade no BOSU - Smart Fit",
+    "canal": "Smart Fit ",
+    "dur": 153,
+    "views": 183477,
+    "nota": 53.2,
+    "fem": false
+   },
+   {
+    "id": "k2_hozsqcRo",
+    "titulo": "AGACHAMENTO NO BOSU",
+    "canal": "ACADEMIA OVERALL SPORTS",
+    "dur": 14,
+    "views": 5205,
+    "nota": 34.3,
+    "fem": false
+   },
+   {
+    "id": "bIkKK7x4RFk",
+    "titulo": "AGACHAMENTO NO BOSU",
+    "canal": "Studio Fitness Guerlandi",
+    "dur": 9,
+    "views": 1069,
+    "nota": 32.6,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-no-bosu|f": {
+  "ts": 1795778019009,
+  "itens": [
+   {
+    "id": "J71KL234THI",
+    "titulo": "AGACHAMENTO BOSU",
+    "canal": "Conquiste Saude Academia",
+    "dur": 15,
+    "views": 524,
+    "nota": 71.8,
+    "fem": false
+   },
+   {
+    "id": "cFSwZVevS4s",
+    "titulo": "Agachamento sobre o Bosu",
+    "canal": "Jú Martins",
+    "dur": 19,
+    "views": 474,
+    "nota": 71.7,
+    "fem": false
+   },
+   {
+    "id": "Fwhb31CT-CM",
+    "titulo": "Bosu Squat",
+    "canal": "Austin Longevity Clinic",
+    "dur": 21,
+    "views": 15180,
+    "nota": 50.5,
+    "fem": false
+   },
+   {
+    "id": "vbY3cifMKdQ",
+    "titulo": "Agachamento unilateral no BOSU — equilíbrio e controle total",
+    "canal": "TH3 Training",
+    "dur": 15,
+    "views": 4481,
+    "nota": 46.1,
+    "fem": false
+   },
+   {
+    "id": "k2_hozsqcRo",
+    "titulo": "AGACHAMENTO NO BOSU",
+    "canal": "ACADEMIA OVERALL SPORTS",
+    "dur": 14,
+    "views": 5205,
+    "nota": 34.3,
+    "fem": false
+   },
+   {
+    "id": "MM7ZpWrkmj8",
+    "titulo": "Agachamento Bosu",
+    "canal": "PRIME FITNESS ACADEMIA",
+    "dur": 8,
+    "views": 1825,
+    "nota": 33.2,
+    "fem": false
+   },
+   {
+    "id": "KliIgsjDbUs",
+    "titulo": "Agachamento no Bosu!",
+    "canal": "Inspire Pilates ",
+    "dur": 12,
+    "views": 1427,
+    "nota": 32.9,
+    "fem": false
+   },
+   {
+    "id": "bIkKK7x4RFk",
+    "titulo": "AGACHAMENTO NO BOSU",
+    "canal": "Studio Fitness Guerlandi",
+    "dur": 9,
+    "views": 1069,
+    "nota": 32.6,
+    "fem": false
+   }
+  ]
+ },
+ "bicicleta-ergometrica|m": {
+  "ts": 1795778019336,
+  "itens": [
+   {
+    "id": "vhB0iekZWuk",
+    "titulo": "como fazer Cardio na Bicicleta Ergométrica (moderado) #academia #fitness",
+    "canal": "Douglastronger Condicionamento Físico",
+    "dur": 18,
+    "views": 1400,
+    "nota": 82.9,
+    "fem": false
+   },
+   {
+    "id": "v_h7lHYsV_U",
+    "titulo": "Treino intenso com a nova bicicleta ergométrica de spinning da Yangfit! 🚴‍♂💪",
+    "canal": "Yangfit Brasil | Oficial",
+    "dur": 17,
+    "views": 1190173,
+    "nota": 80,
+    "fem": false
+   },
+   {
+    "id": "zFSTteth0qU",
+    "titulo": "Pedalar na bicicleta ergométrica é uma ótima maneira de melhorar a saúde",
+    "canal": "Yangfit Brasil",
+    "dur": 12,
+    "views": 1808788,
+    "nota": 40,
+    "fem": false
+   },
+   {
+    "id": "aLi4HPtJB2U",
+    "titulo": "Transforme sua casa em uma academia! Bicicleta ergométrica prática e confortável",
+    "canal": "DICAS DA LAÍS",
+    "dur": 10,
+    "views": 1307597,
+    "nota": 40,
+    "fem": false
+   },
+   {
+    "id": "tqOoAmK0Ddw",
+    "titulo": "Aprenda a ajustar a bike de spinning para fazer um bom treino💪🏾",
+    "canal": "Personal / Binho Coach ",
+    "dur": 38,
+    "views": 185074,
+    "nota": 15.2,
+    "fem": false
+   },
+   {
+    "id": "Qh2-cdxhIVc",
+    "titulo": "O cardio na bike é meu momento.  Acesse o perfil da @odinfit e use o 🎟️ EUDELEEUDELA",
+    "canal": "eudeleeudela",
+    "dur": 15,
+    "views": 2216684,
+    "nota": 15,
+    "fem": false
+   },
+   {
+    "id": "esjWj3fA84E",
+    "titulo": "Faça esse treino de Bike Spinning em Casa e tenha bons resultados (Pode ser feito no rolo)",
+    "canal": "Minha Bike Life Style",
+    "dur": 56,
+    "views": 271572,
+    "nota": 13.6,
+    "fem": false
+   },
+   {
+    "id": "D7oQfQiE00A",
+    "titulo": "Veja como regular a bike de ciclismo indoor - Spinning",
+    "canal": "Danilo Heraclio",
+    "dur": 57,
+    "views": 157255,
+    "nota": 13,
+    "fem": false
+   }
+  ]
+ },
+ "bicicleta-ergometrica|f": {
+  "ts": 1795778019678,
+  "itens": [
+   {
+    "id": "eZPSwRImpfY",
+    "titulo": "5 benefícios da bicicleta ergométrica no dia a dia... #bike #fitness #academia #eumaisfitness",
+    "canal": "Eu Mais Fitness",
+    "dur": 57,
+    "views": 304215,
+    "nota": 70.7,
+    "fem": false
+   },
+   {
+    "id": "cHq-P6T35CU",
+    "titulo": "A bicicleta ergométrica é um excelente exercício para quem tem desgaste na articulação do joelho.",
+    "canal": "Dr. Gabriel Azzini",
+    "dur": 61,
+    "views": 53844,
+    "nota": 64.8,
+    "fem": false
+   },
+   {
+    "id": "42k54J59SaQ",
+    "titulo": "Bicicleta horizontal - ajuste",
+    "canal": "adrianarrosa",
+    "dur": 43,
+    "views": 2604,
+    "nota": 48.5,
+    "fem": false
+   },
+   {
+    "id": "tgq4RYSMP-s",
+    "titulo": "📍ESTEIRA OU BICICLETA PARA PERDER POCHETE? #paulomuzy #emagrecer #perderpeso",
+    "canal": "Ciência do Treino",
+    "dur": 15,
+    "views": 151985,
+    "nota": 45,
+    "fem": false
+   },
+   {
+    "id": "zFSTteth0qU",
+    "titulo": "Pedalar na bicicleta ergométrica é uma ótima maneira de melhorar a saúde",
+    "canal": "Yangfit Brasil",
+    "dur": 12,
+    "views": 1808788,
+    "nota": 40,
+    "fem": false
+   },
+   {
+    "id": "3XbWkBpenhQ",
+    "titulo": "Cárdio na bike pra definir as coxas! Repita essa sequência por 15min 🔥 #shorts #bike #fitness",
+    "canal": "ANA SENSOLO",
+    "dur": 49,
+    "views": 146941,
+    "nota": 32.9,
+    "fem": true
+   },
+   {
+    "id": "esjWj3fA84E",
+    "titulo": "Faça esse treino de Bike Spinning em Casa e tenha bons resultados (Pode ser feito no rolo)",
+    "canal": "Minha Bike Life Style",
+    "dur": 56,
+    "views": 271572,
+    "nota": 13.6,
+    "fem": false
+   },
+   {
+    "id": "pqOLmprwRWQ",
+    "titulo": "Como pedalar em pé na bike 💪🏻🚴🏻‍♀️#academia #bikers #emagrecimento #motivation",
+    "canal": "Danieli Saraiva",
+    "dur": 45,
+    "views": 128072,
+    "nota": 12.8,
+    "fem": false
+   }
+  ]
+ },
+ "rolo-de-espuma-no-quadriceps|m": {
+  "ts": 1795778020006,
+  "itens": [
+   {
+    "id": "Wrqc9OHJbOE",
+    "titulo": "Foam Roller Bridge Hamstring Curls | Strengthen Your Hamstrings & Glutes",
+    "canal": "Lauren McMillin | Yoga & Movement",
+    "dur": 47,
+    "views": 1524,
+    "nota": 8,
+    "fem": false
+   },
+   {
+    "id": "C8Q7iksWNes",
+    "titulo": "Kneeling Sissy Squat for Bigger Quads | Proper Form, Common Mistakes & Progressions",
+    "canal": "Jayd Harrison | Personal Trainer",
+    "dur": 156,
+    "views": 969,
+    "nota": 7.5,
+    "fem": false
+   },
+   {
+    "id": "EGWvYSUbJeY",
+    "titulo": "Bridging with Feet on Foam Roller Strength Stability",
+    "canal": "Dr. Ali Marty, PT | runDisney running coach",
+    "dur": 24,
+    "views": 230,
+    "nota": 5.9,
+    "fem": false
+   },
+   {
+    "id": "tcdgal1epsI",
+    "titulo": "Como regular cadeira extensora #shorts",
+    "canal": "Leandro Twin",
+    "dur": 53,
+    "views": 88801,
+    "nota": 2.4,
+    "fem": false
+   },
+   {
+    "id": "H4u3J3Spcvw",
+    "titulo": "Thoracic Extension on a Foam Roller: Mobility Exercise",
+    "canal": "OPAL Movement Therapy",
+    "dur": 53,
+    "views": 63093,
+    "nota": 2,
+    "fem": false
+   },
+   {
+    "id": "btcGESnaub8",
+    "titulo": "TREINO DE FEMORAL STIFF",
+    "canal": "Kadu Atos 16:31",
+    "dur": 20,
+    "views": 233,
+    "nota": -2.1,
+    "fem": false
+   },
+   {
+    "id": "Z2pV-oPlBsA",
+    "titulo": "Auto Liberação Miofascial",
+    "canal": "Personal Verner Roberto",
+    "dur": 344,
+    "views": 16,
+    "nota": -4.9,
+    "fem": false
+   },
+   {
+    "id": "u68RNdfZymA",
+    "titulo": "Técnica correta cadeira extensora",
+    "canal": "Juarez Trancoso",
+    "dur": 5,
+    "views": 722295,
+    "nota": -31.4,
+    "fem": false
+   }
+  ]
+ },
+ "rolo-de-espuma-no-quadriceps|f": {
+  "ts": 1795778020308,
+  "itens": [
+   {
+    "id": "uDEIfA6a4uw",
+    "titulo": "Hamstring Bridge Variations to Build Lower Body Strength for Women Over 40",
+    "canal": "Jennifer Mary Elizabeth",
+    "dur": 693,
+    "views": 248,
+    "nota": -1,
+    "fem": true
+   },
+   {
+    "id": "0FlRmQSFguE",
+    "titulo": "Maximize Your Cheer Performance: Quick Foam Rolling Routine for Flexibility and Recovery",
+    "canal": "Home Fitness Zone",
+    "dur": 35,
+    "views": 846,
+    "nota": 7.3,
+    "fem": false
+   },
+   {
+    "id": "ttrrtfCmJh8",
+    "titulo": "| INCRÍVEL | QUADRIL SOLTO EM 3 MINUTOS",
+    "canal": "Raphael Galvão Fisioterapia",
+    "dur": 38,
+    "views": 333042,
+    "nota": -6.2,
+    "fem": false
+   },
+   {
+    "id": "iDinm9Ith2I",
+    "titulo": "Hipertrofia para Glúteos e Posterior de Coxa - Stiff",
+    "canal": "Ju Brito",
+    "dur": 29,
+    "views": 7244,
+    "nota": -14.3,
+    "fem": false
+   },
+   {
+    "id": "u68RNdfZymA",
+    "titulo": "Técnica correta cadeira extensora",
+    "canal": "Juarez Trancoso",
+    "dur": 5,
+    "views": 722295,
+    "nota": -31.4,
+    "fem": false
+   },
+   {
+    "id": "ctSP3nJxoE0",
+    "titulo": "How to Do Leg Extensions at Home | DIY Leg Extension Hack (Bench + Foam Roller)",
+    "canal": "Moms Fit Life",
+    "dur": 54,
+    "views": 162,
+    "nota": -32.5,
+    "fem": false
+   }
+  ]
+ },
+ "cadeira-adutora|m": {
+  "ts": 1795778020672,
+  "itens": [
+   {
+    "id": "Wf602gn_9zU",
+    "titulo": "Como fazer cadeira adutora",
+    "canal": "Leandro Twin",
+    "dur": 95,
+    "views": 429253,
+    "nota": 95.1,
+    "fem": false
+   },
+   {
+    "id": "ZZp5_OS_sTA",
+    "titulo": "Como fazer a cadeira adutora",
+    "canal": "Juarez Trancoso",
+    "dur": 86,
+    "views": 24250,
+    "nota": 86,
+    "fem": false
+   },
+   {
+    "id": "8ITuDovX6Zw",
+    "titulo": "Cadeira Adutora: dica simples que ajuda a definir e perder gordura na parte de dentro das coxas",
+    "canal": "Caio Signoretti",
+    "dur": 406,
+    "views": 122778,
+    "nota": 56.7,
+    "fem": false
+   },
+   {
+    "id": "GljAOyT5xLI",
+    "titulo": "Cadeira abdutora - Dicas simples para fazer correto e pegar mais o bumbum | Glúteo médio",
+    "canal": "Caio Signoretti",
+    "dur": 274,
+    "views": 106099,
+    "nota": 52.6,
+    "fem": false
+   },
+   {
+    "id": "B-2lEIr2sfs",
+    "titulo": "CADEIRA ADUTORA | Aprenda como definir a parte interna da coxa.",
+    "canal": "Tay Training",
+    "dur": 410,
+    "views": 901082,
+    "nota": 50.9,
+    "fem": true
+   },
+   {
+    "id": "1aATfJITaIw",
+    "titulo": "CADEIRA ADUTORA",
+    "canal": "Rodrigo rf",
+    "dur": 6,
+    "views": 133729,
+    "nota": 43.8,
+    "fem": false
+   },
+   {
+    "id": "u68RNdfZymA",
+    "titulo": "Técnica correta cadeira extensora",
+    "canal": "Juarez Trancoso",
+    "dur": 5,
+    "views": 722295,
+    "nota": 16.6,
+    "fem": false
+   },
+   {
+    "id": "nabhYLtz8Gg",
+    "titulo": "Cadeira abdutora",
+    "canal": "Ricardo Cipolli",
+    "dur": 6,
+    "views": 720334,
+    "nota": 12.6,
+    "fem": false
+   }
+  ]
+ },
+ "cadeira-adutora|f": {
+  "ts": 1795778021058,
+  "itens": [
+   {
+    "id": "B-2lEIr2sfs",
+    "titulo": "CADEIRA ADUTORA | Aprenda como definir a parte interna da coxa.",
+    "canal": "Tay Training",
+    "dur": 410,
+    "views": 901082,
+    "nota": 82.9,
+    "fem": true
+   },
+   {
+    "id": "zmmgrcRZc4I",
+    "titulo": "O SEU BUMBUM VAI EXPLODIR COM ESSA TÉCNICA NA CADEIRA ABDUTORA",
+    "canal": "Amanda Biuger | Academia",
+    "dur": 290,
+    "views": 53090,
+    "nota": 73.8,
+    "fem": true
+   },
+   {
+    "id": "Wf602gn_9zU",
+    "titulo": "Como fazer cadeira adutora",
+    "canal": "Leandro Twin",
+    "dur": 95,
+    "views": 429253,
+    "nota": 65.1,
+    "fem": false
+   },
+   {
+    "id": "S9OtoSJdMWo",
+    "titulo": "Cadeira Abdutora: o exercício para glúteos firmes e bem trabalhados. Foque no controle e amplitude.",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 52,
+    "views": 517460,
+    "nota": 58.3,
+    "fem": true
+   },
+   {
+    "id": "jWzATwN-J5c",
+    "titulo": "CADEIRA ADUTORA",
+    "canal": "Priscila Miranda",
+    "dur": 5,
+    "views": 23,
+    "nota": 48.5,
+    "fem": true
+   },
+   {
+    "id": "UA4r6un0AAM",
+    "titulo": "Cadeira abdutora",
+    "canal": "Erica Santos",
+    "dur": 26,
+    "views": 146984,
+    "nota": 44.9,
+    "fem": false
+   },
+   {
+    "id": "GljAOyT5xLI",
+    "titulo": "Cadeira abdutora - Dicas simples para fazer correto e pegar mais o bumbum | Glúteo médio",
+    "canal": "Caio Signoretti",
+    "dur": 274,
+    "views": 106099,
+    "nota": 34.6,
+    "fem": false
+   },
+   {
+    "id": "u68RNdfZymA",
+    "titulo": "Técnica correta cadeira extensora",
+    "canal": "Juarez Trancoso",
+    "dur": 5,
+    "views": 722295,
+    "nota": 16.6,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-sumo|m": {
+  "ts": 1795778021454,
+  "itens": [
+   {
+    "id": "-4mbprALquk",
+    "titulo": "Aprenda o agachamento sumô  do jeito certo! #short #academia #musculação #fitness",
+    "canal": "ANA SENSOLO",
+    "dur": 60,
+    "views": 1305073,
+    "nota": 78,
+    "fem": true
+   },
+   {
+    "id": "SozaXNWVZxA",
+    "titulo": "Como fazer agachamento SUMÔ ativando mais o GLÚTEO",
+    "canal": "Tay Training",
+    "dur": 262,
+    "views": 688138,
+    "nota": 69.6,
+    "fem": true
+   },
+   {
+    "id": "7x1Utd3hIVw",
+    "titulo": "O SEGREDO PARA DEFINIR O GLÚTEO NO AGACHAMENTO SUMÔ",
+    "canal": "Amanda Biuger | Academia",
+    "dur": 309,
+    "views": 37973,
+    "nota": 56.4,
+    "fem": true
+   },
+   {
+    "id": "uXsHFdEiMH8",
+    "titulo": "Agachamento Sumô Halter",
+    "canal": "Mario Bolito",
+    "dur": 21,
+    "views": 393087,
+    "nota": 51,
+    "fem": false
+   },
+   {
+    "id": "9qwvgBHdml0",
+    "titulo": "Execução correta Agachamento Sumô",
+    "canal": "Jussara Thomaz",
+    "dur": 12,
+    "views": 306100,
+    "nota": 48.7,
+    "fem": false
+   },
+   {
+    "id": "sjJef9mSazw",
+    "titulo": "Já salva pra fazer o sumô do jeito certo✅E comenta aqui “TURBINADA”.",
+    "canal": "Tay Training",
+    "dur": 152,
+    "views": 165924,
+    "nota": 41,
+    "fem": true
+   },
+   {
+    "id": "uSbxGCa71PU",
+    "titulo": "5 MAIORES ERROS NO AGACHAMENTO SUMÔ",
+    "canal": "Tay Training",
+    "dur": 396,
+    "views": 297333,
+    "nota": 39.7,
+    "fem": true
+   },
+   {
+    "id": "lNDaqKJ2sec",
+    "titulo": "Levantamento Terra Sumô: ajustes que fazem a diferença! 🔥",
+    "canal": "Hosaka Personal",
+    "dur": 20,
+    "views": 521779,
+    "nota": 38.3,
+    "fem": false
+   }
+  ]
+ },
+ "agachamento-sumo|f": {
+  "ts": 1795778021831,
+  "itens": [
+   {
+    "id": "SozaXNWVZxA",
+    "titulo": "Como fazer agachamento SUMÔ ativando mais o GLÚTEO",
+    "canal": "Tay Training",
+    "dur": 262,
+    "views": 688138,
+    "nota": 101.6,
+    "fem": true
+   },
+   {
+    "id": "-4mbprALquk",
+    "titulo": "Aprenda o agachamento sumô  do jeito certo! #short #academia #musculação #fitness",
+    "canal": "ANA SENSOLO",
+    "dur": 60,
+    "views": 1305073,
+    "nota": 98,
+    "fem": true
+   },
+   {
+    "id": "sjJef9mSazw",
+    "titulo": "Já salva pra fazer o sumô do jeito certo✅E comenta aqui “TURBINADA”.",
+    "canal": "Tay Training",
+    "dur": 152,
+    "views": 165924,
+    "nota": 73,
+    "fem": true
+   },
+   {
+    "id": "uSbxGCa71PU",
+    "titulo": "5 MAIORES ERROS NO AGACHAMENTO SUMÔ",
+    "canal": "Tay Training",
+    "dur": 396,
+    "views": 297333,
+    "nota": 71.7,
+    "fem": true
+   },
+   {
+    "id": "shzuGpBi2d0",
+    "titulo": "Agachamento Sumô com Halteres Focado nos Glúteos:#agachamentosumo #musculação #treinofeminino",
+    "canal": "Hosaka Personal",
+    "dur": 19,
+    "views": 94570,
+    "nota": 61.4,
+    "fem": false
+   },
+   {
+    "id": "9qwvgBHdml0",
+    "titulo": "Execução correta Agachamento Sumô",
+    "canal": "Jussara Thomaz",
+    "dur": 12,
+    "views": 306100,
+    "nota": 48.7,
+    "fem": false
+   },
+   {
+    "id": "lNDaqKJ2sec",
+    "titulo": "Levantamento Terra Sumô: ajustes que fazem a diferença! 🔥",
+    "canal": "Hosaka Personal",
+    "dur": 20,
+    "views": 521792,
+    "nota": 38.3,
+    "fem": false
+   },
+   {
+    "id": "1ts5EMmdTBQ",
+    "titulo": "TERRA SUMÔ",
+    "canal": "Vane Fit",
+    "dur": 9,
+    "views": 653325,
+    "nota": 6.5,
+    "fem": false
+   }
+  ]
+ },
+ "kettlebell-swing|m": {
+  "ts": 1795778022188,
+  "itens": [
+   {
+    "id": "MB87gQFA_y0",
+    "titulo": "Tutorial do Hamoy: como executar o Kettlebell Swing com perfeição",
+    "canal": "Iridium Labs",
+    "dur": 285,
+    "views": 131796,
+    "nota": 87.8,
+    "fem": false
+   },
+   {
+    "id": "ZAtoPYSgql0",
+    "titulo": "Your kettlebell swing is only as good as your set up 💣",
+    "canal": "Bij & Gab - Kettlebell Athletes",
+    "dur": 41,
+    "views": 2067126,
+    "nota": 80,
+    "fem": false
+   },
+   {
+    "id": "1cVT3ee9mgU",
+    "titulo": "Kettlebell Swing",
+    "canal": "StrongFirst",
+    "dur": 27,
+    "views": 1823880,
+    "nota": 80,
+    "fem": false
+   },
+   {
+    "id": "SR_4kUbkEaw",
+    "titulo": "The 🔑 to Kettlebell Swings",
+    "canal": "Monroe Miller",
+    "dur": 16,
+    "views": 1617218,
+    "nota": 70,
+    "fem": false
+   },
+   {
+    "id": "sSESeQAir2M",
+    "titulo": "How To Do A Kettlebell Swing | The Right Way | Well+Good",
+    "canal": "Well+Good",
+    "dur": 153,
+    "views": 1105587,
+    "nota": 70,
+    "fem": false
+   },
+   {
+    "id": "3lMRRqyTuK8",
+    "titulo": "STOP Squatting Your Kettlebell Swings! 😳 Do THIS Instead for Power & Results 🔥",
+    "canal": "Go with JO FITNESS",
+    "dur": 7,
+    "views": 960223,
+    "nota": 40,
+    "fem": false
+   },
+   {
+    "id": "BZbeDQTfKg4",
+    "titulo": "APRENDA TUDO SOBRE KB SWING",
+    "canal": "Hopper Nutrition",
+    "dur": 469,
+    "views": 37208,
+    "nota": 34.4,
+    "fem": false
+   }
+  ]
+ },
+ "kettlebell-swing|f": {
+  "ts": 1795778022548,
+  "itens": [
+   {
+    "id": "MB87gQFA_y0",
+    "titulo": "Tutorial do Hamoy: como executar o Kettlebell Swing com perfeição",
+    "canal": "Iridium Labs",
+    "dur": 285,
+    "views": 131796,
+    "nota": 75.8,
+    "fem": false
+   },
+   {
+    "id": "XytYquByZOo",
+    "titulo": "KETTLEBELL SWING - COMO FAZER - KB  Execução correta! #exercicio #academia #dicadetreino #musculação",
+    "canal": "Gustavo Sapere ",
+    "dur": 149,
+    "views": 2725,
+    "nota": 71.6,
+    "fem": false
+   },
+   {
+    "id": "sSESeQAir2M",
+    "titulo": "How To Do A Kettlebell Swing | The Right Way | Well+Good",
+    "canal": "Well+Good",
+    "dur": 153,
+    "views": 1105587,
+    "nota": 70,
+    "fem": false
+   },
+   {
+    "id": "SR_4kUbkEaw",
+    "titulo": "The 🔑 to Kettlebell Swings",
+    "canal": "Monroe Miller",
+    "dur": 16,
+    "views": 1617218,
+    "nota": 70,
+    "fem": false
+   },
+   {
+    "id": "q43ih5x4_hM",
+    "titulo": "Swing. Como fazer e para que serve?",
+    "canal": "Ro Clivati",
+    "dur": 215,
+    "views": 21114,
+    "nota": 60.8,
+    "fem": false
+   },
+   {
+    "id": "3lMRRqyTuK8",
+    "titulo": "STOP Squatting Your Kettlebell Swings! 😳 Do THIS Instead for Power & Results 🔥",
+    "canal": "Go with JO FITNESS",
+    "dur": 7,
+    "views": 960223,
+    "nota": 40,
+    "fem": false
+   },
+   {
+    "id": "d94xX-AQZ0A",
+    "titulo": "The American Kettlebell Swing | Exercise Tutorial",
+    "canal": "Onnit",
+    "dur": 14,
+    "views": 614082,
+    "nota": 39.5,
+    "fem": false
+   },
+   {
+    "id": "BZbeDQTfKg4",
+    "titulo": "APRENDA TUDO SOBRE KB SWING",
+    "canal": "Hopper Nutrition",
+    "dur": 469,
+    "views": 37208,
+    "nota": 34.4,
+    "fem": false
+   }
+  ]
+ },
+ "coice-no-cabo|m": {
+  "ts": 1795778022897,
+  "itens": [
+   {
+    "id": "ph1JuNsv-d0",
+    "titulo": "Tríceps coice na polia",
+    "canal": "Team Olympus Class",
+    "dur": 20,
+    "views": 464996,
+    "nota": 18.2,
+    "fem": false
+   },
+   {
+    "id": "xGM6YEIXlJU",
+    "titulo": "GLÚTEO COICE NA POLIA",
+    "canal": "Vane Fit",
+    "dur": 86,
+    "views": 202362,
+    "nota": 17.3,
+    "fem": false
+   },
+   {
+    "id": "bJ8KLIqvlfw",
+    "titulo": "Glúteo coice na polia - técnica correta 💪🏽 #shorts #gym #fitness #gluteos #viralshorts",
+    "canal": "ANA SENSOLO",
+    "dur": 21,
+    "views": 357699,
+    "nota": 15.9,
+    "fem": true
+   },
+   {
+    "id": "uhKCb3JMld4",
+    "titulo": "Variação Glúteo no Cabo | Treino de Gluteos",
+    "canal": "Dicas Fitness",
+    "dur": 7,
+    "views": 373185,
+    "nota": 5.9,
+    "fem": false
+   },
+   {
+    "id": "ToE6yT5pHZ0",
+    "titulo": "MELHOR exercício de glúteo na polia!",
+    "canal": "Victor Barreto Personal",
+    "dur": 24,
+    "views": 1600542,
+    "nota": -21,
+    "fem": false
+   },
+   {
+    "id": "puc_YO75nZU",
+    "titulo": "VARIAÇÕES DE EXERCÍCIOS PARA GLÚTEOS NA POLIA 🍑",
+    "canal": "Vane Fit",
+    "dur": 18,
+    "views": 143555,
+    "nota": -23.1,
+    "fem": false
+   },
+   {
+    "id": "qpyncVUwcCU",
+    "titulo": "🔥 GLÚTEO NA POLIA: O SEGREDO PARA UM BUMBUM MAIS REDONDO! 🍑",
+    "canal": "Hosaka Personal",
+    "dur": 18,
+    "views": 54958,
+    "nota": -24.1,
+    "fem": false
+   },
+   {
+    "id": "Gf4Q7iYFMd0",
+    "titulo": "GLÚTEO COICE NA POLIA ✅ #academia #motivation",
+    "canal": "Vane Fit",
+    "dur": 13,
+    "views": 10372,
+    "nota": -26,
+    "fem": false
+   }
+  ]
+ },
+ "coice-no-cabo|f": {
+  "ts": 1795778023293,
+  "itens": [
+   {
+    "id": "S2_Rsx-Ud2w",
+    "titulo": "GLÚTEO coice na polia - Como fazer do jeito CERTO e sem DOR na lombar",
+    "canal": "ANA SENSOLO",
+    "dur": 375,
+    "views": 121711,
+    "nota": 11.7,
+    "fem": true
+   },
+   {
+    "id": "ph1JuNsv-d0",
+    "titulo": "Tríceps coice na polia",
+    "canal": "Team Olympus Class",
+    "dur": 20,
+    "views": 464996,
+    "nota": 6.2,
+    "fem": false
+   },
+   {
+    "id": "XHzluMzeIqE",
+    "titulo": "Saiba como se posicionar no exercício glúteo na polia. #angelaborges #treinofeminino #gluteo",
+    "canal": "Angela Borges",
+    "dur": 51,
+    "views": 120220,
+    "nota": -23.3,
+    "fem": false
+   },
+   {
+    "id": "XYCCcD0MxN8",
+    "titulo": "GLÚTEO NA POLIA do jeito CERTO - Sem doer a lombar",
+    "canal": "Tay Training",
+    "dur": 379,
+    "views": 921567,
+    "nota": -36.1,
+    "fem": true
+   },
+   {
+    "id": "W4fJRBkY_yk",
+    "titulo": "Glúteo Cruzado na polia",
+    "canal": "Alessandro Detmann",
+    "dur": 12,
+    "views": 472646,
+    "nota": -61.8,
+    "fem": false
+   },
+   {
+    "id": "2aEx45AyMYs",
+    "titulo": "Glúteo Máquina",
+    "canal": "SKYFIT Academia SJC LESTE",
+    "dur": 6,
+    "views": 289351,
+    "nota": -62.3,
+    "fem": false
+   }
+  ]
+ },
+ "abducao-com-elastico|m": {
+  "ts": 1795778023672,
+  "itens": [
+   {
+    "id": "YxyVgm4bpmc",
+    "titulo": "DoFit - Biblioteca do Movimento - Abdução de quadril com elástico no joelho",
+    "canal": "DoFit",
+    "dur": 17,
+    "views": 29168,
+    "nota": 68.2,
+    "fem": false
+   },
+   {
+    "id": "TXM4PXqam84",
+    "titulo": "ABDUÇÃO DE QUADRIL C: MINI BAND SOLO",
+    "canal": "VIDA Academia",
+    "dur": 18,
+    "views": 48123,
+    "nota": 43.7,
+    "fem": false
+   },
+   {
+    "id": "GgGb_0ESHdw",
+    "titulo": "Guia de Execução para Abdução de Quadril com Miniband deitado com as pernas esticadas.",
+    "canal": "Treinadora Sarah Castro",
+    "dur": 146,
+    "views": 2215,
+    "nota": 22.4,
+    "fem": false
+   },
+   {
+    "id": "19ow5_fBaws",
+    "titulo": "Abdução de quadril com elástico",
+    "canal": " Raio x na musculação ",
+    "dur": 6,
+    "views": 130,
+    "nota": 22.3,
+    "fem": false
+   },
+   {
+    "id": "ukW7wkohl8I",
+    "titulo": "Abdução em pé com band",
+    "canal": "Kirra Fitness ",
+    "dur": 6,
+    "views": 69081,
+    "nota": 12.1,
+    "fem": false
+   },
+   {
+    "id": "Hq5yHf0wqeQ",
+    "titulo": "ABDUÇÃO DE QUADRIL COM ELÁSTICO (Sentado no Banco)",
+    "canal": "IGOR LORENZZATO ASSESSORIA ESPORTIVA",
+    "dur": 6,
+    "views": 1428,
+    "nota": 10.9,
+    "fem": false
+   },
+   {
+    "id": "7PQqndTi0cs",
+    "titulo": "Músculos rotadores externos de quadril: localização e fortalecimento #cinesioterapia #exercícios",
+    "canal": "Além da Cinesioterapia",
+    "dur": 16,
+    "views": 700815,
+    "nota": 6.6,
+    "fem": false
+   },
+   {
+    "id": "PTl4823MgP4",
+    "titulo": "Abdução deitado (mini band) - @rosaavict",
+    "canal": "Victor Rosa",
+    "dur": 11,
+    "views": 30243,
+    "nota": -8.8,
+    "fem": false
+   }
+  ]
+ },
+ "abducao-com-elastico|f": {
+  "ts": 1795778024052,
+  "itens": [
+   {
+    "id": "QcpElla9IjE",
+    "titulo": "Abdução com elástico",
+    "canal": "Energy Fitness",
+    "dur": 13,
+    "views": 8599,
+    "nota": 34.8,
+    "fem": false
+   },
+   {
+    "id": "GgGb_0ESHdw",
+    "titulo": "Guia de Execução para Abdução de Quadril com Miniband deitado com as pernas esticadas.",
+    "canal": "Treinadora Sarah Castro",
+    "dur": 146,
+    "views": 2215,
+    "nota": 22.4,
+    "fem": false
+   },
+   {
+    "id": "z9NSF-9vAac",
+    "titulo": "Abdução de Quadril em Pé com Elástico Mini Band",
+    "canal": "Paulo Sérgio Personal",
+    "dur": 5,
+    "views": 10978,
+    "nota": 15.1,
+    "fem": false
+   },
+   {
+    "id": "7PQqndTi0cs",
+    "titulo": "Músculos rotadores externos de quadril: localização e fortalecimento #cinesioterapia #exercícios",
+    "canal": "Além da Cinesioterapia",
+    "dur": 16,
+    "views": 700815,
+    "nota": 6.6,
+    "fem": false
+   },
+   {
+    "id": "wt1Pr9ph1UY",
+    "titulo": "EXERCÍCIO ABDUÇÃO DE QUADRIL EM PE C/ MINI BAND - PANOBIANCO ACADEMIA SÃO VICENTE",
+    "canal": "Panobianco São Vicente - Emmerich",
+    "dur": 8,
+    "views": 31280,
+    "nota": 3.2,
+    "fem": false
+   },
+   {
+    "id": "Hq5yHf0wqeQ",
+    "titulo": "ABDUÇÃO DE QUADRIL COM ELÁSTICO (Sentado no Banco)",
+    "canal": "IGOR LORENZZATO ASSESSORIA ESPORTIVA",
+    "dur": 6,
+    "views": 1428,
+    "nota": -7.1,
+    "fem": false
+   },
+   {
+    "id": "QVnDNc7ZK5U",
+    "titulo": "ABDUÇÃO DE QUADRIL SENTADO COM FAIXA ELÁSTICA",
+    "canal": "Studio Fitness Guerlandi",
+    "dur": 9,
+    "views": 6420,
+    "nota": -26.5,
+    "fem": false
+   }
+  ]
+ },
+ "cadeira-abdutora|m": {
+  "ts": 1795778024373,
+  "itens": [
+   {
+    "id": "e2gmqTG1OgQ",
+    "titulo": "Como fazer cadeira abdutora",
+    "canal": "Leandro Twin",
+    "dur": 74,
+    "views": 208848,
+    "nota": 94.3,
+    "fem": false
+   },
+   {
+    "id": "GljAOyT5xLI",
+    "titulo": "Cadeira abdutora - Dicas simples para fazer correto e pegar mais o bumbum | Glúteo médio",
+    "canal": "Caio Signoretti",
+    "dur": 274,
+    "views": 106099,
+    "nota": 85.6,
+    "fem": false
+   },
+   {
+    "id": "UA4r6un0AAM",
+    "titulo": "Cadeira abdutora",
+    "canal": "Erica Santos",
+    "dur": 26,
+    "views": 146984,
+    "nota": 77.9,
+    "fem": false
+   },
+   {
+    "id": "_vDDFsPbubs",
+    "titulo": "Como GANHAR GLÚTEO na cadeira Abdutora",
+    "canal": "Tay Training",
+    "dur": 348,
+    "views": 803739,
+    "nota": 59.8,
+    "fem": true
+   },
+   {
+    "id": "f_bdEC-njpg",
+    "titulo": "✅FAÇA ISSO PARA CRESCER O SEU GLÚTEO NA CADEIRA ABDUTORA #musculacao #academia #treino #fit",
+    "canal": "Amanda Biuger | Academia",
+    "dur": 60,
+    "views": 307461,
+    "nota": 58.7,
+    "fem": true
+   },
+   {
+    "id": "445U95few3w",
+    "titulo": "CADEIRA ABDUTORA",
+    "canal": "Método Vencedor ",
+    "dur": 12,
+    "views": 25061,
+    "nota": 36,
+    "fem": false
+   },
+   {
+    "id": "u68RNdfZymA",
+    "titulo": "Técnica correta cadeira extensora",
+    "canal": "Juarez Trancoso",
+    "dur": 5,
+    "views": 722295,
+    "nota": 16.6,
+    "fem": false
+   },
+   {
+    "id": "c4SMuGBjTzY",
+    "titulo": "CADEIRA EXTENSORA x CADEIRA FLEXORA",
+    "canal": "Vane Fit",
+    "dur": 11,
+    "views": 292684,
+    "nota": -2.3,
+    "fem": false
+   }
+  ]
+ },
+ "cadeira-abdutora|f": {
+  "ts": 1795778024728,
+  "itens": [
+   {
+    "id": "_vDDFsPbubs",
+    "titulo": "Como GANHAR GLÚTEO na cadeira Abdutora",
+    "canal": "Tay Training",
+    "dur": 348,
+    "views": 803739,
+    "nota": 91.8,
+    "fem": true
+   },
+   {
+    "id": "PxRi21NhbMk",
+    "titulo": "O SEGREDO DA CADEIRA ABDUTORA PARA EMPINAR O BUMBUM",
+    "canal": "Treino em Foco",
+    "dur": 35,
+    "views": 185269,
+    "nota": 78.2,
+    "fem": false
+   },
+   {
+    "id": "UA4r6un0AAM",
+    "titulo": "Cadeira abdutora",
+    "canal": "Erica Santos",
+    "dur": 26,
+    "views": 146984,
+    "nota": 77.9,
+    "fem": false
+   },
+   {
+    "id": "VCh7H67QdqE",
+    "titulo": "COMO EXECUTAR A CADEIRA ABDUTORA? NÃO ERRE MAIS.  #academia #musculação  #treinodegluteos #treino",
+    "canal": "Personal Gustavo Teixeira",
+    "dur": 49,
+    "views": 268787,
+    "nota": 76.6,
+    "fem": false
+   },
+   {
+    "id": "AmKyDqbuGzk",
+    "titulo": "CADEIRA ABDUTORA COMO FAZER",
+    "canal": "Laércio Refundini",
+    "dur": 80,
+    "views": 73465,
+    "nota": 75.2,
+    "fem": false
+   },
+   {
+    "id": "GljAOyT5xLI",
+    "titulo": "Cadeira abdutora - Dicas simples para fazer correto e pegar mais o bumbum | Glúteo médio",
+    "canal": "Caio Signoretti",
+    "dur": 274,
+    "views": 106099,
+    "nota": 67.6,
+    "fem": false
+   },
+   {
+    "id": "zd06DHpjRmY",
+    "titulo": "CADEIRA ABDUTORA (EXECUÇÃO CORRETA)",
+    "canal": "Adrenalit",
+    "dur": 11,
+    "views": 52351,
+    "nota": 46.8,
+    "fem": false
+   },
+   {
+    "id": "u68RNdfZymA",
+    "titulo": "Técnica correta cadeira extensora",
+    "canal": "Juarez Trancoso",
+    "dur": 5,
+    "views": 722295,
+    "nota": 16.6,
+    "fem": false
+   }
+  ]
+ },
+ "step-up|m": {
+  "ts": 1795778025121,
+  "itens": [
+   {
+    "id": "qw-U0jC8U6Q",
+    "titulo": "STEP UP - subida no step - COMO FAZER! Execução correta! #dicas #exercicio #academia #dicadetreino",
+    "canal": "Gustavo Sapere ",
+    "dur": 149,
+    "views": 10181,
+    "nota": 91,
+    "fem": false
+   },
+   {
+    "id": "VVtc2hgP6Eg",
+    "titulo": "Step up do jeito certo.",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 63,
+    "views": 16442,
+    "nota": 63.5,
+    "fem": true
+   },
+   {
+    "id": "ld08FKjJkeU",
+    "titulo": "STEP UP COM HALTER - como executar da forma correta",
+    "canal": "Vane Fit",
+    "dur": 87,
+    "views": 43100,
+    "nota": 58.6,
+    "fem": false
+   },
+   {
+    "id": "S3Af98IwVcs",
+    "titulo": "Step Up: um exercício completo para trabalhar força, equilíbrio e glúteos e coxas.",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 47,
+    "views": 202824,
+    "nota": 58.3,
+    "fem": true
+   },
+   {
+    "id": "hmyKV9tUkHc",
+    "titulo": "Step ups tip👌🏻 #stepup #glutes #quads #workoutips #fitnesstips #gymtips",
+    "canal": "DilekFit",
+    "dur": 10,
+    "views": 1643865,
+    "nota": 40,
+    "fem": false
+   },
+   {
+    "id": "SF8RinhmBE4",
+    "titulo": "🚨 Você está fazendo o Step Up ERRADO e desperdiçando crescimento no glúteo! 😱##gluteosdefinidos",
+    "canal": "Rodrigo Costa | Treinador de Elite",
+    "dur": 8,
+    "views": 50672,
+    "nota": 34.8,
+    "fem": false
+   },
+   {
+    "id": "2bPG0d294yc",
+    "titulo": "COMO EXECUTAR A SUBIDA NO CAIXOTE? NÃO ERRE MAIS. #academia #musculação #treino #treinodegluteos",
+    "canal": "Personal Gustavo Teixeira",
+    "dur": 51,
+    "views": 79415,
+    "nota": 28.2,
+    "fem": false
+   },
+   {
+    "id": "VV0YIQc04B8",
+    "titulo": "COMO ATIVAR O GLÚTEO NO STIFF? ✅🦵 #maxtitanium #wellness #stiff #legday #maromba #treino #academia",
+    "canal": "Max Titanium",
+    "dur": 31,
+    "views": 347436,
+    "nota": -2.1,
+    "fem": false
+   }
+  ]
+ },
+ "step-up|f": {
+  "ts": 1795778025551,
+  "itens": [
+   {
+    "id": "VVtc2hgP6Eg",
+    "titulo": "Step up do jeito certo.",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 63,
+    "views": 16442,
+    "nota": 95.5,
+    "fem": true
+   },
+   {
+    "id": "S3Af98IwVcs",
+    "titulo": "Step Up: um exercício completo para trabalhar força, equilíbrio e glúteos e coxas.",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 47,
+    "views": 202824,
+    "nota": 90.3,
+    "fem": true
+   },
+   {
+    "id": "VpPTNgNYc6c",
+    "titulo": "STEP-UP + GLÚTEO CANELEIRA: BISET - GABRIEL SALES PERSONAL TRAINER ",
+    "canal": "Gabriel Sales - Personal Trainer ",
+    "dur": 74,
+    "views": 566,
+    "nota": 51.9,
+    "fem": false
+   },
+   {
+    "id": "hmyKV9tUkHc",
+    "titulo": "Step ups tip👌🏻 #stepup #glutes #quads #workoutips #fitnesstips #gymtips",
+    "canal": "DilekFit",
+    "dur": 10,
+    "views": 1643865,
+    "nota": 40,
+    "fem": false
+   },
+   {
+    "id": "SF8RinhmBE4",
+    "titulo": "🚨 Você está fazendo o Step Up ERRADO e desperdiçando crescimento no glúteo! 😱##gluteosdefinidos",
+    "canal": "Rodrigo Costa | Treinador de Elite",
+    "dur": 8,
+    "views": 50672,
+    "nota": 16.8,
+    "fem": false
+   },
+   {
+    "id": "VQ3idU0WSWg",
+    "titulo": "Step up com halter",
+    "canal": "Facility Fitness",
+    "dur": 12,
+    "views": 99810,
+    "nota": 9.5,
+    "fem": false
+   },
+   {
+    "id": "ho6RHQuqftY",
+    "titulo": "Qual o melhor exercício para o GLÚTEO? Subida com caneleira ou halteres",
+    "canal": "Tay Training",
+    "dur": 381,
+    "views": 209936,
+    "nota": -9.7,
+    "fem": true
+   }
+  ]
+ },
+ "ponte-unilateral-no-pilates|m": {
+  "ts": 1795778025920,
+  "itens": [
+   {
+    "id": "OULoOrQGTTY",
+    "titulo": "Ponte unilateral",
+    "canal": "Treinadora Sarah Castro",
+    "dur": 118,
+    "views": 6344,
+    "nota": 57.8,
+    "fem": false
+   },
+   {
+    "id": "2qBIZo4ngpA",
+    "titulo": "PONTE PARA GLUTEOS UNILATERAL",
+    "canal": "Clínica WA Saúde Integrada Waltão Abreu",
+    "dur": 55,
+    "views": 34413,
+    "nota": 51.7,
+    "fem": false
+   },
+   {
+    "id": "nH3pZ3qxwJ0",
+    "titulo": "DICAS DE PILATES | EXERCÍCIO PARA LOMBAR - A PONTE",
+    "canal": "Patricia Bueno | Pilates",
+    "dur": 158,
+    "views": 3951,
+    "nota": 37.3,
+    "fem": true
+   },
+   {
+    "id": "4AeXJJRhkMw",
+    "titulo": "COMO REALIZAR ELEVAÇÃO PÉLVICA UNILATERAL - Fisioprev",
+    "canal": "Guilherme Stellbrink I FisioPrev ",
+    "dur": 108,
+    "views": 194868,
+    "nota": 27.9,
+    "fem": false
+   },
+   {
+    "id": "6jS6aH-78w4",
+    "titulo": "PONTE GLÚTEO",
+    "canal": "Personal Thais Oliveira",
+    "dur": 148,
+    "views": 83482,
+    "nota": 9,
+    "fem": true
+   },
+   {
+    "id": "7PQqndTi0cs",
+    "titulo": "Músculos rotadores externos de quadril: localização e fortalecimento #cinesioterapia #exercícios",
+    "canal": "Além da Cinesioterapia",
+    "dur": 16,
+    "views": 700815,
+    "nota": 6.6,
+    "fem": false
+   }
+  ]
+ },
+ "ponte-unilateral-no-pilates|f": {
+  "ts": 1795778026239,
+  "itens": [
+   {
+    "id": "6jS6aH-78w4",
+    "titulo": "PONTE GLÚTEO",
+    "canal": "Personal Thais Oliveira",
+    "dur": 148,
+    "views": 83482,
+    "nota": 41,
+    "fem": true
+   },
+   {
+    "id": "sEw8EGZBC1w",
+    "titulo": "Prancha abdominal: jeito errado x certo! #shorts #abdomen #treino #musculação #fitness",
+    "canal": "ANA SENSOLO",
+    "dur": 33,
+    "views": 573074,
+    "nota": 18.4,
+    "fem": true
+   },
+   {
+    "id": "7PQqndTi0cs",
+    "titulo": "Músculos rotadores externos de quadril: localização e fortalecimento #cinesioterapia #exercícios",
+    "canal": "Além da Cinesioterapia",
+    "dur": 16,
+    "views": 700815,
+    "nota": 6.6,
+    "fem": false
+   },
+   {
+    "id": "7HWdwvAQFuY",
+    "titulo": "Abdução com Caneleira Deitada",
+    "canal": "Treinador Tollendal",
+    "dur": 22,
+    "views": 193040,
+    "nota": 5.2,
+    "fem": false
+   },
+   {
+    "id": "ohxyKQzZ2xM",
+    "titulo": "⚡️Faça PRANCHA corretamente com esse vídeo! #treino #prancha",
+    "canal": "Secafit - App para você treinar e emagrecer",
+    "dur": 9,
+    "views": 507244,
+    "nota": -23.7,
+    "fem": false
+   },
+   {
+    "id": "ffHr8a6DRvU",
+    "titulo": "A maneira correta de fazer prancha abdominal ✅",
+    "canal": "Hosaka Personal",
+    "dur": 10,
+    "views": 901818,
+    "nota": -31.1,
+    "fem": false
+   },
+   {
+    "id": "D8MAOeOockw",
+    "titulo": "3 Ênfases diferentes | Elevação Pélvica Exercicio",
+    "canal": "Dicas Fitness",
+    "dur": 6,
+    "views": 282030,
+    "nota": -34.4,
+    "fem": false
+   }
+  ]
+ },
+ "flexao-nordica|m": {
+  "ts": 1795778026595,
+  "itens": [
+   {
+    "id": "Q1uhiTjZDqs",
+    "titulo": "Passo a passo para fazer a Flexão Nórdica",
+    "canal": "Rodrigo Zago Treinador",
+    "dur": 106,
+    "views": 318719,
+    "nota": 94.8,
+    "fem": false
+   },
+   {
+    "id": "VXBXiOvl4cI",
+    "titulo": "Flexão nórdica🤦🏽‍♂️💩🙊😉🙉",
+    "canal": "Dr. Paulo Gentil",
+    "dur": 43,
+    "views": 40530,
+    "nota": 82.5,
+    "fem": false
+   },
+   {
+    "id": "UMpiXRRfYpc",
+    "titulo": "Flexão nórdica falhou #fisica #curiosidades",
+    "canal": "Física Flávio",
+    "dur": 16,
+    "views": 427570,
+    "nota": 79.1,
+    "fem": false
+   },
+   {
+    "id": "1gX_9k2R0KA",
+    "titulo": "Novo estudo sobre a Flexão Nórdica",
+    "canal": "Iridium Labs",
+    "dur": 61,
+    "views": 26294,
+    "nota": 76,
+    "fem": false
+   },
+   {
+    "id": "fpMOSztlDPA",
+    "titulo": "FLEXÃO NÓRDICA, UM DOS EXERCÍCIOS MAIS DIFÍCEIS PRA FEMORAL #cariani #balestrin #japamorfo #treino",
+    "canal": "Crônicas da Maromba",
+    "dur": 60,
+    "views": 2125,
+    "nota": 73.3,
+    "fem": false
+   },
+   {
+    "id": "OxpcVVyavIs",
+    "titulo": "Nordic Curl - Flexão Nórdica #hamstrings #legday #posterior #pernas",
+    "canal": "Lucas Castro - A Base Training ",
+    "dur": 15,
+    "views": 9271,
+    "nota": 64.9,
+    "fem": false
+   },
+   {
+    "id": "SKyPSkDVQzY",
+    "titulo": "DO ZERO AO HERÓI: FLEXÃO NÓRDICA DO INICIANTES AO AVANÇADO!",
+    "canal": "Prof. Dr. João Moura",
+    "dur": 522,
+    "views": 1835,
+    "nota": 52.2,
+    "fem": false
+   },
+   {
+    "id": "6-whtNg0lKg",
+    "titulo": "Nordic Hamstring (Flexão Nórdica) no Smith",
+    "canal": "Vamos Pro Corre!",
+    "dur": 15,
+    "views": 64924,
+    "nota": 49,
+    "fem": false
+   }
+  ]
+ },
+ "flexao-nordica|f": {
+  "ts": 1795778026961,
+  "itens": [
+   {
+    "id": "3YhwgUtk3a4",
+    "titulo": "como fazer flexão nórdica no smith adaptado #exercício #fitness #training #emagrecimento #legs",
+    "canal": "Douglastronger Condicionamento Físico",
+    "dur": 19,
+    "views": 1386,
+    "nota": 46.9,
+    "fem": false
+   },
+   {
+    "id": "WMmdNC1qr8k",
+    "titulo": "Banco Romano, descubra agora como fazer!",
+    "canal": "Hosaka Personal",
+    "dur": 21,
+    "views": 131020,
+    "nota": 14.8,
+    "fem": false
+   },
+   {
+    "id": "oMIugtPQ36A",
+    "titulo": "VOCÊ TÁ FAZENDO EXTENSÃO DE LOMBAR DO JEITO CERTO? VEJA ISSO!",
+    "canal": "Hosaka Personal",
+    "dur": 27,
+    "views": 226154,
+    "nota": 5.4,
+    "fem": false
+   },
+   {
+    "id": "A0BEnLmGbrE",
+    "titulo": "RDL vs SDL #youtubeshorts #viral #trending #fitness #onlinecoach #shorts #rdl #sdl #tutorial",
+    "canal": "Bianca G",
+    "dur": 9,
+    "views": 1740874,
+    "nota": -15,
+    "fem": false
+   },
+   {
+    "id": "IRz4e6uYAGU",
+    "titulo": "Melhore sua execução na mesa flexora com essas dicas! 🦵🔥",
+    "canal": "Hosaka Personal",
+    "dur": 11,
+    "views": 163541,
+    "nota": -33,
+    "fem": false
+   },
+   {
+    "id": "wo84GQdFvg4",
+    "titulo": "VOCÊ SABIA DESSA DIFERENÇA ENTRE OS TIPOS DE AFUNDO?",
+    "canal": "Hosaka Personal",
+    "dur": 14,
+    "views": 1407134,
+    "nota": -33,
+    "fem": false
+   },
+   {
+    "id": "DQ4-HXFlKXI",
+    "titulo": "Leg press 45 -  como fazer corretamente ☝️#treino #treinodeperna #quadriceps #legpress #legworkout",
+    "canal": "Miqueias Alves Personal",
+    "dur": 7,
+    "views": 1098070,
+    "nota": -39,
+    "fem": false
+   }
+  ]
+ },
+ "flexora-no-trx|m": {
+  "ts": 1795778027335,
+  "itens": [
+   {
+    "id": "4cdUaHja354",
+    "titulo": "Como fazer exercício na Flexora - Fisioprev",
+    "canal": "Guilherme Stellbrink I FisioPrev ",
+    "dur": 126,
+    "views": 1225,
+    "nota": 63.7,
+    "fem": false
+   },
+   {
+    "id": "vI4kpwXIcZ8",
+    "titulo": "TRX Hamstring Curl",
+    "canal": "Austin Longevity Clinic",
+    "dur": 20,
+    "views": 80934,
+    "nota": 52.3,
+    "fem": false
+   },
+   {
+    "id": "RkEHyudfkyM",
+    "titulo": "TRX Hamstring Curl",
+    "canal": "TRXtraining",
+    "dur": 103,
+    "views": 51171,
+    "nota": 51.8,
+    "fem": false
+   },
+   {
+    "id": "qH1J2mkO_FE",
+    "titulo": "Flexora no TRX (flexão de joelho). #posterior #treinoemcasa #shorts",
+    "canal": "Glaycon Vaz",
+    "dur": 9,
+    "views": 218,
+    "nota": 22.9,
+    "fem": false
+   },
+   {
+    "id": "3tphkUGDX9s",
+    "titulo": "TRX Hamstring Curl",
+    "canal": "University of Denver Sports Performance",
+    "dur": 9,
+    "views": 15518,
+    "nota": 10.5,
+    "fem": false
+   },
+   {
+    "id": "iZ86ye5xdV4",
+    "titulo": "TRX T Raise",
+    "canal": "High Performance HQ",
+    "dur": 6,
+    "views": 6399,
+    "nota": 9.5,
+    "fem": false
+   },
+   {
+    "id": "GHar7RpOJrg",
+    "titulo": "Agachamento no TRX",
+    "canal": "Adrenalina Training",
+    "dur": 7,
+    "views": 11424,
+    "nota": 2.1,
+    "fem": false
+   },
+   {
+    "id": "PeTDEIuUU_0",
+    "titulo": "TRX Leg Curl",
+    "canal": "Titan Strength",
+    "dur": 14,
+    "views": 11136,
+    "nota": 2.1,
+    "fem": false
+   }
+  ]
+ },
+ "flexora-no-trx|f": {
+  "ts": 1795778027613,
+  "itens": [
+   {
+    "id": "F4IzWV8cg8g",
+    "titulo": "o jeito certo de fazer agachamento",
+    "canal": "viva saudavel",
+    "dur": 15,
+    "views": 1155631,
+    "nota": 7,
+    "fem": false
+   },
+   {
+    "id": "KxLnNgBFsCg",
+    "titulo": "Flexão de joelho com caneleira",
+    "canal": "Vane Fit",
+    "dur": 47,
+    "views": 7082,
+    "nota": 1.6,
+    "fem": false
+   },
+   {
+    "id": "U9y14C-iw1U",
+    "titulo": "Dica infalível para fazer o AGACHAMENTO AFUNDO",
+    "canal": "Ceiçafitness",
+    "dur": 22,
+    "views": 1242929,
+    "nota": -1,
+    "fem": false
+   },
+   {
+    "id": "x0waoZh8pnk",
+    "titulo": "AGACHAMENTO HACK: OS DETALHES QUE FAZEM SEUS QUADRÍCEPS EVOLUIREM DE VERDADE!",
+    "canal": "Hosaka Personal",
+    "dur": 18,
+    "views": 675509,
+    "nota": -21.4,
+    "fem": false
+   },
+   {
+    "id": "poAnWrA7DSU",
+    "titulo": "Afundo! Aprenda a fazer corretamente sem sentir dores no joelho.",
+    "canal": "JHONATHAN PERSONAL",
+    "dur": 10,
+    "views": 917579,
+    "nota": -23.1,
+    "fem": false
+   },
+   {
+    "id": "wo84GQdFvg4",
+    "titulo": "VOCÊ SABIA DESSA DIFERENÇA ENTRE OS TIPOS DE AFUNDO?",
+    "canal": "Hosaka Personal",
+    "dur": 14,
+    "views": 1407134,
+    "nota": -33,
+    "fem": false
+   },
+   {
+    "id": "cKOGPq52LbU",
+    "titulo": "4 VARIAÇÕES DE AGACHAMENTOS COM 1 HALTER 🔥 #definir #tonificar #foco #agachamento",
+    "canal": "Simone Leal - Women's Coach",
+    "dur": 7,
+    "views": 634902,
+    "nota": -41.5,
+    "fem": true
+   },
+   {
+    "id": "7mOXAuYCiH8",
+    "titulo": "Qual é a diferença entre levantamento terra e stiff? #fit #fitness #exercício #fitgym #curiosidades",
+    "canal": "Estilo de Vida Fit e Dietas",
+    "dur": 6,
+    "views": 1921038,
+    "nota": -49,
+    "fem": false
+   }
+  ]
+ },
+ "bom-dia-com-elastico|m": {
+  "ts": 1795778028044,
+  "itens": [
+   {
+    "id": "4o2J3nqVUrE",
+    "titulo": "Exercício Bom dia Livre - ( Good Morning ).",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 57,
+    "views": 48843,
+    "nota": 40.1,
+    "fem": true
+   },
+   {
+    "id": "zBOIGEBMRTs",
+    "titulo": "Bom Dia no Smith.",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 55,
+    "views": 18508,
+    "nota": 19,
+    "fem": true
+   },
+   {
+    "id": "a2VnvP996_U",
+    "titulo": "5 TOP exercícios de COSTAS em 🏠 com FAIXA ELÁSTICA!💪🏻  👍🏻❤️Curtiu?📲Já salva pra fazer depois!",
+    "canal": "Professora Maromba & André Motta Personal",
+    "dur": 24,
+    "views": 92734,
+    "nota": 18.4,
+    "fem": false
+   },
+   {
+    "id": "KSz1zZdBSY8",
+    "titulo": "“Bom dia” C/ a Barra.",
+    "canal": "Felipe Farias FIRME & FORTE",
+    "dur": 6,
+    "views": 54661,
+    "nota": 18.2,
+    "fem": false
+   },
+   {
+    "id": "9prcXIdXev0",
+    "titulo": "Dumbbell Good Morning",
+    "canal": "BestFit Training",
+    "dur": 19,
+    "views": 346641,
+    "nota": 13.8,
+    "fem": false
+   },
+   {
+    "id": "sZh34IQQhfs",
+    "titulo": "Exercício Bom Dia : FAÇA CERTO e Veja seus Glúteos aumentar",
+    "canal": "Dicas Fitness",
+    "dur": 13,
+    "views": 28724,
+    "nota": 11.5,
+    "fem": false
+   },
+   {
+    "id": "xhWtJkMt5Xs",
+    "titulo": "Ativação de Glúteo com Miniband",
+    "canal": "Consultoria RB",
+    "dur": 15,
+    "views": 346252,
+    "nota": 5.8,
+    "fem": false
+   },
+   {
+    "id": "hU164PF34hE",
+    "titulo": "Essa gordurinha incomoda muita gente né? Me conta se é uma queixa sua?",
+    "canal": "Carol Borba",
+    "dur": 50,
+    "views": 638045,
+    "nota": 2.5,
+    "fem": true
+   }
+  ]
+ },
+ "bom-dia-com-elastico|f": {
+  "ts": 1795778028390,
+  "itens": [
+   {
+    "id": "nN9uU5q96tU",
+    "titulo": "BENEFÍCIOS DO EXERCÍCIO BOM DIA!",
+    "canal": "Personal Gisele Costa",
+    "dur": 35,
+    "views": 3307,
+    "nota": 57.1,
+    "fem": false
+   },
+   {
+    "id": "KSz1zZdBSY8",
+    "titulo": "“Bom dia” C/ a Barra.",
+    "canal": "Felipe Farias FIRME & FORTE",
+    "dur": 6,
+    "views": 54661,
+    "nota": 0.2,
+    "fem": false
+   },
+   {
+    "id": "hJCL_qK8gB4",
+    "titulo": "TREINO DE PEITO EM APENAS 20 MINUTOS COM ELÁSTICO",
+    "canal": "Workout Motivação",
+    "dur": 6,
+    "views": 957546,
+    "nota": -16.4,
+    "fem": false
+   },
+   {
+    "id": "3zLP_LuaDpw",
+    "titulo": "Treino com Faixa Elástica! Pra fazer em casa 🏠 #treino #miniband",
+    "canal": "Secafit - App para você treinar e emagrecer",
+    "dur": 12,
+    "views": 2217186,
+    "nota": -25,
+    "fem": false
+   },
+   {
+    "id": "87R7-PfGc0E",
+    "titulo": "Step Up: quadríceps ou glúteos? É o ângulo que vai mudar tudo",
+    "canal": "Jessica Mohr Personal Trainer ",
+    "dur": 12,
+    "views": 228213,
+    "nota": -30.6,
+    "fem": true
+   },
+   {
+    "id": "9qwvgBHdml0",
+    "titulo": "Execução correta Agachamento Sumô",
+    "canal": "Jussara Thomaz",
+    "dur": 12,
+    "views": 306100,
+    "nota": -52.3,
+    "fem": false
+   }
+  ]
+ },
+ "panturrilha-unilateral-com-halter|m": {
+  "ts": 1795778028761,
+  "itens": [
+   {
+    "id": "eKM9BEkK9o4",
+    "titulo": "Panturrilha Unilateral Em Pé Com Halter",
+    "canal": "Cloud Gym",
+    "dur": 28,
+    "views": 3547,
+    "nota": 73.9,
+    "fem": false
+   },
+   {
+    "id": "CdC4g2UJHkA",
+    "titulo": "Panturrilha livre (anilha) unilateral com halteres. Treinador @juniorsansil",
+    "canal": "Junior Sansil | Treinador",
+    "dur": 37,
+    "views": 761,
+    "nota": 64.2,
+    "fem": false
+   },
+   {
+    "id": "okRAnKNlemE",
+    "titulo": "PANTURRILHA EM PÉ UNILATERAL COM KETTLEBELL OU HALTER",
+    "canal": "thiago ogama",
+    "dur": 19,
+    "views": 5922,
+    "nota": 52.4,
+    "fem": false
+   },
+   {
+    "id": "wyxIL7484io",
+    "titulo": "Panturrilha unilateral com halter - @rosaavict",
+    "canal": "Victor Rosa",
+    "dur": 11,
+    "views": 11581,
+    "nota": 35.2,
+    "fem": false
+   },
+   {
+    "id": "QS2nYfJJ9iQ",
+    "titulo": "Panturrilha em pé unilateral com o halter",
+    "canal": "Helton Lourenço",
+    "dur": 7,
+    "views": 5761,
+    "nota": 34.4,
+    "fem": false
+   },
+   {
+    "id": "_E-DwOzdRqU",
+    "titulo": "Panturrilha unilateral com halter - @rosaavict",
+    "canal": "Victor Rosa",
+    "dur": 11,
+    "views": 1040,
+    "nota": 32.5,
+    "fem": false
+   },
+   {
+    "id": "rbBDsGbNsnw",
+    "titulo": "Remada unilateral com halter – Erros comuns e dicas. Já cometeu algum erro desses? Já salva aí",
+    "canal": "Matheus Bortoluzzi",
+    "dur": 10,
+    "views": 7908613,
+    "nota": 21.3,
+    "fem": false
+   },
+   {
+    "id": "hjUuSB6QjSM",
+    "titulo": "Panturrilha com halteres",
+    "canal": "The Trainers Brazil",
+    "dur": 6,
+    "views": 27502,
+    "nota": 19.4,
+    "fem": false
+   }
+  ]
+ },
+ "panturrilha-unilateral-com-halter|f": {
+  "ts": 1795778029166,
+  "itens": [
+   {
+    "id": "_E-DwOzdRqU",
+    "titulo": "Panturrilha unilateral com halter - @rosaavict",
+    "canal": "Victor Rosa",
+    "dur": 11,
+    "views": 1039,
+    "nota": 32.5,
+    "fem": false
+   },
+   {
+    "id": "cRAooVpmNSc",
+    "titulo": "Panturrilha unilateral",
+    "canal": "Bliss Academia",
+    "dur": 8,
+    "views": 17054,
+    "nota": 18.9,
+    "fem": false
+   },
+   {
+    "id": "BTRbfHj4a-4",
+    "titulo": "VARIAÇÕES DE TREINO PARA PANTURRILHA! #renatocariani #dicas #panturrilha #treino #musculacao #foco",
+    "canal": "Master Class Renato Cariani",
+    "dur": 59,
+    "views": 89460,
+    "nota": 17,
+    "fem": false
+   },
+   {
+    "id": "1AuzVwnEOWA",
+    "titulo": "Panturrilha unilateral no step",
+    "canal": "oseutreino",
+    "dur": 12,
+    "views": 4721,
+    "nota": 9.5,
+    "fem": false
+   },
+   {
+    "id": "Mq3kaStyiIs",
+    "titulo": "Panturrilha em Pé Unilateral",
+    "canal": "Eduardo Macuglia",
+    "dur": 6,
+    "views": 31644,
+    "nota": 7.6,
+    "fem": false
+   }
+  ]
+ },
+ "pular-corda|m": {
+  "ts": 1795778029520,
+  "itens": [
+   {
+    "id": "KagS665YCrs",
+    "titulo": "Como pular corda fazendo passinho do boxe!?  #footwork #boxe #tutorial #youtubeshorts",
+    "canal": "Kevistenic",
+    "dur": 24,
+    "views": 615590,
+    "nota": 89.5,
+    "fem": false
+   },
+   {
+    "id": "25bNFXFgI5o",
+    "titulo": "🥊 Aprenda a pular corda de maneira simples e divertida. #boxing #boxefitness #treinodeboxe",
+    "canal": "TULIO BOXE",
+    "dur": 109,
+    "views": 147329,
+    "nota": 87.9,
+    "fem": false
+   },
+   {
+    "id": "LkASWb95_0Y",
+    "titulo": "PULAR CORDA SERVE COMO CARDIO? BALESTRIN RESPONDE – IRONCAST CORTES",
+    "canal": "CarianiTV",
+    "dur": 147,
+    "views": 306606,
+    "nota": 78.7,
+    "fem": false
+   },
+   {
+    "id": "HSW6j8_rJXw",
+    "titulo": "💥Como pular corda? #pularcorda #exercíciofísico #emagrecer",
+    "canal": "Você magra",
+    "dur": 19,
+    "views": 218514,
+    "nota": 78.3,
+    "fem": false
+   },
+   {
+    "id": "bB2BMeZTygg",
+    "titulo": "Pular corda para iniciantes - Forma correta, erros comuns e progressões",
+    "canal": "PedroFelipeFit",
+    "dur": 570,
+    "views": 1567596,
+    "nota": 63,
+    "fem": false
+   },
+   {
+    "id": "kBF9Upj-h9o",
+    "titulo": "9 BENEFÍCIOS de PULAR CORDA que vão te IMPRESSIONAR! (e Como Fazer Certo!)",
+    "canal": "MundoBoaForma",
+    "dur": 700,
+    "views": 410169,
+    "nota": 62,
+    "fem": false
+   },
+   {
+    "id": "HjC7nYW4FlI",
+    "titulo": "Como perder barriga pulando corda 🔥#pulandocorda #queimadiaria #barrigachapada #shorts",
+    "canal": "André Froed",
+    "dur": 23,
+    "views": 536700,
+    "nota": 60.3,
+    "fem": false
+   },
+   {
+    "id": "m5ag3NWFxF4",
+    "titulo": "🧗Pula corda emagrece🔥✔️",
+    "canal": "Emagrecendo Saudável",
+    "dur": 20,
+    "views": 973781,
+    "nota": 55,
+    "fem": false
+   }
+  ]
+ },
+ "pular-corda|f": {
+  "ts": 1795778029900,
+  "itens": [
+   {
+    "id": "d92naArlGp0",
+    "titulo": "Pulldown com corda: como fazer e trabalhar o grande dorsal",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 89,
+    "views": 104378,
+    "nota": 74.5,
+    "fem": true
+   },
+   {
+    "id": "SapM-j_3M20",
+    "titulo": "Aprenda a realizar a Puxada Aberta no Pulley",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 23,
+    "views": 419726,
+    "nota": 36.1,
+    "fem": true
+   },
+   {
+    "id": "GxN-pPIgAfM",
+    "titulo": "Tríceps corda na polia",
+    "canal": "Team Olympus Class",
+    "dur": 16,
+    "views": 568051,
+    "nota": 18.4,
+    "fem": false
+   },
+   {
+    "id": "-9QOMRXUSIg",
+    "titulo": "✅ Treino de Tríceps na Corda da forma Correta #treino #triceps",
+    "canal": "Secafit - App para você treinar e emagrecer",
+    "dur": 8,
+    "views": 672771,
+    "nota": 16.6,
+    "fem": false
+   },
+   {
+    "id": "Wec9Bp6_2P4",
+    "titulo": "Face pull corda Cross polia alta #gym #fitness #shorts  #trapezio #ombros",
+    "canal": "CarlosMarques.personal",
+    "dur": 17,
+    "views": 360298,
+    "nota": 9.9,
+    "fem": false
+   },
+   {
+    "id": "zwhQg6oEgTU",
+    "titulo": "Tríceps pulley (na polia) com barra reta #treinodetriceps",
+    "canal": "Queslo Sistemas",
+    "dur": 9,
+    "views": 405199,
+    "nota": -62,
+    "fem": false
+   },
+   {
+    "id": "rEtpJw7q2PE",
+    "titulo": "TREINO DE TRÍCEPS APENAS NA POLIA! #renatocariani #dicas #triceps #treino #academia #motivacao",
+    "canal": "Master Class Renato Cariani",
+    "dur": 5,
+    "views": 1820855,
+    "nota": -73,
+    "fem": false
+   }
+  ]
+ },
+ "panturrilha-no-smith|m": {
+  "ts": 1795778030266,
+  "itens": [
+   {
+    "id": "12_-N79aAeA",
+    "titulo": "Panturrilha no smith, como fazer sem correr riscos ✅",
+    "canal": "Tales Ferreira Personal",
+    "dur": 52,
+    "views": 45952,
+    "nota": 86.7,
+    "fem": false
+   },
+   {
+    "id": "Bfu6-o4QnOc",
+    "titulo": "Panturrilha no Smith",
+    "canal": "MyTrainingPRO",
+    "dur": 58,
+    "views": 242751,
+    "nota": 78.5,
+    "fem": false
+   },
+   {
+    "id": "r7OC-a9dCd4",
+    "titulo": "Panturrilha no Smith",
+    "canal": "MyTrainingPRO",
+    "dur": 55,
+    "views": 74230,
+    "nota": 77.2,
+    "fem": false
+   },
+   {
+    "id": "tZn54oiyEsI",
+    "titulo": "📍NÃO USE A SMITH PARA FAZER PANTURRILHA! #renatocariani #musculação #panturrilha",
+    "canal": "Ciência do Treino",
+    "dur": 23,
+    "views": 52180,
+    "nota": 76.8,
+    "fem": false
+   },
+   {
+    "id": "IuyHpM4I4eY",
+    "titulo": "PANTURRILHA NO SMITH",
+    "canal": "4Nutrition Oficial",
+    "dur": 16,
+    "views": 21947,
+    "nota": 75.9,
+    "fem": false
+   },
+   {
+    "id": "Gclkhn8iq8M",
+    "titulo": "Panturrilha no smith",
+    "canal": "Jauan Treinos",
+    "dur": 38,
+    "views": 4836,
+    "nota": 74.2,
+    "fem": false
+   },
+   {
+    "id": "erUNxqpFxkc",
+    "titulo": "Panturrilha no leg press 45 amplitude de movimento completa (ADMc) #execução #FCensina",
+    "canal": "Fisiculturismo Científico",
+    "dur": 7,
+    "views": 135800,
+    "nota": 6.8,
+    "fem": false
+   }
+  ]
+ },
+ "panturrilha-no-smith|f": {
+  "ts": 1795778030625,
+  "itens": [
+   {
+    "id": "T0BmZr1unig",
+    "titulo": "Panturrilha no Smith Machine",
+    "canal": "Waldemar Guimarães",
+    "dur": 341,
+    "views": 15153,
+    "nota": 75.5,
+    "fem": false
+   },
+   {
+    "id": "9zgPDaOzcCc",
+    "titulo": "Panturrilha Smith",
+    "canal": "Panobianco Nova Odessa",
+    "dur": 15,
+    "views": 7561,
+    "nota": 74.7,
+    "fem": false
+   },
+   {
+    "id": "RSORTcBJOeE",
+    "titulo": "Panturrilha no smith machine",
+    "canal": "Willian Gabriel",
+    "dur": 16,
+    "views": 421,
+    "nota": 59.6,
+    "fem": false
+   },
+   {
+    "id": "jpKjWNiE7lA",
+    "titulo": "Panturrilha no Smith",
+    "canal": "Beagarra Run - Assessoria Esportiva On-line ",
+    "dur": 12,
+    "views": 47806,
+    "nota": 36.7,
+    "fem": false
+   },
+   {
+    "id": "gg446nVZxuQ",
+    "titulo": "Panturrilha no smith",
+    "canal": "Seu Personal Max",
+    "dur": 7,
+    "views": 25620,
+    "nota": 36,
+    "fem": false
+   },
+   {
+    "id": "MgMARCYpP4E",
+    "titulo": "Panturrilha em Pé no Smith",
+    "canal": "SKYFIT Academia SJC LESTE",
+    "dur": 5,
+    "views": 5927,
+    "nota": 34.4,
+    "fem": false
+   }
+  ]
+ },
+ "alongamento-de-panturrilha-na-parede|m": {
+  "ts": 1795778030992,
+  "itens": [
+   {
+    "id": "kc2glDjeNfQ",
+    "titulo": "Alongamento Panturrilhas na Parede",
+    "canal": "Fisic Academia",
+    "dur": 16,
+    "views": 40182,
+    "nota": 76.5,
+    "fem": false
+   },
+   {
+    "id": "ltH2dnWUnPY",
+    "titulo": "ALONGAMENTO DA PANTURRILHA NA PAREDE - MÉTODO YOUFISIO",
+    "canal": "Canal das Fraturas",
+    "dur": 105,
+    "views": 37825,
+    "nota": 76.4,
+    "fem": false
+   },
+   {
+    "id": "UwZql3MUeX0",
+    "titulo": "Alongamento Panturrilha Parede",
+    "canal": "Marcus Abade Personal",
+    "dur": 20,
+    "views": 11827,
+    "nota": 75.2,
+    "fem": false
+   },
+   {
+    "id": "vzEerxxvlMQ",
+    "titulo": "Alongamento de panturrilha na parede",
+    "canal": "Geizi Power",
+    "dur": 57,
+    "views": 452,
+    "nota": 71.6,
+    "fem": false
+   },
+   {
+    "id": "--sHw6XucLI",
+    "titulo": "ALONGAMENTO - PANTURRILHA - Em pé na parede",
+    "canal": "Juliana Sá Personal",
+    "dur": 20,
+    "views": 4633,
+    "nota": 62.2,
+    "fem": true
+   },
+   {
+    "id": "sKt5LPHhHHs",
+    "titulo": "Alongamento de panturrilha na parede",
+    "canal": "Treinador Dan Santos",
+    "dur": 6,
+    "views": 3102,
+    "nota": 33.7,
+    "fem": false
+   },
+   {
+    "id": "KjLHkZQruc0",
+    "titulo": "Pés pronados - alongamento de panturrilha",
+    "canal": "Felps Treinador",
+    "dur": 13,
+    "views": 24991,
+    "nota": 19.3,
+    "fem": false
+   }
+  ]
+ },
+ "alongamento-de-panturrilha-na-parede|f": {
+  "ts": 1795778031361,
+  "itens": [
+   {
+    "id": "ltH2dnWUnPY",
+    "titulo": "ALONGAMENTO DA PANTURRILHA NA PAREDE - MÉTODO YOUFISIO",
+    "canal": "Canal das Fraturas",
+    "dur": 105,
+    "views": 37825,
+    "nota": 76.4,
+    "fem": false
+   },
+   {
+    "id": "UwZql3MUeX0",
+    "titulo": "Alongamento Panturrilha Parede",
+    "canal": "Marcus Abade Personal",
+    "dur": 20,
+    "views": 11827,
+    "nota": 75.2,
+    "fem": false
+   },
+   {
+    "id": "kc2glDjeNfQ",
+    "titulo": "Alongamento Panturrilhas na Parede",
+    "canal": "Fisic Academia",
+    "dur": 16,
+    "views": 40182,
+    "nota": 64.5,
+    "fem": false
+   },
+   {
+    "id": "dkZp19uh4Gk",
+    "titulo": "Alongamento Panturrilha",
+    "canal": " João Timóteo Treinador - Postura e Biomecânica ",
+    "dur": 15,
+    "views": 3023,
+    "nota": 45,
+    "fem": false
+   },
+   {
+    "id": "LFU_28wl7Oc",
+    "titulo": "Mobilidade 22 - Alongamento de panturrilhas na parede",
+    "canal": "Fit Camile",
+    "dur": 7,
+    "views": 1084,
+    "nota": 32.6,
+    "fem": false
+   },
+   {
+    "id": "AIpxYzuICS0",
+    "titulo": "Alongamento de Panturrilha na Parede | Mobilidade de Tornozelo",
+    "canal": "Elivelton dos Prazeres ",
+    "dur": 6,
+    "views": 185,
+    "nota": 30.7,
+    "fem": false
+   }
+  ]
+ },
+ "liberacao-de-panturrilha-com-bola|m": {
+  "ts": 1795778031680,
+  "itens": [
+   {
+    "id": "4gJ-RGULtBE",
+    "titulo": "LIBERAÇÃO MIOFACIAL: ARCO PLANTAR",
+    "canal": "VE Fit Academia",
+    "dur": 20,
+    "views": 287,
+    "nota": 22.8,
+    "fem": false
+   },
+   {
+    "id": "9EUF2OBaK8w",
+    "titulo": "Liberação Miofascial no Treinamento Funcional",
+    "canal": "IP.TreinamentoIntegrado",
+    "dur": 316,
+    "views": 35,
+    "nota": 20.6,
+    "fem": false
+   },
+   {
+    "id": "Xfe7pRULejM",
+    "titulo": "TORNOZELO DURO? Faça esses exercícios para MELHORAR a Mobilidade!",
+    "canal": "Fábio Ike",
+    "dur": 17,
+    "views": 390822,
+    "nota": 20,
+    "fem": false
+   },
+   {
+    "id": "jfIlqzzC38c",
+    "titulo": "FASCITE PLANTAR! Mais um exercício para acabar com a dor! 👣#fisio #fisioterapia #fasciteplantar",
+    "canal": "Henrique Baumgarth",
+    "dur": 34,
+    "views": 319553,
+    "nota": 19.8,
+    "fem": false
+   },
+   {
+    "id": "xXDWLjbt-qE",
+    "titulo": "Fez o teste? Faça essa mobilidade de tornozelo #mobilidade",
+    "canal": "Floripa Calistenia",
+    "dur": 56,
+    "views": 2776048,
+    "nota": 15,
+    "fem": false
+   },
+   {
+    "id": "imsCM1oW-z0",
+    "titulo": "Mobilidade para fazer antes do treino",
+    "canal": "Ro Clivati",
+    "dur": 16,
+    "views": 922180,
+    "nota": 14.9,
+    "fem": false
+   },
+   {
+    "id": "7PQqndTi0cs",
+    "titulo": "Músculos rotadores externos de quadril: localização e fortalecimento #cinesioterapia #exercícios",
+    "canal": "Além da Cinesioterapia",
+    "dur": 16,
+    "views": 700815,
+    "nota": 6.6,
+    "fem": false
+   },
+   {
+    "id": "QaWKlz3xVS0",
+    "titulo": "Exercício para fortalecer a musculatura da panturrilha",
+    "canal": "Dr. Alex Dornelles - Circulação e Saúde",
+    "dur": 7,
+    "views": 77814,
+    "nota": -11.1,
+    "fem": false
+   }
+  ]
+ },
+ "liberacao-de-panturrilha-com-bola|f": {
+  "ts": 1795778031983,
+  "itens": [
+   {
+    "id": "7PzHwBCD9hA",
+    "titulo": "Glúteo firme: 4 variações com caneleira 🔥 #fitness #academia #treino #emagrecer #gluteos",
+    "canal": "ANA SENSOLO",
+    "dur": 30,
+    "views": 417222,
+    "nota": 26.1,
+    "fem": true
+   },
+   {
+    "id": "imsCM1oW-z0",
+    "titulo": "Mobilidade para fazer antes do treino",
+    "canal": "Ro Clivati",
+    "dur": 16,
+    "views": 922180,
+    "nota": 14.9,
+    "fem": false
+   },
+   {
+    "id": "d55z6suktuo",
+    "titulo": "5 Exercícios de MOBILIDADE DE QUADRIL ! #exerciciofisico #tutorial #dicas #pilates #pilatesbrasil",
+    "canal": "Thayna Vonder",
+    "dur": 38,
+    "views": 341940,
+    "nota": 7.8,
+    "fem": false
+   },
+   {
+    "id": "jtCHPjiFLhE",
+    "titulo": "Faça esses 4 exercícios pra melhorar seu treino de pernas",
+    "canal": "Fernando Cantarelli",
+    "dur": 30,
+    "views": 1922198,
+    "nota": 7,
+    "fem": false
+   },
+   {
+    "id": "7PQqndTi0cs",
+    "titulo": "Músculos rotadores externos de quadril: localização e fortalecimento #cinesioterapia #exercícios",
+    "canal": "Além da Cinesioterapia",
+    "dur": 16,
+    "views": 700815,
+    "nota": 6.6,
+    "fem": false
+   },
+   {
+    "id": "907acM1vjBw",
+    "titulo": "Dor no CIÁTICO - Melhores Exercícios",
+    "canal": "Aurélio Alfieri",
+    "dur": 46,
+    "views": 3519532,
+    "nota": 3,
+    "fem": false
+   },
+   {
+    "id": "AsDUBqRWGhM",
+    "titulo": "Alongamento para soltar o posterior",
+    "canal": "João Abreu",
+    "dur": 18,
+    "views": 659180,
+    "nota": -13.5,
+    "fem": false
+   },
+   {
+    "id": "6g-Cgj1fe8U",
+    "titulo": "4 exercícios para fascite plantar",
+    "canal": "Dr. William Monteiro - Fisioterapeuta",
+    "dur": 6,
+    "views": 529640,
+    "nota": -25.7,
+    "fem": false
+   }
+  ]
+ },
+ "corrida-na-esteira|m": {
+  "ts": 1795778032291,
+  "itens": [
+   {
+    "id": "tI33bItjSK8",
+    "titulo": "TREINAR NA ESTEIRA FUNCIONA PARA MELHORAR SUA CORRIDA",
+    "canal": "Tiago Mecabo",
+    "dur": 240,
+    "views": 12514,
+    "nota": 81.2,
+    "fem": false
+   },
+   {
+    "id": "QKgznZAk_gg",
+    "titulo": "5 DICAS DE COMO CORRER NA ESTEIRA!",
+    "canal": "Corrida na Veia",
+    "dur": 264,
+    "views": 78559,
+    "nota": 77.2,
+    "fem": false
+   },
+   {
+    "id": "9OCjXQNRXg4",
+    "titulo": "COMO CORRER NA ESTEIRA- DICAS DE COMO CORRER CORRETAMENTE",
+    "canal": "JULIO MORAES- A CORRIDA INTELIGENTE",
+    "dur": 397,
+    "views": 157210,
+    "nota": 67,
+    "fem": false
+   },
+   {
+    "id": "tOrC_rbzGvE",
+    "titulo": "COMO EMAGRECER COM TREINO INTERVALADO NA ESTEIRA",
+    "canal": "Marcio Atalla",
+    "dur": 238,
+    "views": 719131,
+    "nota": 54.6,
+    "fem": false
+   },
+   {
+    "id": "O3f1CpmYfDU",
+    "titulo": "Como melhorar a corrida - 3 ERROS COMUNS DE CORREDORES",
+    "canal": "Raquel Castanharo",
+    "dur": 352,
+    "views": 105621,
+    "nota": 40.6,
+    "fem": true
+   },
+   {
+    "id": "zWMy4T6TUJk",
+    "titulo": "Aula de ESTEIRA 30 min, corridas, trotes e caminhadas  - Premier 360",
+    "canal": "Premier 360 Tv com Lucas Henrique",
+    "dur": 2042,
+    "views": 168589,
+    "nota": 36.1,
+    "fem": false
+   },
+   {
+    "id": "5JTKdB7Tkfo",
+    "titulo": "AULA DE CORRIDA (AVANÇADO) COM MÚSICA - PRA FAZER NA ESTEIRA OU AR LIVRE",
+    "canal": "WE FLOW",
+    "dur": 2224,
+    "views": 17014,
+    "nota": 27.6,
+    "fem": false
+   },
+   {
+    "id": "XdFYuj6vrK0",
+    "titulo": "Queima de gordura: HIIT na Esteira em 15min",
+    "canal": "Biotreino",
+    "dur": 1047,
+    "views": 1021217,
+    "nota": 15,
+    "fem": false
+   }
+  ]
+ },
+ "corrida-na-esteira|f": {
+  "ts": 1795778032683,
+  "itens": [
+   {
+    "id": "5JTKdB7Tkfo",
+    "titulo": "AULA DE CORRIDA (AVANÇADO) COM MÚSICA - PRA FAZER NA ESTEIRA OU AR LIVRE",
+    "canal": "WE FLOW",
+    "dur": 2224,
+    "views": 17014,
+    "nota": 27.6,
+    "fem": false
+   },
+   {
+    "id": "zWMy4T6TUJk",
+    "titulo": "Aula de ESTEIRA 30 min, corridas, trotes e caminhadas  - Premier 360",
+    "canal": "Premier 360 Tv com Lucas Henrique",
+    "dur": 2042,
+    "views": 168587,
+    "nota": 18.1,
+    "fem": false
+   },
+   {
+    "id": "XdFYuj6vrK0",
+    "titulo": "Queima de gordura: HIIT na Esteira em 15min",
+    "canal": "Biotreino",
+    "dur": 1047,
+    "views": 1021217,
+    "nota": 15,
+    "fem": false
+   },
+   {
+    "id": "RRYCJ_XZA5w",
+    "titulo": "HIIT NA ESTEIRA (aula completa) - CORRER COM MÚSICA - 25 MIN",
+    "canal": "WE FLOW",
+    "dur": 1834,
+    "views": 73264,
+    "nota": 12.2,
+    "fem": false
+   },
+   {
+    "id": "KtEtNK2x2eo",
+    "titulo": "HIIT EXPRESS NA ESTEIRA 🔥 20 MIN QUE QUEIMAM MUITO (RESULTADO RÁPIDO)",
+    "canal": "WE FLOW",
+    "dur": 1460,
+    "views": 26745,
+    "nota": 11.1,
+    "fem": false
+   },
+   {
+    "id": "Mx54Lj81a3M",
+    "titulo": "🏃 DIA DE TREINO NA ESTEIRA (48 MIN) | AULA COMPLETA DE RUNNING",
+    "canal": "WE FLOW",
+    "dur": 3311,
+    "views": 11986,
+    "nota": 2.2,
+    "fem": false
+   },
+   {
+    "id": "sliwZuX_IUc",
+    "titulo": "Aula de Esteira (40 min) descubra a magia de treinar com a musica certa - Premier 360",
+    "canal": "Premier 360 Tv com Lucas Henrique",
+    "dur": 2665,
+    "views": 48244,
+    "nota": -0.3,
     "fem": false
    }
   ]
