@@ -25,6 +25,7 @@ Regras:
 - Séries, repetições e descanso devem combinar com o objetivo (força: 3–6 reps e 2–3 min; hipertrofia: 6–12 reps e 60–120 s; resistência: 15–20 reps e 30–45 s; mobilidade: 30–60 s por posição).
 - "reps" é texto curto, como "8–10", "12", "30 s" ou "máx.".
 - Equilibre os grupos musculares ao longo da semana e não repita o mesmo exercício em dias seguidos sem motivo.
+- Se vierem medidas corporais, use-as só para adaptar o treino: com IMC ou cintura elevados, prefira exercícios de baixo impacto, mais estabilidade e progressão gradual; com peso caindo rápido, cuide do volume. Nunca comente aparência, não julgue o corpo e não dê dieta. Se fizer sentido, cite em uma frase no resumo como as medidas influenciaram o treino.
 - Textos curtos e diretos. Nada de markdown.
 
 Músculos: ${Object.entries(MUSCULOS).map(([k, v]) => `${k} (${v})`).join(", ")}
@@ -69,6 +70,24 @@ const SCHEMA = {
 };
 
 const limpa = (v: unknown, max = 400) => String(v ?? "").slice(0, max);
+// Medidas opcionais: aceita só números em faixas plausíveis
+const FAIXAS: Record<string, [string, string, number, number]> = {
+  peso: ["peso", "kg", 20, 400], altura: ["altura", "cm", 90, 250], imc: ["IMC", "", 8, 90], gordura: ["gordura corporal", "%", 2, 70],
+  cintura: ["cintura", "cm", 30, 250], quadril: ["quadril", "cm", 40, 250], rcq: ["relação cintura/quadril", "", 0.4, 2],
+  peito: ["peito", "cm", 40, 250], abdomen: ["abdômen", "cm", 30, 250], braco: ["braço", "cm", 10, 80], coxa: ["coxa", "cm", 20, 120],
+  panturrilha: ["panturrilha", "cm", 15, 80], pescoco: ["pescoço", "cm", 20, 70], variacaoPeso90d: ["variação de peso em 90 dias", "kg", -100, 100],
+};
+function medidasTexto(v: unknown) {
+  if (!v || typeof v !== "object") return "";
+  const m = v as Record<string, unknown>;
+  const partes = Object.entries(FAIXAS).flatMap(([k, [nome, u, min, max]]) => {
+    const n = m[k] == null || m[k] === "" ? NaN : Number(m[k]);
+    return Number.isFinite(n) && n >= min && n <= max && (k === "variacaoPeso90d" || n > 0) ? [`${nome} ${n}${u ? " " + u : ""}`] : [];
+  });
+  if (!partes.length) return "";
+  const sexo = m.sexo === "f" ? "feminino" : m.sexo === "m" ? "masculino" : "";
+  return `Medidas corporais informadas${sexo ? ` (referência ${sexo})` : ""}: ${partes.join(", ")}`;
+}
 const lista = (v: unknown, validos: Record<string, string>) =>
   (Array.isArray(v) ? v : []).filter((x) => typeof x === "string" && x in validos);
 
@@ -164,8 +183,9 @@ Deno.serve(async (req) => {
     `Duração por sessão: ${duracao} minutos`,
     `Equipamento disponível: ${equip.length ? equip.join(", ") : "academia completa"}`,
     `Músculos prioritários: ${musculos.length ? musculos.join(", ") : "corpo todo, equilibrado"}`,
+    medidasTexto(b.medidas),
     `Pedido da pessoa, com suas palavras: ${limpa(b.texto, 1200) || "(nenhum detalhe extra)"}`,
-  ].join("\n");
+  ].filter(Boolean).join("\n");
 
   // 4) IA
   const r = chaveOpenAI ? await viaOpenAI(chaveOpenAI, pedido) : await viaClaude(chave!, pedido);

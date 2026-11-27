@@ -605,7 +605,7 @@
   }
 
   // ---------- Backup ----------
-  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador'];
+  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.medidas', 'am.perfil'];
   function cartaoBackup() {
     return `<div class="cartao backup"><h3>Backup dos seus dados</h3>
       <p class="muted">Tudo fica salvo só neste navegador. Exporte para não perder ou para levar para outro aparelho. Vídeos enviados do computador não entram no backup (os links do YouTube entram).</p>
@@ -1113,6 +1113,7 @@
   window.EXTRA = {
     iniciarSessao,
     videoPrincipal,
+    graficoLinha,
     exercicio(e, el) { montarVideo(e, el); progressoExercicio(e, el); },
     rotas: { treinar: paginaTreinar, progresso: paginaProgresso, historico: paginaHistorico, planos: paginaPlanos, config: paginaConfig },
   };

@@ -1,7 +1,7 @@
 // Conta e sincronização na nuvem (Supabase) do Atlas Muscular.
 (function () {
   const CFG = window.ATLAS_CONFIG || {};
-  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes'];
+  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas'];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = () => document.getElementById('app');
@@ -109,6 +109,7 @@
       'am.historico': porId(l['am.historico'], r['am.historico']).sort((a, b) => b.fim - a.fim),
       'am.treinos': porId(l['am.treinos'], r['am.treinos']),
       'am.planosUser': porId(l['am.planosUser'], r['am.planosUser']),
+      'am.medidas': porId(l['am.medidas'], r['am.medidas']).sort((a, b) => a.data - b.data),
       'am.fav': [...new Set([...(r['am.fav'] || []), ...(l['am.fav'] || [])])],
       'am.videos': { ...(r['am.videos'] || {}), ...(l['am.videos'] || {}) },
       'am.planoAtivo': plano,
@@ -230,7 +231,7 @@
         <div class="cartao">
           <h3>Sincronização</h3>
           <p id="sync-status">${textoStatus()}</p>
-          <p class="muted">Ficam salvos na sua conta: ${h.length} treinos registrados, ${t.length} treinos montados, planos, favoritos, vídeos fixados (links do YouTube) e preferências.
+          <p class="muted">Ficam salvos na sua conta: ${h.length} treinos registrados, ${t.length} treinos montados, ${(parse(localStorage.getItem('am.medidas')) || []).length} medições corporais, planos, favoritos, vídeos fixados (links do YouTube) e preferências.
           Vídeos enviados do computador ficam só neste aparelho.</p>
           <div class="acoes">
             <button class="btn" id="sync-agora">🔄 Sincronizar agora</button>

@@ -208,3 +208,24 @@ main > *:nth-child(3) { animation-delay: .08s; }
   .lateral nav::-webkit-scrollbar { display: none; }
   .lateral { overflow: hidden; }
 }
+
+/* ---------- Medidas corporais ---------- */
+.med-intro { margin: -6px 0 16px; max-width: 760px; }
+.med-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px 12px; margin-bottom: 14px; }
+.med-campo { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.med-campo small { color: var(--txt2); font-weight: 500; }
+.med-data { grid-column: 1 / -1; max-width: 220px; }
+.med-sexo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.med-sexo .rotulo { font-size: 13px; color: var(--txt2); }
+.med-dicas { margin-top: 12px; } .med-dicas ul { padding-left: 18px; margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; }
+.med-metricas { flex-wrap: wrap; margin-bottom: 8px; }
+.med-nota { font-size: 12.5px; margin: 10px 0 0; }
+.med-tab th small { font-weight: 500; }
+.med-acoes { white-space: nowrap; text-align: right; } .med-acoes .btn-icone { padding: 4px 7px; font-size: 14px; margin-left: 4px; }
+.tile-ok small { color: #1f9d55; font-weight: 600; }
+.tile-atencao small { color: #c27803; font-weight: 600; }
+.tile-alerta small { color: #d92d20; font-weight: 600; }
+.ia-medidas { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin-bottom: 14px; cursor: pointer; }
+.ia-medidas input { margin-top: 3px; accent-color: var(--acento); }
+.ia-medidas-vazio { font-size: 13.5px; margin: 0 0 14px; } .ia-medidas-vazio a, .ia-medidas a { color: var(--acento); font-weight: 600; }
+.med-tab td:first-child { white-space: nowrap; }

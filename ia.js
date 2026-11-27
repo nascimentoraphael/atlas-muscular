@@ -1,4 +1,4 @@
-// Treino com IA: monta treinos e planos com Claude (via Edge Function "gerar-treino" do Supabase).
+// Treino com IA: monta treinos e planos com IA (via Edge Function "gerar-treino" do Supabase).
 (function () {
   const AM = () => window.AM;
   const $ = (s, el = document) => el.querySelector(s);
@@ -17,7 +17,7 @@
     'Treino rápido de academia para o horário de almoço',
   ];
 
-  const opcoes = () => ({ texto: '', objetivo: 'hipertrofia', nivel: 'intermediario', dias: 1, duracao: 45, equip: [], musculos: [], ...ler('am.iaOpcoes', {}) });
+  const opcoes = () => ({ texto: '', objetivo: 'hipertrofia', nivel: 'intermediario', dias: 1, duracao: 45, equip: [], musculos: [], usarMedidas: true, ...ler('am.iaOpcoes', {}) });
   let carregando = false, erro = '';
 
   function pagina() {
@@ -59,6 +59,13 @@
             <label class="rotulo" style="margin-top:12px">Músculos prioritários</label>
             <div class="lista-musculos">${Object.entries(MUSCULOS).map(([id, m]) => `<button class="chip ${o.musculos.includes(id) ? 'on' : ''}" data-musc="${id}">${m.nome}</button>`).join('')}</div>
           </details>
+          ${(() => {
+            const m = window.MEDIDAS?.resumo();
+            if (!m) return `<p class="muted ia-medidas-vazio">📏 Quer um treino mais ajustado ao seu corpo? <a href="#/medidas">Adicione suas medidas</a> (opcional).</p>`;
+            const partes = [m.peso && `${m.peso.toLocaleString('pt-BR')} kg`, m.altura && `${m.altura.toLocaleString('pt-BR')} cm`, m.imc && `IMC ${m.imc.toLocaleString('pt-BR')}`, m.cintura && `cintura ${m.cintura.toLocaleString('pt-BR')} cm`].filter(Boolean);
+            return `<label class="ia-medidas"><input type="checkbox" id="ia-usar-medidas" ${o.usarMedidas ? 'checked' : ''}>
+              <span>Usar minhas medidas para adaptar o treino<br><small class="muted">${esc(partes.join(' · ') || 'medidas registradas')} · <a href="#/medidas">ver ou editar</a></small></span></label>`;
+          })()}
           ${!configurado ? '<p class="aviso">As contas ainda não estão ativadas neste site.</p>'
             : !logado ? `<p class="aviso">Para usar a IA, <a href="#/conta">entre na sua conta</a>. É grátis e seus treinos ficam salvos.</p>` : ''}
           <button class="btn btn-primario btn-grande" id="ia-gerar" ${carregando || !logado ? 'disabled' : ''}>
@@ -112,6 +119,7 @@
     const dias = $('#ia-dias'), dur = $('#ia-dur');
     dias.addEventListener('input', () => { o.dias = +dias.value; $('#ia-dias-v').textContent = o.dias === 1 ? 'treino único' : o.dias; salvar(); });
     dur.addEventListener('input', () => { o.duracao = +dur.value; $('#ia-dur-v').textContent = o.duracao; salvar(); });
+    $('#ia-usar-medidas')?.addEventListener('change', ev => { o.usarMedidas = ev.target.checked; salvar(); });
     $('#ia-gerar').addEventListener('click', () => gerar(o));
 
     const t = ler('am.ia', null);
@@ -149,7 +157,9 @@
     if (!sb || !window.SYNC.usuario) { location.hash = '#/conta'; return; }
     carregando = true; erro = ''; pagina();
     try {
-      const { data, error } = await sb.functions.invoke('gerar-treino', { body: { ...o, modelo: AM().estado.modelo } });
+      const { data, error } = await sb.functions.invoke('gerar-treino', {
+        body: { ...o, modelo: AM().estado.modelo, medidas: o.usarMedidas ? window.MEDIDAS?.resumo() : null },
+      });
       if (error) {
         let msg = error.message;
         try { msg = (await error.context.json()).erro || msg; } catch { /* resposta sem JSON */ }
