@@ -60,7 +60,9 @@
     const b = $('#conta-btn');
     if (b) {
       b.dataset.status = tipo;
-      b.textContent = usuario ? (nomeExibicao()[0] || '👤').toUpperCase() : '👤';
+      const foto = usuario && fotoPerfil();
+      b.classList.toggle('com-foto', !!foto);
+      b.innerHTML = foto ? `<img src="${esc(foto)}" alt="" referrerpolicy="no-referrer">` : usuario ? esc((nomeExibicao()[0] || '👤').toUpperCase()) : '👤';
       b.title = usuario
         ? { ok: 'Conta sincronizada', pendente: 'Alterações a enviar…', sincronizando: 'Sincronizando…', erro: 'Erro ao sincronizar: ' + msg, offline: 'Sem internet: sincroniza quando voltar' }[tipo] || 'Conta'
         : 'Entrar na sua conta';
@@ -75,6 +77,29 @@
       ok: `✅ Sincronizado · última vez ${quando}`, pendente: '⏳ Alterações aguardando envio…', sincronizando: '🔄 Sincronizando…',
       erro: `⚠️ Erro: ${esc(status.msg)}`, offline: '📴 Sem internet. As alterações serão enviadas quando a conexão voltar.',
     })[status.tipo] || '';
+  }
+  // Foto do perfil (opcional): a escolhida pela pessoa; senão a do Google; null = removida de propósito
+  const fotoPerfil = () => {
+    const f = (parse(localStorage.getItem('am.perfil')) || {}).foto;
+    return f === undefined ? usuario?.user_metadata?.avatar_url || usuario?.user_metadata?.picture || '' : f || '';
+  };
+  const avatarHTML = () => {
+    const foto = fotoPerfil();
+    return `<span class="avatar">${foto ? `<img src="${esc(foto)}" alt="Foto do perfil" referrerpolicy="no-referrer">` : esc((nomeExibicao()[0] || '?').toUpperCase())}</span>`;
+  };
+  // Recorta no centro e reduz para 192×192 JPEG (~10 KB), para caber na sincronização
+  function reduzirFoto(arquivo) {
+    return new Promise((ok, falha) => {
+      const url = URL.createObjectURL(arquivo), img = new Image();
+      img.onload = () => {
+        const L = 192, lado = Math.min(img.naturalWidth, img.naturalHeight);
+        const c = Object.assign(document.createElement('canvas'), { width: L, height: L });
+        c.getContext('2d').drawImage(img, (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado, 0, 0, L, L);
+        URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); falha(new Error('Não consegui abrir essa imagem.')); };
+      img.src = url;
+    });
   }
   const nomeExibicao = () => (parse(localStorage.getItem('am.perfil')) || {}).nome || usuario?.user_metadata?.full_name || usuario?.email || '';
 
@@ -217,8 +242,12 @@
     el.innerHTML = `<div class="cabecalho"><h1>Minha conta</h1></div>
       <div class="conta-grade">
         <div class="cartao">
-          <div class="perfil-topo"><span class="avatar">${esc((nomeExibicao()[0] || '?').toUpperCase())}</span>
-            <div><b>${esc(nomeExibicao())}</b><small class="muted">${esc(usuario.email)} · entrou com ${provedor}</small></div></div>
+          <div class="perfil-topo">${avatarHTML()}
+            <div><b>${esc(nomeExibicao())}</b><small class="muted">${esc(usuario.email)} · entrou com ${provedor}</small>
+              <div class="foto-acoes">
+                <label class="btn btn-mini">📷 ${fotoPerfil() ? 'Trocar foto' : 'Adicionar foto'}<input type="file" id="p-foto" accept="image/*" hidden></label>
+                ${fotoPerfil() ? '<button class="btn btn-mini" id="p-foto-remover">Remover</button>' : ''}
+                <small class="muted">opcional</small></div></div></div>
           <div class="campo"><label class="rotulo" for="p-nome">Nome</label>
             <input id="p-nome" class="campo-txt" value="${esc(perfil.nome || usuario.user_metadata?.full_name || '')}" placeholder="Como quer ser chamado(a)"></div>
           <div class="campo"><label class="rotulo">Modelo padrão</label>
@@ -248,8 +277,19 @@
       document.querySelector(`.seletor-modelo [data-modelo="${b.dataset.m}"]`)?.click();
       location.hash = '#/conta';
     });
+    const salvarFoto = foto => {
+      localStorage.setItem('am.perfil', JSON.stringify({ ...(parse(localStorage.getItem('am.perfil')) || {}), foto }));
+      definirStatus(status.tipo, status.msg); paginaConta();
+    };
+    $('#p-foto').addEventListener('change', async ev => {
+      const f = ev.target.files[0]; if (!f) return;
+      if (!f.type.startsWith('image/')) return toast('Escolha um arquivo de imagem');
+      if (f.size > 20e6) return toast('Imagem muito grande (máx. 20 MB)');
+      try { salvarFoto(await reduzirFoto(f)); toast('Foto atualizada'); } catch (e) { toast(e.message); }
+    });
+    $('#p-foto-remover')?.addEventListener('click', () => { salvarFoto(null); toast('Foto removida'); });
     $('#p-salvar').addEventListener('click', () => {
-      localStorage.setItem('am.perfil', JSON.stringify({ ...perfil, nome: $('#p-nome').value.trim() }));
+      localStorage.setItem('am.perfil', JSON.stringify({ ...(parse(localStorage.getItem('am.perfil')) || {}), nome: $('#p-nome').value.trim() }));
       toast('Perfil salvo'); paginaConta();
     });
     $('#sync-agora').addEventListener('click', async () => { await enviar(); await puxar(); toast('Sincronizado'); });
