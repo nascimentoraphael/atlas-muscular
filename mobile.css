@@ -1,0 +1,89 @@
+/* Ajustes para celular (testado no tamanho do iPhone 15: 393 × 852) */
+.nav-mais, .mais-folha { display: none; }
+button, a, input, select, textarea, label { -webkit-tap-highlight-color: transparent; }
+button, a, .chip, .segmentado button { touch-action: manipulation; }
+
+/* Colunas de grade nunca empurram a página para os lados */
+.detalhe > *, .prog-grade > *, .ia-grade > *, .conta-grade > *, .home > *, .gerador > * { min-width: 0; }
+.credito { min-width: 0; }
+
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+
+  /* Sem zoom automático do Safari ao tocar num campo (precisa de fonte ≥ 16 px) */
+  input, select, textarea, .campo-txt, .busca input { font-size: 16px !important; }
+
+  /* Topo: rola junto com a página para liberar espaço; respeita o recorte da tela */
+  .topo { position: static; padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left)); }
+  main { padding: 14px max(14px, env(safe-area-inset-right)) 18px max(14px, env(safe-area-inset-left)); }
+
+  /* Barra inferior: 5 páginas principais + "Mais", acima da barra de gestos do iPhone */
+  .lateral { height: auto; padding-bottom: env(safe-area-inset-bottom); }
+  .lateral nav { overflow: visible; padding: 5px 6px; gap: 2px; }
+  .lateral nav .nav-sec { display: none; }
+  .lateral nav a, .nav-mais { flex: 1 1 0; min-width: 0; min-height: 52px; justify-content: center; padding: 6px 2px; font-size: 10.5px; }
+  .lateral nav a span, .nav-mais span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .lateral nav a i, .nav-mais i { font-size: 19px; line-height: 1.1; }
+  .nav-mais { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; background: none; color: #aab6cc; border-radius: 10px; font-weight: 500; }
+  .nav-mais i { font-style: normal; }
+  .nav-mais.ativo, .mais-aberto .nav-mais { background: var(--acento-g); color: #fff; }
+  .principal { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom)); max-width: calc(100vw - 32px); text-align: center; }
+
+  /* Folha "Mais" */
+  .mais-folha:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 19; }
+  .mais-fundo { position: absolute; inset: 0; background: rgba(5, 10, 20, .45); animation: mais-fade .18s ease; }
+  .mais-painel { position: absolute; left: 0; right: 0; bottom: calc(62px + env(safe-area-inset-bottom)); background: var(--sup); border-radius: 20px 20px 0 0;
+    padding: 14px max(14px, env(safe-area-inset-right)) 16px max(14px, env(safe-area-inset-left)); box-shadow: 0 -10px 30px rgba(0, 0, 0, .2); animation: mais-sobe .2s ease; }
+  .mais-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mais-item { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 14px; background: var(--sup2); text-decoration: none; font-size: 13px; font-weight: 600; text-align: center; }
+  .mais-item i { font-style: normal; font-size: 24px; }
+  .mais-item.ativo { background: var(--acento-g); color: #fff; }
+  @keyframes mais-fade { from { opacity: 0; } }
+  @keyframes mais-sobe { from { transform: translateY(30px); opacity: 0; } }
+
+  /* Alvos de toque confortáveis */
+  .btn { min-height: 42px; }
+  .btn-peq { min-height: 36px; }
+  .btn-icone { min-width: 40px; min-height: 40px; }
+  .segmentado button { min-height: 38px; }
+
+  /* Exercício: título do vídeo ocupa a linha toda e corta com reticências */
+  .credito { flex-basis: 100%; order: -1; }
+
+  /* Treino IA: sugestões alinhadas à esquerda */
+  .ia-ideias .chip { text-align: left; }
+
+  /* Dieta: tipos em 2 × 2 e itens da revisão em cartões */
+  .dieta-tipos { display: grid; grid-template-columns: 1fr 1fr; }
+  .dieta-itens thead { display: none; }
+  .dieta-itens, .dieta-itens tbody, .dieta-itens tfoot { display: block; }
+  .dieta-itens tbody tr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 40px; gap: 6px; padding: 10px; margin-bottom: 8px; border-radius: 12px; background: var(--sup2); }
+  .dieta-itens tbody td { padding: 0; min-width: 0; }
+  .dieta-itens tbody td:first-child { grid-column: 1 / -2; min-width: 0; }
+  .dieta-itens tbody td:last-child { grid-column: -2; grid-row: 1; display: flex; justify-content: center; }
+  .dieta-itens tbody td[data-l]::before { content: attr(data-l); display: block; font-size: 10.5px; color: var(--txt2); font-weight: 600; margin: 0 0 3px 2px; }
+  .dieta-itens .campo-txt { background: var(--sup); }
+  .dieta-itens .num { width: 100%; padding: 7px 4px; text-align: center; }
+  .dieta-itens tfoot tr { display: grid; grid-template-columns: auto repeat(4, 1fr); gap: 6px; align-items: center; }
+  .dieta-itens tfoot td { border: 0; text-align: center; padding: 0; }
+  .dieta-itens tfoot td:empty { display: none; }
+  .dieta-itens tfoot td[data-l]::before { content: attr(data-l); display: block; font-size: 10.5px; color: var(--txt2); }
+  .dieta-dia { width: 100%; }
+  .dieta-dia-rot { flex: 1; }
+  .dieta-anel { width: 132px; height: 132px; }
+}
+
+@media (max-width: 700px) {
+  /* Itens da revisão da dieta: nome + remover em cima, 5 números embaixo ocupando a largura toda */
+  .dieta-itens tbody tr { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .dieta-itens tbody td:first-child { grid-column: 1 / 5; }
+  .dieta-itens tbody td:last-child { grid-column: 5; justify-content: flex-end; }
+
+  /* Barra de descanso do treino: cabe inteira e fica acima do menu e da barra de gestos */
+  .descanso { width: calc(100% - 20px); bottom: calc(72px + env(safe-area-inset-bottom)); gap: 8px; padding: 10px 12px; flex-wrap: nowrap; }
+  .descanso span { font-size: 13px; }
+  .descanso b { font-size: 20px; min-width: 48px; }
+  .descanso button { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 4px 6px; font-size: 14px; }
+}

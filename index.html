@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d1424">
   <title>Atlas Muscular — Biblioteca de Exercícios</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="visual.css">
   <link rel="stylesheet" href="dieta.css">
+  <link rel="stylesheet" href="mobile.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M8 0 16 8 8 16 0 8Z%22 fill=%22%23e0364f%22/%3E%3C/svg%3E">
   <script>
     (function () {
@@ -27,15 +28,16 @@
       <a href="#/" data-rota="inicio"><i>🧍</i><span>Mapa</span></a>
       <a href="#/exercicios" data-rota="exercicios"><i>📚</i><span>Exercícios</span></a>
       <a href="#/ia" data-rota="ia" class="nav-ia"><i>✨</i><span>Treino IA</span></a>
-      <a href="#/gerador" data-rota="gerador"><i>⚡</i><span>Gerador</span></a>
+      <a href="#/gerador" data-rota="gerador" class="nav-sec"><i>⚡</i><span>Gerador</span></a>
       <a href="#/treinar" data-rota="treinar"><i>▶️</i><span>Treinar</span></a>
-      <a href="#/planos" data-rota="planos"><i>📅</i><span>Planos</span></a>
-      <a href="#/progresso" data-rota="progresso"><i>📈</i><span>Progresso</span></a>
-      <a href="#/medidas" data-rota="medidas"><i>📏</i><span>Medidas</span></a>
+      <a href="#/planos" data-rota="planos" class="nav-sec"><i>📅</i><span>Planos</span></a>
+      <a href="#/progresso" data-rota="progresso" class="nav-sec"><i>📈</i><span>Progresso</span></a>
+      <a href="#/medidas" data-rota="medidas" class="nav-sec"><i>📏</i><span>Medidas</span></a>
       <a href="#/dieta" data-rota="dieta"><i>🍽️</i><span>Dieta</span></a>
-      <a href="#/treinos" data-rota="treinos"><i>🗂️</i><span>Meus treinos</span></a>
-      <a href="#/favoritos" data-rota="favoritos"><i>★</i><span>Favoritos</span></a>
-      <a href="#/sobre" data-rota="sobre"><i>ℹ️</i><span>Sobre</span></a>
+      <a href="#/treinos" data-rota="treinos" class="nav-sec"><i>🗂️</i><span>Meus treinos</span></a>
+      <a href="#/favoritos" data-rota="favoritos" class="nav-sec"><i>★</i><span>Favoritos</span></a>
+      <a href="#/sobre" data-rota="sobre" class="nav-sec"><i>ℹ️</i><span>Sobre</span></a>
+      <button type="button" class="nav-mais" aria-expanded="false" aria-controls="mais-folha"><i>☰</i><span>Mais</span></button>
     </nav>
   </aside>
 
@@ -62,6 +64,10 @@
     </footer>
   </div>
 
+  <div id="mais-folha" class="mais-folha" hidden>
+    <div class="mais-fundo" data-fechar></div>
+    <div class="mais-painel" role="dialog" aria-label="Mais opções"><div class="mais-grade"></div></div>
+  </div>
   <div id="toast" class="toast" hidden></div>
 
   <script src="data.js"></script>
@@ -76,5 +82,6 @@
   <script src="sync.js"></script>
   <script src="ia.js"></script>
   <script src="app.js"></script>
+  <script src="mobile.js"></script>
 </body>
 </html>

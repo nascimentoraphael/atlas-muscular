@@ -164,6 +164,7 @@
   }
 
   // ---------- Revisão antes de salvar ----------
+  const ROT = { gramas: 'Gramas', kcal: 'kcal', proteina: 'Prot. g', carboidrato: 'Carb. g', gordura: 'Gord. g' };
   const CONF = { alta: ['Confiança alta', 'ok'], media: ['Confiança média', 'atencao'], baixa: ['Confiança baixa', 'alerta'] };
   function revisaoHTML() {
     const r = rascunho, t = total(r.itens);
@@ -181,10 +182,10 @@
         <thead><tr><th>Alimento</th><th>g</th><th>kcal</th><th>P</th><th>C</th><th>G</th><th></th></tr></thead>
         <tbody>${r.itens.map((it, i) => `<tr data-i="${i}">
           <td><input class="campo-txt" data-c="nome" value="${esc(it.nome)}" placeholder="Alimento" maxlength="80">${it.porcao ? `<small class="muted">${esc(it.porcao)}</small>` : ''}</td>
-          ${['gramas', 'kcal', 'proteina', 'carboidrato', 'gordura'].map(c => `<td><input class="campo-txt num" data-c="${c}" inputmode="decimal" value="${it[c] ? fmtN(it[c], 1) : ''}" placeholder="0"></td>`).join('')}
+          ${['gramas', 'kcal', 'proteina', 'carboidrato', 'gordura'].map(c => `<td data-l="${ROT[c]}"><input class="campo-txt num" data-c="${c}" inputmode="decimal" value="${it[c] ? fmtN(it[c], 1) : ''}" placeholder="0"></td>`).join('')}
           <td><button class="btn-icone" data-rem="${i}" title="Remover">✕</button></td></tr>`).join('')}</tbody>
         <tfoot><tr><td><button class="btn btn-peq" id="r-mais">+ Alimento</button></td><td></td>
-          <td id="t-kcal"><b>${fmtN(t.kcal)}</b></td><td id="t-proteina">${fmtN(t.proteina)}</td><td id="t-carboidrato">${fmtN(t.carboidrato)}</td><td id="t-gordura">${fmtN(t.gordura)}</td><td></td></tr></tfoot>
+          <td id="t-kcal" data-l="kcal"><b>${fmtN(t.kcal)}</b></td><td id="t-proteina" data-l="Prot.">${fmtN(t.proteina)}</td><td id="t-carboidrato" data-l="Carb.">${fmtN(t.carboidrato)}</td><td id="t-gordura" data-l="Gord.">${fmtN(t.gordura)}</td><td></td></tr></tfoot>
       </table></div>
       <p class="muted dieta-dica">Mude os gramas e as calorias e macros se ajustam na mesma proporção. P = proteína, C = carboidrato, G = gordura (em gramas).</p>
       ${r.imagem || r.texto ? `<details class="dieta-corrigir"><summary>A IA errou algum alimento?</summary>
