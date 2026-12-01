@@ -17,6 +17,8 @@
     moderado: [1.55, 'Moderado', 'treino 3–5x por semana'], intenso: [1.725, 'Intenso', 'treino 6–7x por semana'],
     atleta: [1.9, 'Muito intenso', 'treino 2x por dia ou trabalho físico'],
   };
+  // Água extra para repor o suor do treino, conforme o nível de atividade
+  const AGUA_ATIV = { sedentario: 0, leve: 250, moderado: 500, intenso: 750, atleta: 1000 };
   const OBJETIVO = { perder: ['Perder gordura', -0.2, 2.0], manter: ['Manter o peso', 0, 1.6], ganhar: ['Ganhar massa', 0.1, 1.8] };
 
   // ---------- Dados ----------
@@ -53,6 +55,25 @@
     return { kcal, proteina, carboidrato, gordura, tmb: Math.round(tmb), gasto: Math.round(gasto) };
   }
 
+  // Meta de água: 35 ml por kg de peso + reposição da atividade, com piso de referência para adultos
+  // (EFSA: ~2,0 L/dia em bebidas para homens e ~1,6 L para mulheres). Ou valor definido pela pessoa.
+  const aguaDias = () => ler('am.agua', {});
+  const aguaDia = d => num(aguaDias()[d]?.ml);
+  function metaAgua() {
+    const c = config();
+    if (num(c.aguaManual)) return { ml: num(c.aguaManual), manual: true };
+    const { peso, sexo } = corpo(), piso = sexo === 'f' ? 1600 : 2000;
+    if (!peso) return { ml: piso, semPeso: true, piso };
+    const base = peso * 35, extra = AGUA_ATIV[c.atividade] ?? 500;
+    return { ml: Math.min(5000, Math.max(piso, Math.round((base + extra) / 50) * 50)), base: Math.round(base), extra, peso, piso, atividade: c.atividade };
+  }
+  function somarAgua(d, ml) {
+    const todos = aguaDias(), novo = Math.max(0, Math.min(10000, aguaDia(d) + ml));
+    todos[d] = { ml: novo, em: Date.now() };
+    gravar('am.agua', todos);
+    return novo;
+  }
+
   // ---------- Imagens ----------
   function carregarImagem(arquivo) {
     return new Promise((ok, falha) => {
@@ -84,7 +105,7 @@
   }
 
   // ---------- Estado da página ----------
-  let dia = diaDe(), rascunho = null, carregando = false, erro = '', entrada = { tipo: tipoPadrao(), texto: '', imagem: null, mini: null }, editandoMeta = false;
+  let dia = diaDe(), rascunho = null, carregando = false, erro = '', entrada = { tipo: tipoPadrao(), texto: '', imagem: null, mini: null }, editandoMeta = false, editandoAgua = false;
 
   const novoItem = () => ({ nome: '', porcao: '', gramas: 0, kcal: 0, proteina: 0, carboidrato: 0, gordura: 0 });
 
@@ -101,6 +122,7 @@
           ${dia !== hoje ? '<button class="btn btn-peq" id="d-hoje">Hoje</button>' : ''}
         </div></div>
       ${resumoHTML(t, m)}
+      ${aguaHTML()}
       <div class="prog-grade dieta-grade">
         <section class="cartao dieta-add">${rascunho ? revisaoHTML() : entradaHTML()}</section>
         <section class="cartao dieta-lista"><h3>Refeições ${refeicoes.length ? `<small class="muted">· ${refeicoes.length}</small>` : ''}</h3>
@@ -196,6 +218,53 @@
         <button class="btn" id="r-cancelar">Cancelar</button>
       </div>
       ${erro ? `<p class="aviso erro">⚠️ ${esc(erro)}</p>` : ''}`;
+  }
+
+  // ---------- Água ----------
+  const litros = ml => fmtN(ml / 1000, 2).replace(/,(\d)0$/, ',$1') + ' L';
+  function aguaHTML() {
+    const ma = metaAgua(), v = aguaDia(dia), pct = Math.min(100, v / ma.ml * 100), copos = Math.ceil(ma.ml / 250), cheios = Math.floor(v / 250);
+    const exp = ma.manual ? 'Meta definida por você.'
+      : ma.semPeso ? `Referência geral para adultos. <a href="#" data-agua-meta>Informe seu peso</a> na meta diária para calcular pela sua medida (35 ml por kg).`
+      : `35 ml × ${fmtN(ma.peso, 1)} kg = ${litros(ma.base)}${ma.extra ? ` + ${litros(ma.extra)} pelo nível de atividade (${esc(ATIVIDADE[ma.atividade]?.[1].toLowerCase())})` : ''}${ma.ml === ma.piso ? ` (mínimo de referência: ${litros(ma.piso)})` : ''}.`;
+    return `<section class="cartao dieta-agua">
+      <div class="agua-topo"><h3>💧 Água</h3>
+        <div class="agua-valor"><b>${litros(v)}</b> <span class="muted">de ${litros(ma.ml)}</span></div>
+        <button class="btn btn-peq" id="a-ajustar">${editandoAgua ? 'Fechar' : 'Meta'}</button></div>
+      <div class="agua-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${ma.ml}" aria-valuenow="${v}" aria-label="Água bebida"><span style="width:${pct}%"></span></div>
+      <div class="agua-copos" aria-hidden="true" title="Cada copo = 250 ml">${Array.from({ length: Math.min(copos, 24) }, (_, i) => `<i class="${i < cheios ? 'cheio' : ''}"></i>`).join('')}</div>
+      <div class="agua-botoes">
+        <button class="btn" data-agua="200">+ Copo <small>200 ml</small></button>
+        <button class="btn" data-agua="300">+ Caneca <small>300 ml</small></button>
+        <button class="btn" data-agua="500">+ Garrafa <small>500 ml</small></button>
+        <button class="btn btn-icone" data-agua="-200" title="Tirar 200 ml" ${v ? '' : 'disabled'}>−</button>
+      </div>
+      <p class="muted dieta-dica">${v >= ma.ml ? '✅ Meta de água batida! ' : `Faltam ${litros(ma.ml - v)}. `}${exp} Conta água e outras bebidas sem álcool; beba mais em dias quentes e de treino longo.</p>
+      ${editandoAgua ? `<form id="a-form" class="agua-form" novalidate>
+        <label class="med-campo"><span>Minha meta <small>ml por dia</small></span><input name="ml" class="campo-txt" inputmode="numeric" value="${ma.manual ? ma.ml : ''}" placeholder="automática: ${fmtN(ma.manual ? 0 : ma.ml)}"></label>
+        <p class="aviso erro" id="a-erro" hidden></p>
+        <div class="acoes" style="margin-bottom:0"><button class="btn btn-primario">Salvar</button>${ma.manual ? '<button type="button" class="btn" id="a-auto">Voltar ao cálculo automático</button>' : ''}</div>
+        <small class="muted">Quem tem doença nos rins ou no coração deve seguir a quantidade indicada pelo médico.</small>
+      </form>` : ''}
+    </section>`;
+  }
+
+  function ligarAgua() {
+    $$('[data-agua]').forEach(b => b.addEventListener('click', () => {
+      const ml = +b.dataset.agua, ma = metaAgua(), antes = aguaDia(dia), novo = somarAgua(dia, ml);
+      if (ml > 0 && antes < ma.ml && novo >= ma.ml) AM().toast('💧 Meta de água batida!');
+      pagina();
+    }));
+    $('#a-ajustar').addEventListener('click', () => { editandoAgua = !editandoAgua; pagina(); $('#a-form input')?.focus(); });
+    $('[data-agua-meta]')?.addEventListener('click', ev => { ev.preventDefault(); editandoMeta = true; pagina(); $('#m-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    $('#a-auto')?.addEventListener('click', () => { gravar('am.dieta', { ...config(), aguaManual: null }); editandoAgua = false; AM().toast('Meta de água automática'); pagina(); });
+    $('#a-form')?.addEventListener('submit', ev => {
+      ev.preventDefault();
+      const txt = String(new FormData(ev.target).get('ml') || '').trim(), v = num(txt);
+      if (txt && (v < 500 || v > 8000)) { const e = $('#a-erro'); e.hidden = false; e.textContent = '⚠️ Use um valor entre 500 e 8000 ml.'; return; }
+      gravar('am.dieta', { ...config(), aguaManual: txt ? Math.round(v) : null });
+      editandoAgua = false; AM().toast('Meta de água salva'); pagina();
+    });
   }
 
   // ---------- Lista do dia ----------
@@ -337,6 +406,7 @@
 
     if (rascunho) ligarRevisao(); else ligarEntrada();
     ligarMeta();
+    ligarAgua();
   }
 
   function ligarEntrada() {
@@ -440,5 +510,5 @@
   }
 
   window.EXTRA.rotas.dieta = pagina;
-  window.DIETA = { meta, totalDia, diaDe };
+  window.DIETA = { meta, metaAgua, aguaDia, totalDia, diaDe };
 })();

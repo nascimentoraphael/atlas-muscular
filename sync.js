@@ -1,7 +1,7 @@
 // Conta e sincronização na nuvem (Supabase) do Atlas Muscular.
 (function () {
   const CFG = window.ATLAS_CONFIG || {};
-  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas', 'am.diario', 'am.dieta'];
+  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas', 'am.diario', 'am.dieta', 'am.agua'];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = () => document.getElementById('app');
@@ -125,6 +125,13 @@
     for (const x of a || []) if (x?.id) m.set(x.id, x); // local prevalece no mesmo id
     return [...m.values()];
   };
+  // Registros por dia ({ 'AAAA-MM-DD': { ..., em } }): vale o mais recente de cada dia
+  const porDia = (a, b) => {
+    if (!a && !b) return null;
+    const m = { ...(b || {}) };
+    for (const [d, v] of Object.entries(a || {})) if (!m[d] || (v?.em || 0) >= (m[d]?.em || 0)) m[d] = v;
+    return m;
+  };
   function mesclar(local, remoto) {
     const r = remoto || {}, l = local || {};
     const pa = l['am.planoAtivo'], pr = r['am.planoAtivo'];
@@ -145,6 +152,7 @@
       'am.iaOpcoes': l['am.iaOpcoes'] ?? r['am.iaOpcoes'] ?? null,
       'am.diario': porId(l['am.diario'], r['am.diario']).sort((a, b) => a.criado - b.criado),
       'am.dieta': l['am.dieta'] ?? r['am.dieta'] ?? null,
+      'am.agua': porDia(l['am.agua'], r['am.agua']),
     };
   }
 

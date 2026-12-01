@@ -107,3 +107,27 @@
   .dieta-cab { flex-direction: column; align-items: flex-start; }
   .dieta-tipos button { font-size: 12px; }
 }
+
+/* Água */
+.dieta-agua { margin-bottom: 16px; }
+.agua-topo { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.agua-topo h3 { margin: 0; }
+.agua-valor { flex: 1; font-variant-numeric: tabular-nums; }
+.agua-valor b { font-size: 22px; letter-spacing: -.5px; }
+.agua-barra { height: 10px; border-radius: 99px; background: var(--sup2); overflow: hidden; }
+.agua-barra span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #0ea5e9); transition: width .5s ease; }
+.agua-copos { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 12px; }
+.agua-copos i { width: 14px; height: 18px; border-radius: 3px 3px 5px 5px; border: 1.5px solid color-mix(in srgb, #0ea5e9 55%, var(--borda)); }
+.agua-copos i.cheio { background: #38bdf8; border-color: #0ea5e9; }
+.agua-botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.agua-botoes .btn small { color: var(--txt2); font-weight: 500; margin-left: 2px; }
+.agua-botoes .btn-icone { font-size: 20px; }
+.agua-form { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--borda); }
+.agua-form .med-campo { max-width: 260px; margin-bottom: 10px; }
+.agua-form > small { display: block; margin-top: 8px; }
+
+@media (max-width: 700px) {
+  .agua-botoes { display: grid; grid-template-columns: 1fr 1fr 1fr 44px; gap: 6px; }
+  .agua-botoes .btn { flex-direction: column; gap: 0; padding: 6px 4px; line-height: 1.2; font-size: 13px; }
+  .agua-botoes .btn small { margin: 0; font-size: 11px; }
+}
