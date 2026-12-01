@@ -79,7 +79,9 @@ function nota(v, ex, genero, evitarId) {
   n -= Math.min(24, alheios.size * 8);
   if (/(^|[^a-z])(the|how to|exercise|workout|correcting)([^a-z]|$)/.test(norm(v.titulo))) n -= 10; // prefere português
   // Variação diferente da pedida (ex.: "inclinado" quando o exercício é supino reto)
-  if (VARIANTES.some(w => temPalavra(t, w) && !nomeEx.includes(w))) n -= 20;
+  // (sinônimos não contam: cabo = polia; "halter" num exercício que já é com halteres)
+  const sinonimo = w => (w === 'halter' && ex.equip === 'halteres') || (['cabo', 'polia'].includes(w) && /cabo|polia/.test(nomeEx));
+  if (VARIANTES.some(w => temPalavra(t, w) && !nomeEx.includes(w) && !sinonimo(w))) n -= 20;
   // Gênero: pelo título e pelo nome do canal
   const fem = ehFem(v), masc = NOMES_M.some(w => temPalavra(canal, w));
   if (genero === 'f') n += (fem ? 20 : 0) - (masc ? 12 : 0); else n += (masc ? 6 : 0) - (fem ? 12 : 0);
@@ -123,11 +125,18 @@ const BUSCA = {
 const NOTA_MINIMA = 30;
 async function buscar(ex, genero) {
   const base = BUSCA[ex.id] || ex.nome;
-  const q = genero === 'f' ? `${base} execução correta mulher` : `${base} execução correta`;
-  const s = await api('search', {
-    part: 'snippet', type: 'video', videoEmbeddable: 'true', safeSearch: 'strict',
-    relevanceLanguage: 'pt', regionCode: 'BR', maxResults: '10', q,
-  });
+  // A API às vezes devolve zero resultados para buscas longas: tenta termos mais simples antes de desistir
+  const tentativas = genero === 'f'
+    ? [`${base} execução correta mulher`, `${base} mulher`, `${base} como fazer`]
+    : [`${base} execução correta`, `${base} como fazer`, base];
+  let s = { items: [] };
+  for (const q of tentativas) {
+    s = await api('search', {
+      part: 'snippet', type: 'video', videoEmbeddable: 'true', safeSearch: 'strict',
+      relevanceLanguage: 'pt', regionCode: 'BR', maxResults: '10', q,
+    });
+    if (s.items?.length) break;
+  }
   const ids = s.items.map(i => i.id.videoId).filter(Boolean);
   if (!ids.length) return [];
   const det = await api('videos', { part: 'contentDetails,statistics,status', id: ids.join(',') }); // custo 1
