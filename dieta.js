@@ -239,6 +239,10 @@
         <button class="btn" data-agua="500">+ Garrafa <small>500 ml</small></button>
         <button class="btn btn-icone" data-agua="-200" title="Tirar 200 ml" ${v ? '' : 'disabled'}>−</button>
       </div>
+      <form class="agua-outra" id="a-outra" novalidate>
+        <input id="a-ml" name="ml" aria-label="Outra quantidade em ml" class="campo-txt" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="Outra quantidade (ml)">
+        <button class="btn">+ Adicionar</button>
+      </form>
       <p class="muted dieta-dica">${v >= ma.ml ? '✅ Meta de água batida! ' : `Faltam ${litros(ma.ml - v)}. `}${exp} Conta água e outras bebidas sem álcool; beba mais em dias quentes e de treino longo.</p>
       ${editandoAgua ? `<form id="a-form" class="agua-form" novalidate>
         <label class="med-campo"><span>Minha meta <small>ml por dia</small></span><input name="ml" class="campo-txt" inputmode="numeric" value="${ma.manual ? ma.ml : ''}" placeholder="automática: ${fmtN(ma.manual ? 0 : ma.ml)}"></label>
@@ -255,6 +259,14 @@
       if (ml > 0 && antes < ma.ml && novo >= ma.ml) AM().toast('💧 Meta de água batida!');
       pagina();
     }));
+    $('#a-outra').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const inp = $('#a-ml'), ml = Math.round(num(inp.value));
+      if (!ml || ml > 3000) { AM().toast(ml ? 'Use até 3000 ml por vez' : 'Digite a quantidade em ml'); inp.focus(); return; }
+      const ma = metaAgua(), antes = aguaDia(dia), novo = somarAgua(dia, ml);
+      AM().toast(antes < ma.ml && novo >= ma.ml ? '💧 Meta de água batida!' : `+${fmtN(ml)} ml de água`);
+      pagina();
+    });
     $('#a-ajustar').addEventListener('click', () => { editandoAgua = !editandoAgua; pagina(); $('#a-form input')?.focus(); });
     $('[data-agua-meta]')?.addEventListener('click', ev => { ev.preventDefault(); editandoMeta = true; pagina(); $('#m-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('#a-auto')?.addEventListener('click', () => { gravar('am.dieta', { ...config(), aguaManual: null }); editandoAgua = false; AM().toast('Meta de água automática'); pagina(); });
