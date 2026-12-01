@@ -1,0 +1,181 @@
+// Atlas Muscular: estima calorias e macros de uma refeição a partir de uma foto (e/ou descrição em texto).
+// Usa os mesmos segredos de "gerar-treino": OPENAI_API_KEY (prioridade; modelo em OPENAI_MODEL) ou ANTHROPIC_API_KEY.
+import Anthropic from "npm:@anthropic-ai/sdk";
+import { createClient } from "npm:@supabase/supabase-js@2";
+
+const LIMITE_DIARIO = 30; // análises por usuário a cada 24 h
+const MAX_IMAGEM = 2_000_000; // caracteres do data URL (~1,5 MB)
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (corpo: unknown, status = 200) =>
+  new Response(JSON.stringify(corpo), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+
+const SYSTEM = `Você é um nutricionista que estima, em português do Brasil, as calorias e os macronutrientes de refeições a partir de fotos e descrições, para o diário alimentar do site Atlas Muscular.
+
+Como estimar:
+- Identifique cada alimento visível separadamente (ex.: arroz, feijão, bife, salada, molho, bebida).
+- Estime a porção em gramas (ou ml para bebidas, tratando 1 ml ≈ 1 g) usando referências da foto: tamanho do prato (~26 cm), talheres, copos, mãos, embalagens.
+- Considere o preparo provável e inclua gordura de cocção quando o alimento parecer frito, refogado ou com molho. Prefira valores típicos da culinária brasileira (tabela TACO como referência).
+- Se a pessoa descrever a refeição ou corrigir porções no texto, o texto prevalece sobre o que a foto sugere.
+- "porcao" é uma medida caseira curta, como "4 colheres de sopa", "1 concha média", "1 unidade", "1 copo (200 ml)".
+- kcal deve ser coerente com os macros (proteína 4, carboidrato 4, gordura 9 kcal/g; álcool 7 kcal/g quando houver).
+- "confianca": alta se os alimentos e porções estão claros; media no caso comum; baixa se a foto está ruim, a comida está escondida ou há muitos ingredientes misturados.
+- Em "observacoes", 1 a 2 frases curtas: o que mais pode mudar a estimativa (óleo, molho, açúcar escondido, tamanho real). Nada de sermão nem julgamento sobre a comida.
+- Se a imagem não mostrar comida nem bebida, responda nao_e_comida = true e itens vazio.
+- Nada de markdown.`;
+
+const ITEM = {
+  type: "object",
+  properties: {
+    nome: { type: "string" },
+    porcao: { type: "string" },
+    gramas: { type: "number" },
+    kcal: { type: "number" },
+    proteina: { type: "number", description: "gramas" },
+    carboidrato: { type: "number", description: "gramas" },
+    gordura: { type: "number", description: "gramas" },
+  },
+  required: ["nome", "porcao", "gramas", "kcal", "proteina", "carboidrato", "gordura"],
+  additionalProperties: false,
+};
+const SCHEMA = {
+  type: "object",
+  properties: {
+    nao_e_comida: { type: "boolean" },
+    titulo: { type: "string", description: "nome curto da refeição, ex.: 'Prato feito com frango'" },
+    itens: { type: "array", items: ITEM },
+    confianca: { type: "string", enum: ["alta", "media", "baixa"] },
+    observacoes: { type: "string" },
+  },
+  required: ["nao_e_comida", "titulo", "itens", "confianca", "observacoes"],
+  additionalProperties: false,
+};
+
+type Resultado = { texto: string } | { erro: string; status: number };
+const RECUSA = { erro: "A IA não conseguiu analisar essa imagem. Tente outra foto.", status: 422 };
+
+async function viaOpenAI(chave: string, pedido: string, imagem: string | null): Promise<Resultado> {
+  const modelo = Deno.env.get("OPENAI_MODEL") || "gpt-5-mini";
+  const raciocinio = /^(gpt-5|o\d)/.test(modelo);
+  const conteudo: unknown[] = [{ type: "text", text: pedido }];
+  if (imagem) conteudo.unshift({ type: "image_url", image_url: { url: imagem, detail: "high" } });
+  let res: Response;
+  try {
+    res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${chave}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: modelo,
+        ...(raciocinio ? { reasoning_effort: "low", max_completion_tokens: 8000 } : { max_tokens: 3000 }),
+        response_format: { type: "json_schema", json_schema: { name: "refeicao", strict: true, schema: SCHEMA } },
+        messages: [{ role: "system", content: SYSTEM }, { role: "user", content: conteudo }],
+      }),
+    });
+  } catch {
+    return { erro: "Não foi possível falar com a IA.", status: 502 };
+  }
+  const corpo = await res.json().catch(() => ({}));
+  if (res.status === 429) return { erro: "A IA está ocupada ou sem créditos. Tente em alguns segundos.", status: 429 };
+  if (!res.ok) {
+    console.error("OpenAI", res.status, corpo?.error?.message);
+    return { erro: `Erro da IA (${res.status}).`, status: 502 };
+  }
+  const escolha = corpo.choices?.[0];
+  if (escolha?.message?.refusal) return RECUSA;
+  return { texto: escolha?.message?.content ?? "" };
+}
+
+async function viaClaude(chave: string, pedido: string, imagem: string | null): Promise<Resultado> {
+  const client = new Anthropic({ apiKey: chave });
+  // deno-lint-ignore no-explicit-any
+  const conteudo: any[] = [{ type: "text", text: pedido }];
+  if (imagem) {
+    const [, tipo, dados] = imagem.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/) ?? [];
+    conteudo.unshift({ type: "image", source: { type: "base64", media_type: tipo, data: dados } });
+  }
+  let r;
+  try {
+    r = await client.beta.messages.create({
+      model: "claude-opus-5-5",
+      max_tokens: 4000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+      system: SYSTEM,
+      messages: [{ role: "user", content: conteudo }],
+    });
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError) return { erro: "A IA está ocupada. Tente em alguns segundos.", status: 429 };
+    if (e instanceof Anthropic.APIError) return { erro: `Erro da IA (${e.status}).`, status: 502 };
+    return { erro: "Não foi possível falar com a IA.", status: 502 };
+  }
+  if (r.stop_reason === "refusal") return RECUSA;
+  return { texto: r.content.filter((c) => c.type === "text").map((c) => (c as { text: string }).text).join("") };
+}
+
+const n = (v: unknown, max: number) => {
+  const x = Number(v);
+  return Number.isFinite(x) ? Math.min(max, Math.max(0, Math.round(x * 10) / 10)) : 0;
+};
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({ erro: "Use POST." }, 405);
+
+  // 1) Só pessoas logadas
+  const auth = req.headers.get("Authorization") ?? "";
+  const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const { data: u } = await admin.auth.getUser(auth.replace(/^Bearer\s+/i, ""));
+  if (!u?.user) return json({ erro: "Entre na sua conta para analisar refeições com IA." }, 401);
+
+  const chaveOpenAI = Deno.env.get("OPENAI_API_KEY");
+  const chave = Deno.env.get("ANTHROPIC_API_KEY");
+  if (!chaveOpenAI && !chave) return json({ erro: "A IA ainda não foi configurada (falta OPENAI_API_KEY ou ANTHROPIC_API_KEY no Supabase)." }, 503);
+
+  // 2) Limite diário por pessoa (contado à parte do treino com IA)
+  const desde = new Date(Date.now() - 864e5).toISOString();
+  const { count } = await admin.from("ia_uso").select("*", { count: "exact", head: true })
+    .eq("user_id", u.user.id).eq("tipo", "refeicao").gte("criado_em", desde);
+  if ((count ?? 0) >= LIMITE_DIARIO) return json({ erro: `Limite de ${LIMITE_DIARIO} análises por dia atingido. Adicione manualmente ou tente amanhã.` }, 429);
+
+  // 3) Pedido
+  let b: Record<string, unknown>;
+  try { b = await req.json(); } catch { return json({ erro: "Pedido inválido." }, 400); }
+  const imagem = typeof b.imagem === "string" && b.imagem ? b.imagem : null;
+  const texto = String(b.texto ?? "").slice(0, 600).trim();
+  if (imagem && (imagem.length > MAX_IMAGEM || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(imagem))) {
+    return json({ erro: "Imagem inválida ou grande demais." }, 400);
+  }
+  if (!imagem && texto.length < 3) return json({ erro: "Envie uma foto ou descreva a refeição." }, 400);
+  const tipo = String(b.tipo ?? "").slice(0, 20);
+  const pedido = [
+    imagem ? "Estime as calorias e os macros da refeição na foto." : "Estime as calorias e os macros da refeição descrita (sem foto).",
+    tipo && `Refeição: ${tipo}.`,
+    texto && `Descrição ou correções da pessoa: ${texto}`,
+  ].filter(Boolean).join("\n");
+
+  // 4) IA
+  const r = chaveOpenAI ? await viaOpenAI(chaveOpenAI, pedido, imagem) : await viaClaude(chave!, pedido, imagem);
+  if ("erro" in r) return json({ erro: r.erro }, r.status);
+
+  let ref;
+  try { ref = JSON.parse(r.texto); } catch { return json({ erro: "Resposta da IA veio incompleta. Tente de novo." }, 502); }
+  if (ref.nao_e_comida) return json({ erro: "Não encontrei comida nessa foto. Tente outra imagem ou descreva a refeição." }, 422);
+  ref.itens = (Array.isArray(ref.itens) ? ref.itens : []).slice(0, 25).map((it: Record<string, unknown>) => ({
+    nome: String(it.nome ?? "").slice(0, 80) || "Alimento",
+    porcao: String(it.porcao ?? "").slice(0, 60),
+    gramas: n(it.gramas, 3000),
+    kcal: n(it.kcal, 5000),
+    proteina: n(it.proteina, 500),
+    carboidrato: n(it.carboidrato, 800),
+    gordura: n(it.gordura, 400),
+  }));
+  if (!ref.itens.length) return json({ erro: "Não consegui identificar os alimentos. Tente outra foto ou descreva a refeição." }, 422);
+
+  await admin.from("ia_uso").insert({ user_id: u.user.id, tipo: "refeicao" });
+  return json({ refeicao: ref, restantes: LIMITE_DIARIO - (count ?? 0) - 1 });
+});

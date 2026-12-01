@@ -1,7 +1,7 @@
 // Conta e sincronização na nuvem (Supabase) do Atlas Muscular.
 (function () {
   const CFG = window.ATLAS_CONFIG || {};
-  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas'];
+  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas', 'am.diario', 'am.dieta'];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = () => document.getElementById('app');
@@ -143,6 +143,8 @@
       'am.perfil': { ...(r['am.perfil'] || {}), ...(l['am.perfil'] || {}) },
       'am.ia': l['am.ia'] ?? r['am.ia'] ?? null,
       'am.iaOpcoes': l['am.iaOpcoes'] ?? r['am.iaOpcoes'] ?? null,
+      'am.diario': porId(l['am.diario'], r['am.diario']).sort((a, b) => a.criado - b.criado),
+      'am.dieta': l['am.dieta'] ?? r['am.dieta'] ?? null,
     };
   }
 
@@ -260,7 +262,7 @@
         <div class="cartao">
           <h3>Sincronização</h3>
           <p id="sync-status">${textoStatus()}</p>
-          <p class="muted">Ficam salvos na sua conta: ${h.length} treinos registrados, ${t.length} treinos montados, ${(parse(localStorage.getItem('am.medidas')) || []).length} medições corporais, planos, favoritos, vídeos fixados (links do YouTube) e preferências.
+          <p class="muted">Ficam salvos na sua conta: ${h.length} treinos registrados, ${t.length} treinos montados, ${(parse(localStorage.getItem('am.medidas')) || []).length} medições corporais, ${(parse(localStorage.getItem('am.diario')) || []).length} refeições no diário, planos, favoritos, vídeos fixados (links do YouTube) e preferências.
           Vídeos enviados do computador ficam só neste aparelho.</p>
           <div class="acoes">
             <button class="btn" id="sync-agora">🔄 Sincronizar agora</button>
@@ -297,7 +299,7 @@
       if ((meta().alteradoEm || 0) > (meta().ultimoSync || 0)) await enviar();
       const limpar = confirm('Sair da conta.\n\nOK = também apagar os dados deste aparelho (recomendado em aparelho compartilhado).\nCancelar = sair e manter os dados aqui.');
       await sb.auth.signOut();
-      if (limpar) { CHAVES.forEach(k => origRem.call(localStorage, k)); origRem.call(localStorage, 'am.sync'); origRem.call(localStorage, 'am.sessao'); location.hash = '#/'; location.reload(); }
+      if (limpar) { CHAVES.forEach(k => origRem.call(localStorage, k)); origRem.call(localStorage, 'am.sync'); origRem.call(localStorage, 'am.sessao'); origRem.call(localStorage, 'am.diarioFotos'); location.hash = '#/'; location.reload(); }
       else { salvarMeta({ ...meta(), usuario: null }); location.hash = '#/'; }
     });
     $('#apagar-nuvem').addEventListener('click', async () => {

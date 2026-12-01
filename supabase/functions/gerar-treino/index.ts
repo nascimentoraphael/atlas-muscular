@@ -165,7 +165,7 @@ Deno.serve(async (req) => {
   // 2) Limite diário por pessoa
   const desde = new Date(Date.now() - 864e5).toISOString();
   const { count } = await admin.from("ia_uso").select("*", { count: "exact", head: true })
-    .eq("user_id", u.user.id).gte("criado_em", desde);
+    .eq("user_id", u.user.id).eq("tipo", "treino").gte("criado_em", desde);
   if ((count ?? 0) >= LIMITE_DIARIO) return json({ erro: `Limite de ${LIMITE_DIARIO} gerações por dia atingido. Tente amanhã.` }, 429);
 
   // 3) Pedido
@@ -198,6 +198,6 @@ Deno.serve(async (req) => {
   treino.dias = (treino.dias ?? []).filter((d: { itens: unknown[] }) => d.itens.length);
   if (!treino.dias.length) return json({ erro: "A IA não encontrou exercícios que combinem. Ajuste as opções." }, 422);
 
-  await admin.from("ia_uso").insert({ user_id: u.user.id });
+  await admin.from("ia_uso").insert({ user_id: u.user.id, tipo: "treino" });
   return json({ treino, restantes: LIMITE_DIARIO - (count ?? 0) - 1 });
 });

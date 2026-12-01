@@ -32,3 +32,13 @@ que usa a API do Claude e só escolhe exercícios do catálogo do site.
 
 - Só quem está logado pode gerar, com limite de 20 gerações por pessoa a cada 24 h (tabela `ia_uso`).
 - Se mudar exercícios em `data.js`, rode `node ferramentas/gerar-catalogo.mjs` e publique a função de novo.
+
+## Diário alimentar (calorias por foto)
+
+A página **🍽️ Dieta** chama a Edge Function `analisar-refeicao` (código em `supabase/functions/analisar-refeicao/`).
+Ela usa a mesma chave da IA do treino (`OPENAI_API_KEY` ou `ANTHROPIC_API_KEY`), sem configuração extra.
+
+- A foto é reduzida no navegador (até 1280 px) e enviada só para a análise; não fica guardada no servidor.
+  O diário guarda apenas o texto (alimentos, gramas, kcal e macros). A miniatura fica só no aparelho.
+- Limite de 30 análises por pessoa a cada 24 h, contado à parte do treino com IA (coluna `ia_uso.tipo`).
+- Entrada manual e meta diária funcionam sem login; a análise com IA exige conta.

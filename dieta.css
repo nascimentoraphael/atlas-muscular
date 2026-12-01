@@ -1,0 +1,109 @@
+/* Diário alimentar (dieta.js) */
+.dieta-cab { justify-content: space-between; }
+.dieta-dia { display: flex; align-items: center; gap: 6px; }
+.dieta-dia .btn-icone { font-size: 20px; width: 34px; height: 34px; }
+.dieta-dia .btn-icone:disabled { opacity: .3; cursor: default; }
+.dieta-dia-rot { position: relative; min-width: 120px; text-align: center; cursor: pointer; padding: 6px 12px; border-radius: 10px; background: var(--sup2); border: 1px solid var(--borda); text-transform: capitalize; }
+.dieta-dia-rot input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.dieta-dia-rot input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+
+/* Resumo */
+.dieta-resumo { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin-bottom: 16px; }
+.dieta-anel { position: relative; width: 150px; height: 150px; }
+.dieta-anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.dieta-anel circle { fill: none; stroke-width: 11; }
+.anel-fundo { stroke: var(--sup2); }
+.anel-valor { stroke: var(--acento); stroke-linecap: round; transition: stroke-dashoffset .6s ease; }
+.dieta-anel.acima .anel-valor { stroke: #d92d20; }
+.dieta-anel > div { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.dieta-anel b { font-size: 30px; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.dieta-anel small { font-size: 12px; color: var(--txt2); }
+.dieta-macros { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dieta-resta { margin: 0; color: var(--txt2); }
+.dieta-resta b { color: var(--txt); }
+.macro-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+.macro-top span { display: flex; align-items: center; gap: 7px; }
+.macro-top i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.macro-top b { font-variant-numeric: tabular-nums; }
+.macro-barra { height: 8px; border-radius: 99px; background: var(--sup2); overflow: hidden; }
+.macro-barra span { display: block; height: 100%; border-radius: 99px; transition: width .6s ease; }
+
+/* Adicionar */
+.dieta-tipos { max-width: none; margin: 4px 0 12px; flex-wrap: wrap; }
+.dieta-tipos button { white-space: nowrap; }
+.dieta-foto { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; min-height: 150px; padding: 18px;
+  border: 2px dashed var(--borda); border-radius: 14px; cursor: pointer; background: var(--sup2); transition: border-color .15s; margin-bottom: 8px; }
+.dieta-foto:hover { border-color: var(--acento); }
+.dieta-foto-ic { font-size: 34px; }
+.dieta-foto.com-foto { padding: 0; border-style: solid; overflow: hidden; }
+.dieta-foto img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
+.dieta-trocar { margin-bottom: 10px; }
+.dieta-add textarea { margin-bottom: 12px; resize: vertical; }
+.dieta-recentes { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--borda); }
+.dieta-recentes > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.dieta-recentes .chip { font-size: 12.5px; }
+
+/* Revisão */
+.dieta-rev-topo { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
+.dieta-rev-topo > div { flex: 1; min-width: 0; }
+.dieta-rev-foto { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex-shrink: 0; }
+.dieta-rev-topo .dieta-tipos { margin: 8px 0 6px; }
+.dieta-conf { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--sup2); }
+.conf-ok { color: #1f9d55; } .conf-atencao { color: #c27803; } .conf-alerta { color: #d92d20; }
+.dieta-obs { font-size: 13px; margin: 6px 0 10px; }
+.dieta-itens { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dieta-itens th { text-align: left; font-size: 11.5px; color: var(--txt2); font-weight: 600; padding: 4px 3px; }
+.dieta-itens td { padding: 3px; vertical-align: top; }
+.dieta-itens td:first-child { min-width: 150px; }
+.dieta-itens td small { display: block; font-size: 11px; padding: 2px 4px 0; }
+.dieta-itens .campo-txt { padding: 7px 8px; font-size: 13px; }
+.dieta-itens .num { width: 62px; text-align: right; font-variant-numeric: tabular-nums; }
+.dieta-itens tfoot td { padding-top: 8px; text-align: right; font-variant-numeric: tabular-nums; border-top: 1px solid var(--borda); }
+.dieta-itens tfoot td:first-child { text-align: left; }
+.dieta-dica { font-size: 12.5px; margin: 8px 0 12px; }
+.dieta-corrigir { margin-bottom: 12px; }
+.dieta-corrigir summary { cursor: pointer; font-size: 13.5px; color: var(--txt2); margin-bottom: 8px; }
+.dieta-corrigir textarea { margin-bottom: 8px; }
+
+/* Lista do dia */
+.dieta-grupo + .dieta-grupo { margin-top: 14px; }
+.dieta-grupo h4 { margin: 0 0 8px; font-size: 14px; display: flex; justify-content: space-between; }
+.dieta-ref { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 12px; background: var(--sup2); }
+.dieta-ref + .dieta-ref { margin-top: 6px; }
+.dieta-ref img, .dieta-ref-ic { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.dieta-ref-ic { display: flex; align-items: center; justify-content: center; font-size: 22px; background: var(--sup); }
+.dieta-ref-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dieta-ref-info small { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dieta-ref-acoes { display: flex; }
+
+/* Meta */
+.dieta-meta-cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.dieta-meta-cab h3 { margin: 0; }
+.dieta-tiles { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 4px; }
+.dieta-tiles .tile { box-shadow: none; background: var(--sup2); padding: 10px 12px; }
+.dieta-tiles .tile b { font-size: 20px; }
+.dieta-meta-form .segmentado { margin: 4px 0 12px; }
+.dieta-meta-form select { margin: 4px 0 12px; }
+.dieta-manual { margin-bottom: 12px; }
+.dieta-manual summary { cursor: pointer; font-size: 13.5px; margin-bottom: 10px; }
+.dieta-manual .med-campos { margin-bottom: 4px; }
+
+/* Semana */
+.dieta-semana { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 170px; padding-top: 18px; }
+.dieta-barra { border: 0; background: none; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; gap: 6px; height: 100%; }
+.dieta-barra-v { position: relative; display: block; background: color-mix(in srgb, var(--acento) 35%, var(--sup2)); border-radius: 8px 8px 3px 3px; transition: height .5s ease; }
+.dieta-barra.atual .dieta-barra-v { background: var(--acento-g, var(--acento)); }
+.dieta-barra.acima .dieta-barra-v { background: color-mix(in srgb, #d92d20 55%, var(--sup2)); }
+.dieta-barra-v em { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10.5px; color: var(--txt2); padding-bottom: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dieta-barra small { font-size: 11.5px; color: var(--txt2); text-transform: capitalize; height: 16px; }
+.dieta-barra.atual small { color: var(--txt); font-weight: 700; }
+.dieta-linha-meta { position: absolute; left: 0; right: 0; border-top: 1.5px dashed color-mix(in srgb, var(--txt) 35%, transparent); pointer-events: none; z-index: 1; }
+.dieta-barra { min-width: 0; }
+.dieta-linha-meta span { position: absolute; right: 0; top: -17px; font-size: 10.5px; color: var(--txt2); background: var(--sup); padding: 0 4px; }
+
+@media (max-width: 700px) {
+  .dieta-resumo { grid-template-columns: 1fr; justify-items: center; gap: 16px; }
+  .dieta-macros { width: 100%; }
+  .dieta-cab { flex-direction: column; align-items: flex-start; }
+  .dieta-tipos button { font-size: 12px; }
+}
