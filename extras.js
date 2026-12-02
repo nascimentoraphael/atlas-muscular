@@ -208,7 +208,7 @@
     busca.addEventListener('input', () => {
       const q = norm(busca.value.trim());
       if (!q) { res.innerHTML = ''; return; }
-      res.innerHTML = EXERCICIOS.filter(e => norm(e.nome + ' ' + MUSCULOS[e.musculo].nome).includes(q)).slice(0, 8)
+      res.innerHTML = EXERCICIOS.filter(e => AM().buscaEx(e, q)).slice(0, 8)
         .map(e => `<button class="chip" data-add="${e.id}">${esc(e.nome)} <small>${MUSCULOS[e.musculo].nome}</small></button>`).join('')
         || '<span class="muted">Nada encontrado</span>';
     });

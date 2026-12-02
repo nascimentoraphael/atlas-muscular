@@ -422,3 +422,15 @@ h2.sec { font-size: 18px; margin: 26px 0 12px; display: flex; align-items: cente
 .conta-grade .campo { margin-bottom: 14px; }
 .conta-grade .rotulo { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
 @media (max-width: 800px) { .conta-grade { grid-template-columns: 1fr; } }
+
+/* Gerador: montar treino manualmente */
+.add-manual { margin-bottom: 14px; padding: 14px; }
+.add-manual .campo-txt { width: 100%; }
+.add-manual-res { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.add-manual-res .chip small { opacity: .7; margin-left: 4px; }
+.series-edit { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 4px; }
+.series-edit label { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.series-edit .campo-txt { width: 52px; padding: 4px 6px; text-align: center; font-size: 13px; }
+.series-edit [data-ed="reps"] { width: 64px; }
+.gerador-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.gerador-topo h2 { margin: 0; }

@@ -8,6 +8,21 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
+  // Busca por palavras (em qualquer ordem), com sinônimos de equipamento: "elevação frontal peso livre" acha a versão com halteres
+  const SINONIMOS_EQUIP = {
+    halteres: 'halter halteres peso livre dumbbell', barra: 'peso livre barbell', anilha: 'peso livre disco',
+    kettlebell: 'peso livre', cabo: 'polia crossover', 'peso-corporal': 'sem equipamento calistenia', banda: 'elastico faixa',
+  };
+  const PALAVRAS_VAZIAS = new Set(['com', 'de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'e', 'o', 'a', 'os', 'as', 'para', 'pra']);
+  const textoBusca = e => norm([e.nome, MUSCULOS[e.musculo].nome, ...e.secundarios.map(m => MUSCULOS[m].nome),
+    EQUIPAMENTOS[e.equip].nome, SINONIMOS_EQUIP[e.equip] || ''].join(' '));
+  function buscaEx(e, q) {
+    const termos = norm(q).split(/[^a-z0-9]+/).filter(w => w && !PALAVRAS_VAZIAS.has(w)).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
+    if (!termos.length) return true;
+    const t = textoBusca(e);
+    return termos.every(w => t.includes(w));
+  }
+
   // ---------- Estado persistente ----------
   const ler = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const gravar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
@@ -282,7 +297,7 @@
       (!estado.libTipo || tipoDe(e) === estado.libTipo) &&
       (!estado.libFav || estado.favoritos.has(e.id)) &&
       (!estado.libVideo || window.EXTRA?.videoPrincipal?.(e.id, estado.modelo)) &&
-      (!termo || norm(e.nome + ' ' + MUSCULOS[e.musculo].nome + ' ' + EQUIPAMENTOS[e.equip].nome).includes(termo)));
+      (!termo || buscaEx(e, termo)));
     lista = [...lista].sort(estado.libOrdem === 'nivel'
       ? (a, b) => ORDEM_NIVEL.indexOf(a.nivel) - ORDEM_NIVEL.indexOf(b.nivel) || a.nome.localeCompare(b.nome)
       : (a, b) => a.nome.localeCompare(b.nome, 'pt'));
@@ -399,7 +414,9 @@
   }
 
   function listaTreino(itens, editavel) {
-    if (!itens.length) return `<div class="vazio">Escolha as opções e clique em <b>Gerar treino</b>, ou clique em músculos no corpo.</div>`;
+    if (!itens.length) return editavel
+      ? `<div class="vazio">Busque exercícios acima para montar seu treino manualmente,<br>ou escolha as opções ao lado e toque em <b>Gerar treino</b>.</div>`
+      : `<div class="vazio">Nenhum exercício neste treino.</div>`;
     return `<div class="treino-lista">${itens.map((it, i) => {
       const e = porId[it.id];
       if (!e) return '';
@@ -407,7 +424,12 @@
         <span class="n">${i + 1}</span>
         <div class="mini">${corpoSVG(vistaDe(e.musculo), estado.modelo, { primario: [e.musculo], secundario: e.secundarios })}</div>
         <div><a href="#/exercicio/${e.id}">${esc(e.nome)}</a>
-          <div class="series">${it.series} × ${it.reps} · descanso ${it.descanso}s · ${EQUIPAMENTOS[e.equip].nome}</div></div>
+          ${editavel ? `<div class="series series-edit">
+            <label><input class="campo-txt" data-ed="series" data-i="${i}" inputmode="numeric" value="${esc(it.series)}" aria-label="Séries"> séries</label>
+            <label>× <input class="campo-txt" data-ed="reps" data-i="${i}" value="${esc(it.reps)}" aria-label="Repetições" maxlength="12"> reps</label>
+            <label><input class="campo-txt" data-ed="descanso" data-i="${i}" inputmode="numeric" value="${esc(it.descanso)}" aria-label="Descanso em segundos"> s desc.</label>
+            <small>${EQUIPAMENTOS[e.equip].nome}</small></div>`
+          : `<div class="series">${it.series} × ${it.reps} · descanso ${it.descanso}s · ${EQUIPAMENTOS[e.equip].nome}</div>`}</div>
         ${editavel ? `<div class="ctrl">
           <button data-acao="cima" data-i="${i}" title="Subir">↑</button>
           <button data-acao="baixo" data-i="${i}" title="Descer">↓</button>
@@ -422,7 +444,7 @@
     app.innerHTML = `
       <div class="gerador">
         <section class="cartao">
-          <h2>Gerador de treino</h2>
+          <div class="gerador-topo"><h2>Gerador de treino</h2><button class="btn btn-peq" id="ir-manual">✍️ Montar manualmente</button></div>
           <div class="campo">
             <label class="rotulo">Músculos alvo <small>(vazio = corpo todo)</small></label>
             <div class="minis">
@@ -454,6 +476,11 @@
         </section>
         <section>
           <div class="cabecalho"><h1>Seu treino</h1></div>
+          <div class="cartao add-manual">
+            <label class="rotulo" for="g-busca">＋ Adicionar exercício <small>(monte seu treino manualmente)</small></label>
+            <input id="g-busca" class="campo-txt" type="search" placeholder="Buscar por nome, músculo ou equipamento" autocomplete="off">
+            <div id="g-busca-res" class="add-manual-res"></div>
+          </div>
           ${g.itens.length ? `<div class="resumo">
             <span><b>${g.itens.length}</b> exercícios</span>
             <span>≈ <b>${minutos(g.itens)}</b> min</span>
@@ -477,7 +504,37 @@
     const dur = $('#dur');
     dur.addEventListener('input', () => { $('#dur-v').textContent = dur.value; });
     dur.addEventListener('change', () => { g.duracao = +dur.value; salvarGerador(); });
-    $('#gerar').addEventListener('click', () => { g.duracao = +dur.value; gerarTreino(); paginaGerador(); });
+    $('#gerar').addEventListener('click', () => {
+      if (g.itens.length && !confirm(`Gerar um treino novo vai substituir os ${g.itens.length} exercícios da lista. Continuar?`)) return;
+      g.duracao = +dur.value; gerarTreino(); paginaGerador();
+    });
+    const gBusca = $('#g-busca'), gRes = $('#g-busca-res');
+    $('#ir-manual').addEventListener('click', () => { gBusca.scrollIntoView({ behavior: 'smooth', block: 'center' }); gBusca.focus({ preventScroll: true }); });
+    const mostrarResultados = () => {
+      const q = gBusca.value.trim();
+      if (!q) { gRes.innerHTML = ''; return; }
+      const naLista = new Set(g.itens.map(x => x.id));
+      const achados = EXERCICIOS.filter(e => buscaEx(e, q)).slice(0, 12);
+      gRes.innerHTML = achados.map(e => `<button class="chip" data-gadd="${e.id}" ${naLista.has(e.id) ? 'title="Já está na lista"' : ''}>${naLista.has(e.id) ? '✓' : '＋'} ${esc(e.nome)} <small>${MUSCULOS[e.musculo].nome} · ${EQUIPAMENTOS[e.equip].nome}</small></button>`).join('')
+        || '<span class="muted">Nada encontrado. Tente outra palavra.</span>';
+    };
+    gBusca.addEventListener('input', mostrarResultados);
+    gRes.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-gadd]');
+      if (!b) return;
+      const e = porId[b.dataset.gadd];
+      g.itens.push(itemTreino(e)); salvarGerador();
+      const q = gBusca.value;
+      paginaGerador(); toast(`${e.nome} adicionado`);
+      const nb = $('#g-busca'); nb.value = q; nb.dispatchEvent(new Event('input')); nb.focus();
+    });
+    $$('[data-ed]').forEach(inp => inp.addEventListener('change', () => {
+      const it = g.itens[+inp.dataset.i], c = inp.dataset.ed, v = inp.value.trim();
+      if (c === 'reps') it.reps = v || it.reps;
+      else { const n = parseInt(v, 10); if (n > 0) it[c] = Math.min(c === 'series' ? 20 : 600, n); }
+      inp.value = it[c]; salvarGerador();
+      const r = $('.resumo'); if (r) r.firstElementChild.nextElementSibling.innerHTML = `≈ <b>${minutos(g.itens)}</b> min`;
+    }));
     $$('[data-acao]').forEach(b => b.addEventListener('click', () => {
       const i = +b.dataset.i, it = g.itens;
       if (b.dataset.acao === 'trocar') return trocar(i);
@@ -577,7 +634,7 @@
     const t = norm(q.trim());
     if (!t) return [];
     const musc = Object.entries(MUSCULOS).filter(([, m]) => norm(m.nome).includes(t)).map(([id, m]) => ({ href: `#/musculo/${id}`, titulo: m.nome, sub: 'Grupo muscular' }));
-    const ex = EXERCICIOS.filter(e => norm(e.nome).includes(t) || norm(EQUIPAMENTOS[e.equip].nome).includes(t))
+    const ex = EXERCICIOS.filter(e => buscaEx(e, t))
       .slice(0, 10).map(e => ({ href: `#/exercicio/${e.id}`, titulo: e.nome, sub: `${MUSCULOS[e.musculo].nome} · ${EQUIPAMENTOS[e.equip].nome}` }));
     return [...musc, ...ex];
   }
@@ -629,7 +686,7 @@
     const titulo = $('h1', app)?.textContent;
     document.title = (titulo && rota ? `${titulo} — ` : '') + 'Atlas Muscular';
   }
-  window.AM = { estado, ler, gravar, porId, esc, norm, toast, render, $, $$, app, minutos, OBJETIVOS, listaTreino, cardExercicio, grade, vistaDe, tipoDe };
+  window.AM = { estado, ler, gravar, porId, esc, norm, buscaEx, toast, render, $, $$, app, minutos, OBJETIVOS, listaTreino, cardExercicio, grade, vistaDe, tipoDe };
 
   let ultimaRota = location.hash;
   window.addEventListener('hashchange', () => {
