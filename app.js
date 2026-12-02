@@ -16,11 +16,20 @@
   const PALAVRAS_VAZIAS = new Set(['com', 'de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'e', 'o', 'a', 'os', 'as', 'para', 'pra']);
   const textoBusca = e => norm([e.nome, MUSCULOS[e.musculo].nome, ...e.secundarios.map(m => MUSCULOS[m].nome),
     EQUIPAMENTOS[e.equip].nome, SINONIMOS_EQUIP[e.equip] || ''].join(' '));
+  const termosDe = q => norm(q).split(/[^a-z0-9]+/).filter(w => w && !PALAVRAS_VAZIAS.has(w)).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
   function buscaEx(e, q) {
-    const termos = norm(q).split(/[^a-z0-9]+/).filter(w => w && !PALAVRAS_VAZIAS.has(w)).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
+    const termos = termosDe(q);
     if (!termos.length) return true;
     const t = textoBusca(e);
     return termos.every(w => t.includes(w));
+  }
+  // Sem resultado exato: exercícios que batem com a maior parte das palavras (ex.: variação que ainda não existe)
+  function parecidos(q, base = EXERCICIOS, max = 8) {
+    const termos = termosDe(q);
+    if (termos.length < 2) return [];
+    const minimo = Math.ceil(termos.length / 2);
+    return base.map(e => { const t = textoBusca(e); return [e, termos.filter(w => t.includes(w)).length]; })
+      .filter(([, n]) => n >= minimo).sort((a, b) => b[1] - a[1]).slice(0, max).map(([e]) => e);
   }
 
   // ---------- Estado persistente ----------
@@ -292,12 +301,13 @@
 
   function paginaExercicios() {
     const termo = norm(estado.libBusca);
-    let lista = filtrar(EXERCICIOS).filter(e =>
+    const filtrados = filtrar(EXERCICIOS).filter(e =>
       (!estado.libMusculo || e.musculo === estado.libMusculo || (estado.libSecundario && e.secundarios.includes(estado.libMusculo))) &&
       (!estado.libTipo || tipoDe(e) === estado.libTipo) &&
       (!estado.libFav || estado.favoritos.has(e.id)) &&
-      (!estado.libVideo || window.EXTRA?.videoPrincipal?.(e.id, estado.modelo)) &&
-      (!termo || buscaEx(e, termo)));
+      (!estado.libVideo || window.EXTRA?.videoPrincipal?.(e.id, estado.modelo)));
+    let lista = termo ? filtrados.filter(e => buscaEx(e, termo)) : filtrados;
+    const similares = termo && !lista.length ? parecidos(termo, filtrados) : [];
     lista = [...lista].sort(estado.libOrdem === 'nivel'
       ? (a, b) => ORDEM_NIVEL.indexOf(a.nivel) - ORDEM_NIVEL.indexOf(b.nivel) || a.nome.localeCompare(b.nome)
       : (a, b) => a.nome.localeCompare(b.nome, 'pt'));
@@ -322,7 +332,9 @@
               <option value="nivel" ${estado.libOrdem === 'nivel' ? 'selected' : ''}>Ordenar: dificuldade</option>
             </select>
           </div>
-          <div id="lib-grade">${grade(lista)}</div>
+          <div id="lib-grade">${similares.length
+            ? `<p class="aviso">Nenhum exercício com todas as palavras de “${esc(estado.libBusca.trim())}”. Talvez seja um destes:</p>${grade(similares)}`
+            : grade(lista)}</div>
         </section>
         <aside class="painel">${painelFiltros()}</aside>
       </div>`;
@@ -514,8 +526,9 @@
       const q = gBusca.value.trim();
       if (!q) { gRes.innerHTML = ''; return; }
       const naLista = new Set(g.itens.map(x => x.id));
-      const achados = EXERCICIOS.filter(e => buscaEx(e, q)).slice(0, 12);
-      gRes.innerHTML = achados.map(e => `<button class="chip" data-gadd="${e.id}" ${naLista.has(e.id) ? 'title="Já está na lista"' : ''}>${naLista.has(e.id) ? '✓' : '＋'} ${esc(e.nome)} <small>${MUSCULOS[e.musculo].nome} · ${EQUIPAMENTOS[e.equip].nome}</small></button>`).join('')
+      let achados = EXERCICIOS.filter(e => buscaEx(e, q)).slice(0, 12), aviso = '';
+      if (!achados.length) { achados = parecidos(q); if (achados.length) aviso = '<span class="muted" style="width:100%">Sem resultado exato. Parecidos:</span>'; }
+      gRes.innerHTML = aviso + achados.map(e => `<button class="chip" data-gadd="${e.id}" ${naLista.has(e.id) ? 'title="Já está na lista"' : ''}>${naLista.has(e.id) ? '✓' : '＋'} ${esc(e.nome)} <small>${MUSCULOS[e.musculo].nome} · ${EQUIPAMENTOS[e.equip].nome}</small></button>`).join('')
         || '<span class="muted">Nada encontrado. Tente outra palavra.</span>';
     };
     gBusca.addEventListener('input', mostrarResultados);
@@ -634,8 +647,9 @@
     const t = norm(q.trim());
     if (!t) return [];
     const musc = Object.entries(MUSCULOS).filter(([, m]) => norm(m.nome).includes(t)).map(([id, m]) => ({ href: `#/musculo/${id}`, titulo: m.nome, sub: 'Grupo muscular' }));
-    const ex = EXERCICIOS.filter(e => buscaEx(e, t))
-      .slice(0, 10).map(e => ({ href: `#/exercicio/${e.id}`, titulo: e.nome, sub: `${MUSCULOS[e.musculo].nome} · ${EQUIPAMENTOS[e.equip].nome}` }));
+    let achados = EXERCICIOS.filter(e => buscaEx(e, t)), parecido = false;
+    if (!achados.length && !musc.length) { achados = parecidos(t); parecido = true; }
+    const ex = achados.slice(0, 10).map(e => ({ href: `#/exercicio/${e.id}`, titulo: e.nome, sub: `${parecido ? 'Parecido · ' : ''}${MUSCULOS[e.musculo].nome} · ${EQUIPAMENTOS[e.equip].nome}` }));
     return [...musc, ...ex];
   }
   function mostrarBusca() {
@@ -686,7 +700,7 @@
     const titulo = $('h1', app)?.textContent;
     document.title = (titulo && rota ? `${titulo} — ` : '') + 'Atlas Muscular';
   }
-  window.AM = { estado, ler, gravar, porId, esc, norm, buscaEx, toast, render, $, $$, app, minutos, OBJETIVOS, listaTreino, cardExercicio, grade, vistaDe, tipoDe };
+  window.AM = { estado, ler, gravar, porId, esc, norm, buscaEx, parecidos, toast, render, $, $$, app, minutos, OBJETIVOS, listaTreino, cardExercicio, grade, vistaDe, tipoDe };
 
   let ultimaRota = location.hash;
   window.addEventListener('hashchange', () => {

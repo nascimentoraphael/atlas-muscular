@@ -15879,5 +15879,151 @@
     "fem": false
    }
   ]
+ },
+ "remada-alta-na-polia-baixa-com-barra|m": {
+  "ts": 1796215109574,
+  "itens": [
+   {
+    "id": "ZOuBEpIIwBo",
+    "titulo": "Remada alta polia baixa",
+    "canal": "Foco30Dias",
+    "dur": 39,
+    "views": 77793,
+    "nota": 67.2,
+    "fem": false
+   },
+   {
+    "id": "ufAR9OQTFRM",
+    "titulo": "REMADA ALTA NA POLIA BAIXA #treinodeombro",
+    "canal": "Treinador Wagner Durigon",
+    "dur": 52,
+    "views": 41000,
+    "nota": 66.5,
+    "fem": false
+   },
+   {
+    "id": "FcItCNlj8_Y",
+    "titulo": "Como fazer remada alta com barra: execução e músculos trabalhados",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 72,
+    "views": 32585,
+    "nota": 54.3,
+    "fem": true
+   },
+   {
+    "id": "2jRx_z0LEc4",
+    "titulo": "Remada alta é ombro ou trapézio? #shorts",
+    "canal": "Leandro Twin",
+    "dur": 71,
+    "views": 110264,
+    "nota": 38.6,
+    "fem": false
+   },
+   {
+    "id": "wzuWScl_O8k",
+    "titulo": "Como Fazer Remada Alta na Polia com Barra Reta Corretamente | Leandro Twin Ensina",
+    "canal": "BlueFit",
+    "dur": 12,
+    "views": 4904,
+    "nota": 34.2,
+    "fem": false
+   },
+   {
+    "id": "mnhW6STPEfU",
+    "titulo": "Remada alta na polia baixa com barra reta",
+    "canal": "RA Assessoria",
+    "dur": 9,
+    "views": 2374,
+    "nota": 33.4,
+    "fem": false
+   },
+   {
+    "id": "yDEmuUfkT1A",
+    "titulo": "Remada alta na polia baixa - 4personal",
+    "canal": "4Nutrition Oficial",
+    "dur": 13,
+    "views": 88548,
+    "nota": 27.4,
+    "fem": false
+   }
+  ]
+ },
+ "remada-alta-na-polia-baixa-com-barra|f": {
+  "ts": 1796215110031,
+  "itens": [
+   {
+    "id": "uA0RCG0ifjI",
+    "titulo": "como fazer Remada Alta em pé com Barra Reta no Cabo Polia Baixa #academia #fitness",
+    "canal": "Douglastronger Condicionamento Físico",
+    "dur": 17,
+    "views": 298,
+    "nota": 73.2,
+    "fem": false,
+    "manual": "título confirma polia baixa; o 1º colocado podia ser barra livre"
+   },
+   {
+    "id": "kJTf4o3-_X8",
+    "titulo": "Remada alta barra W",
+    "canal": "Debora Dias | Personal online ",
+    "dur": 17,
+    "views": 4626,
+    "nota": 74.2,
+    "fem": true
+   },
+   {
+    "id": "PLY3WdTmNeI",
+    "titulo": "Execução remada curvada",
+    "canal": "Jéssica Freitas | Personal Trainer",
+    "dur": 15,
+    "views": 451152,
+    "nota": 46.1,
+    "fem": true
+   },
+   {
+    "id": "kbDJnMRyLGQ",
+    "titulo": "Como fazer a remada baixa pegada neutra da melhor forma?",
+    "canal": "Hosaka Personal",
+    "dur": 23,
+    "views": 132379,
+    "nota": 42.8,
+    "fem": false
+   },
+   {
+    "id": "1pIxQT2hPxI",
+    "titulo": "#ombro REMADA ALTA (barra W)",
+    "canal": "Debora Dias | Personal online ",
+    "dur": 7,
+    "views": 36779,
+    "nota": 36.4,
+    "fem": true
+   },
+   {
+    "id": "4-PsgYmkDsM",
+    "titulo": "A PUXADA ALTA PERFEITA – FAÇA ASSIM E SINTA A DIFERENÇA NAS COSTAS!",
+    "canal": "Hosaka Personal",
+    "dur": 19,
+    "views": 900960,
+    "nota": 16.9,
+    "fem": false
+   },
+   {
+    "id": "AX1-0IxL11g",
+    "titulo": "Remada polia alta corda",
+    "canal": "Ricardo Cipolli",
+    "dur": 6,
+    "views": 551848,
+    "nota": -0.6,
+    "fem": false
+   },
+   {
+    "id": "DZ50A8Kpngs",
+    "titulo": "Remada alta no cabo",
+    "canal": "Mari Augusto Coach",
+    "dur": 6,
+    "views": 2605,
+    "nota": -19.5,
+    "fem": false
+   }
+  ]
  }
 }

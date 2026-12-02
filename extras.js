@@ -208,7 +208,8 @@
     busca.addEventListener('input', () => {
       const q = norm(busca.value.trim());
       if (!q) { res.innerHTML = ''; return; }
-      res.innerHTML = EXERCICIOS.filter(e => AM().buscaEx(e, q)).slice(0, 8)
+      const exatos = EXERCICIOS.filter(e => AM().buscaEx(e, q));
+      res.innerHTML = (exatos.length ? exatos : AM().parecidos(q)).slice(0, 8)
         .map(e => `<button class="chip" data-add="${e.id}">${esc(e.nome)} <small>${MUSCULOS[e.musculo].nome}</small></button>`).join('')
         || '<span class="muted">Nada encontrado</span>';
     });

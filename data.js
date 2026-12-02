@@ -154,6 +154,9 @@ const E = [
     ['Halteres ao lado do corpo.', 'Eleve os ombros.', 'Desça devagar.'], ''],
   ['Remada alta', 'trapezio', ['ombros', 'biceps'], 'barra', 'intermediario',
     ['Segure a barra com pegada pronada na largura dos ombros.', 'Puxe ao longo do corpo até a linha do peito, cotovelos altos.', 'Desça controlando.'], ''],
+  ['Remada alta na polia baixa com barra', 'trapezio', ['ombros', 'biceps'], 'cabo', 'iniciante',
+    ['Prenda a barra reta (ou W) na polia baixa e fique de frente para o aparelho, perto dele.', 'Com pegada pronada um pouco mais fechada que os ombros, puxe a barra rente ao corpo até a linha do peito, cotovelos sempre acima das mãos.', 'Desça devagar até estender os braços, sem deixar a carga bater.'],
+    'O cabo mantém tensão o tempo todo. Se sentir o ombro, abra um pouco a pegada e pare a barra na altura do esterno.'],
   ['Encolhimento no Smith', 'trapezio', [], 'smith', 'iniciante',
     ['Segure a barra do Smith na frente do corpo.', 'Eleve e desça os ombros.'], ''],
 
