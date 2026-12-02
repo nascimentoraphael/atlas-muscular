@@ -3,3 +3,6 @@ ferramentas/ultima-execucao.log
 .env
 .yt-key
 node_modules/
+
+# Arquivos temporários do Supabase CLI
+supabase/.temp/
