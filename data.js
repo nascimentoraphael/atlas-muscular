@@ -120,6 +120,9 @@ const E = [
   // TRÍCEPS
   ['Tríceps na polia (corda)', 'triceps', [], 'cabo', 'iniciante',
     ['Segure a corda na polia alta com os cotovelos junto ao corpo.', 'Estenda os braços abrindo a corda no final.', 'Retorne até 90°.'], ''],
+  ['Tríceps na polia com barra', 'triceps', [], 'cabo', 'iniciante',
+    ['Prenda a barra reta (ou W) na polia alta e segure com pegada pronada na largura dos ombros.', 'Posicione os cotovelos junto ao tronco e incline o corpo levemente à frente para dar estabilidade.', 'Estenda os braços empurrando a barra para baixo até contrair bem o tríceps.', 'Retorne controlando o peso até os cotovelos passarem de 90°, sem mover os ombros.'],
+    'A barra permite usar mais carga que a corda; mantenha os punhos firmes e evite usar o embalo do tronco.'],
   ['Tríceps testa', 'triceps', [], 'barra', 'intermediario',
     ['Deitado, segure a barra W acima do peito.', 'Flexione os cotovelos levando a barra até a testa.', 'Estenda de volta sem mover os ombros.'], ''],
   ['Tríceps francês com halter', 'triceps', [], 'halteres', 'iniciante',
