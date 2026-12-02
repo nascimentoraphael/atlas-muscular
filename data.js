@@ -137,6 +137,9 @@ const E = [
     ['Incline o tronco com o braço junto ao corpo e cotovelo a 90°.', 'Estenda o braço para trás.', 'Retorne devagar.'], ''],
   ['Tríceps no elástico', 'triceps', [], 'banda', 'iniciante',
     ['Prenda o elástico no alto.', 'Estenda os cotovelos para baixo.', 'Volte controlando.'], ''],
+  ['Tríceps na máquina', 'triceps', [], 'maquina', 'iniciante',
+    ['Ajuste o assento para que os ombros fiquem alinhados e confortáveis ao segurar as manoplas.', 'Mantenha as costas apoiadas, o abdômen firme e os cotovelos próximos ao corpo.', 'Empurre as manoplas para baixo estendendo os cotovelos até contrair o tríceps, sem travar a articulação.', 'Retorne devagar controlando o peso até cerca de 90° de flexão, sem deixar os ombros subirem.'],
+    'A máquina oferece estabilidade e facilita o controle da carga; evite desencostar as costas do apoio ou jogar o peso do corpo.'],
 
   // ANTEBRAÇOS
   ['Rosca de punho', 'antebracos', [], 'halteres', 'iniciante',
