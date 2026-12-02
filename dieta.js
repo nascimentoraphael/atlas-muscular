@@ -105,7 +105,7 @@
   }
 
   // ---------- Estado da página ----------
-  let dia = diaDe(), rascunho = null, carregando = false, erro = '', entrada = { tipo: tipoPadrao(), texto: '', imagem: null, mini: null }, editandoMeta = false, editandoAgua = false;
+  let dia = diaDe(), rascunho = null, carregando = false, recalculando = -1, erro = '', entrada = { tipo: tipoPadrao(), texto: '', imagem: null, mini: null }, editandoMeta = false, editandoAgua = false;
 
   const novoItem = () => ({ nome: '', porcao: '', gramas: 0, kcal: 0, proteina: 0, carboidrato: 0, gordura: 0 });
 
@@ -188,7 +188,11 @@
   // ---------- Revisão antes de salvar ----------
   const ROT = { gramas: 'Gramas', kcal: 'kcal', proteina: 'Prot. g', carboidrato: 'Carb. g', gordura: 'Gord. g' };
   const CONF = { alta: ['Confiança alta', 'ok'], media: ['Confiança média', 'atencao'], baixa: ['Confiança baixa', 'alerta'] };
+  // Nome atual difere do nome para o qual as calorias foram estimadas: os valores podem estar errados
+  const nomeMudou = it => it.nome.trim().length >= 2 && it.nome.trim().toLowerCase() !== (it._base ?? '').trim().toLowerCase();
+  const rotuloRecalc = it => num(it.kcal) ? '✨ Recalcular calorias' : '✨ Estimar com IA';
   function revisaoHTML() {
+    for (const it of rascunho.itens) if (it._base === undefined) it._base = it.nome;
     const r = rascunho, t = total(r.itens);
     return `<h3>${r.editId ? 'Editar refeição' : r.origem === 'manual' ? 'Nova refeição' : 'Confira a estimativa'}</h3>
       <div class="dieta-rev-topo">
@@ -203,13 +207,14 @@
       <div class="tabela-rolagem"><table class="dieta-itens">
         <thead><tr><th>Alimento</th><th>g</th><th>kcal</th><th>P</th><th>C</th><th>G</th><th></th></tr></thead>
         <tbody>${r.itens.map((it, i) => `<tr data-i="${i}">
-          <td><input class="campo-txt" data-c="nome" value="${esc(it.nome)}" placeholder="Alimento" maxlength="80">${it.porcao ? `<small class="muted">${esc(it.porcao)}</small>` : ''}</td>
+          <td><input class="campo-txt" data-c="nome" value="${esc(it.nome)}" placeholder="Alimento" maxlength="80">${it.porcao ? `<small class="muted">${esc(it.porcao)}</small>` : ''}
+            <button class="btn btn-peq dieta-recalc" data-recalc="${i}" ${nomeMudou(it) ? '' : 'hidden'} ${carregando || !window.SYNC?.usuario ? 'disabled' : ''} title="${window.SYNC?.usuario ? 'Pedir à IA as calorias e macros deste alimento' : 'Entre na sua conta para usar a IA'}">${recalculando === i ? '<span class="giro"></span> Calculando…' : rotuloRecalc(it)}</button></td>
           ${['gramas', 'kcal', 'proteina', 'carboidrato', 'gordura'].map(c => `<td data-l="${ROT[c]}"><input class="campo-txt num" data-c="${c}" inputmode="decimal" value="${it[c] ? fmtN(it[c], 1) : ''}" placeholder="0"></td>`).join('')}
           <td><button class="btn-icone" data-rem="${i}" title="Remover">✕</button></td></tr>`).join('')}</tbody>
         <tfoot><tr><td><button class="btn btn-peq" id="r-mais">+ Alimento</button></td><td></td>
           <td id="t-kcal" data-l="kcal"><b>${fmtN(t.kcal)}</b></td><td id="t-proteina" data-l="Prot.">${fmtN(t.proteina)}</td><td id="t-carboidrato" data-l="Carb.">${fmtN(t.carboidrato)}</td><td id="t-gordura" data-l="Gord.">${fmtN(t.gordura)}</td><td></td></tr></tfoot>
       </table></div>
-      <p class="muted dieta-dica">Mude os gramas e as calorias e macros se ajustam na mesma proporção. P = proteína, C = carboidrato, G = gordura (em gramas).</p>
+      <p class="muted dieta-dica">Mude os gramas e as calorias e macros se ajustam na mesma proporção. Trocou o nome do alimento? Toque em ✨ para recalcular com IA. P = proteína, C = carboidrato, G = gordura (em gramas).</p>
       ${r.imagem || r.texto ? `<details class="dieta-corrigir"><summary>A IA errou algum alimento?</summary>
         <textarea id="r-correcao" class="campo-txt" rows="2" maxlength="600" placeholder="Ex.: não é arroz, é purê de batata; o bife era maior, uns 200 g"></textarea>
         <button class="btn btn-peq" id="r-reanalisar" ${carregando ? 'disabled' : ''}>${carregando ? '<span class="giro"></span> Analisando…' : '✨ Analisar de novo'}</button></details>` : ''}
@@ -373,6 +378,44 @@
     }
   }
 
+  // Reestima só um alimento pelo nome (e pelos gramas, se informados), sem foto
+  async function recalcularItem(i) {
+    const r = rascunho, it = r?.itens[i];
+    if (!it || carregando) return;
+    const sb = window.SYNC?.sb;
+    if (!sb || !window.SYNC.usuario) { location.hash = '#/conta'; return; }
+    const g = num(it.gramas);
+    const texto = `Apenas este alimento: ${it.nome.trim()}${g ? `, ${fmtN(g)} g` : ''}.${g ? ' Use exatamente essa quantidade em gramas.' : ''}`;
+    carregando = true; recalculando = i; erro = ''; pagina();
+    try {
+      const { data, error } = await sb.functions.invoke('analisar-refeicao', { body: { texto, imagem: null, tipo: TIPOS[r.tipo][1] } });
+      if (error) {
+        let msg = error.message;
+        try { msg = (await error.context.json()).erro || msg; } catch { /* resposta sem JSON */ }
+        throw new Error(msg);
+      }
+      const novos = data?.refeicao?.itens;
+      if (!novos?.length) throw new Error(data?.erro || 'A IA não reconheceu esse alimento. Preencha os valores manualmente.');
+      if (rascunho !== r) return; // a pessoa cancelou ou trocou de refeição enquanto esperava
+      const nome = it.nome.trim();
+      let trocar;
+      if (novos.length === 1) {
+        // Mantém os gramas da pessoa; se a IA usou outra quantidade, ajusta calorias e macros na proporção
+        const n = novos[0], f = g && num(n.gramas) > 0 ? g / num(n.gramas) : 1;
+        trocar = [{ ...n, nome, gramas: g || n.gramas, _base: nome,
+          ...Object.fromEntries(['kcal', 'proteina', 'carboidrato', 'gordura'].map(k => [k, r1(num(n[k]) * f)])) }];
+      } else trocar = novos.map(n => ({ ...n, _base: n.nome }));
+      r.itens.splice(i, 1, ...trocar);
+      AM().toast(`${nome}: ${fmtN(total(trocar).kcal)} kcal`);
+      if (typeof data.restantes === 'number' && data.restantes <= 5) AM().toast(`Restam ${data.restantes} análises hoje`);
+    } catch (e) {
+      erro = /Failed to fetch|NetworkError/i.test(e.message) ? 'Sem conexão com o servidor. Verifique sua internet.' : e.message;
+    } finally {
+      carregando = false; recalculando = -1;
+      if (location.hash.startsWith('#/dieta')) pagina();
+    }
+  }
+
   function salvarRascunho() {
     const r = rascunho;
     const itens = r.itens.filter(i => i.nome.trim() || num(i.kcal)).map(i => ({
@@ -461,7 +504,13 @@
       const it = r.itens[+tr.dataset.i];
       $$('input', tr).forEach(inp => inp.addEventListener('input', () => {
         const c = inp.dataset.c;
-        if (c === 'nome') { it.nome = inp.value; return; }
+        if (c === 'nome') {
+          it.nome = inp.value;
+          const b = $('[data-recalc]', tr);
+          b.hidden = !nomeMudou(it);
+          if (!carregando) b.innerHTML = rotuloRecalc(it);
+          return;
+        }
         const novo = num(inp.value);
         // Mudou os gramas: calorias e macros acompanham na mesma proporção
         if (c === 'gramas' && it.gramas > 0 && novo > 0) {
@@ -475,6 +524,7 @@
         atualizarTotais();
       }));
     });
+    $$('[data-recalc]').forEach(b => b.addEventListener('click', () => recalcularItem(+b.dataset.recalc)));
     $$('[data-rem]').forEach(b => b.addEventListener('click', () => { r.itens.splice(+b.dataset.rem, 1); if (!r.itens.length) r.itens.push(novoItem()); pagina(); }));
     $('#r-mais').addEventListener('click', () => { r.itens.push(novoItem()); pagina(); $$('[data-c="nome"]').at(-1)?.focus(); });
     $('#r-reanalisar')?.addEventListener('click', () => {

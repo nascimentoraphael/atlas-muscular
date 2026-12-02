@@ -134,3 +134,5 @@
 .agua-outra { display: flex; gap: 8px; margin-top: 8px; }
 .agua-outra input { flex: 1; min-width: 0; max-width: 260px; }
 @media (max-width: 700px) { .agua-outra input { max-width: none; } }
+.dieta-recalc { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; white-space: nowrap; }
+.dieta-recalc[hidden] { display: none; }
