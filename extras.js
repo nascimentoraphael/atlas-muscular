@@ -71,7 +71,7 @@
         !confirm('Já existe um treino em andamento. Descartar e começar outro?')) { location.hash = '#/treinar'; return; }
     salvarSessao({
       id: uid(), nome: nome || 'Treino', inicio: Date.now(), origem, descansoAte: 0, descansoTotal: 0,
-      itens: itens.filter(it => porId[it.id]).map(novoItemSessao),
+      itens: AM().normalizarBiset(itens.filter(it => porId[it.id]).map(novoItemSessao)),
     });
     location.hash = '#/treinar';
     if (location.hash === '#/treinar') AM().render();
@@ -83,7 +83,30 @@
       exId: it.id, alvo: `${n} × ${it.reps || '10'}`, descanso: it.descanso ?? 90,
       repsAlvo: parseInt(it.reps) || '',
       series: Array.from({ length: n }, () => ({ carga: '', reps: '', feito: false })),
+      ...(it.biset ? { biset: it.biset } : {}),
     };
+  }
+
+  // Lista da sessão com os bi-sets agrupados e o botão de juntar entre exercícios soltos
+  function listaSessao(itens) {
+    if (!itens.length) return '<div class="vazio">Adicione exercícios abaixo para começar.</div>';
+    let html = '';
+    for (let i = 0; i < itens.length; i++) {
+      const it = itens[i], prox = itens[i + 1];
+      if (it.biset && prox?.biset === it.biset) {
+        const desc = prox.descanso; // o descanso do par é o do 2º exercício
+        html += `<div class="biset">
+          <div class="biset-topo"><span class="biset-tag">🔗 Bi-set</span>
+            <small>faça uma série de cada, sem descanso entre eles · descanso de ${desc}s depois do par</small>
+            <button class="btn btn-peq" data-op="desbiset" data-i="${i}">Desfazer</button></div>
+          ${blocoExercicio(it, i, 'a', desc)}${blocoExercicio(prox, i + 1, 'b', desc)}</div>`;
+        i++;
+      } else html += blocoExercicio(it, i);
+      const seg = itens[i + 1];
+      if (seg && !itens[i].biset && !seg.biset)
+        html += `<button class="biset-link" data-op="biset" data-i="${i}" title="Fazer este exercício e o próximo em sequência, sem descanso entre eles">🔗 bi-set com o próximo</button>`;
+    }
+    return html;
   }
 
   // Som curto ao fim do descanso
@@ -137,7 +160,7 @@
         </div>
       </div>
       <div class="sessao-lista">
-        ${s.itens.map((it, i) => blocoExercicio(it, i)).join('') || '<div class="vazio">Adicione exercícios abaixo para começar.</div>'}
+        ${listaSessao(s.itens)}
       </div>
       <div class="cartao add-ex">
         <h3>Adicionar exercício</h3>
@@ -170,6 +193,7 @@
       const b = ev.target.closest('button[data-op]');
       if (!b) return;
       const x = sessao(), i = +b.dataset.i, it = x.itens[i];
+      let destaque = null; // série do outro exercício do bi-set, para levar o olho até ela
       switch (b.dataset.op) {
         case 'feito': {
           const j = +b.dataset.j, serie = it.series[j];
@@ -181,20 +205,35 @@
             if (serie.reps === '' && ir.placeholder !== '—') serie.reps = ir.placeholder;
             if (!num(serie.reps)) { toast('Informe as repetições'); ir.focus(); return; }
             serie.feito = true;
-            if (it.descanso > 0) { x.descansoAte = Date.now() + it.descanso * 1000; x.descansoTotal = it.descanso; }
+            const p = AM().parceiroBiset(x.itens, i), outro = x.itens[p];
+            if (outro && outro.series[j] && !outro.series[j].feito) {
+              // Bi-set: sem descanso, vai direto para a mesma série do outro exercício
+              x.descansoAte = 0; destaque = { i: p, j };
+              toast(`Bi-set: agora ${porId[outro.exId].nome} (série ${j + 1}), sem descanso`);
+            } else {
+              const desc = outro ? x.itens[Math.max(i, p)].descanso : it.descanso;
+              if (desc > 0) { x.descansoAte = Date.now() + desc * 1000; x.descansoTotal = desc; }
+            }
           } else serie.feito = false;
           break;
         }
+        case 'biset': if (x.itens[i + 1]) { const id = AM().novoBiset(); it.biset = id; x.itens[i + 1].biset = id; } break;
+        case 'desbiset': delete it.biset; if (x.itens[i + 1]) delete x.itens[i + 1].biset; break;
         case 'mais': {
           const ult = it.series[it.series.length - 1];
           it.series.push({ carga: ult?.carga ?? '', reps: '', feito: false }); break;
         }
         case 'menos': if (it.series.length > 1) it.series.pop(); break;
         case 'remover': if (!confirm(`Remover ${porId[it.exId].nome}?`)) return; x.itens.splice(i, 1); break;
-        case 'cima': if (i > 0) [x.itens[i - 1], x.itens[i]] = [x.itens[i], x.itens[i - 1]]; break;
-        case 'baixo': if (i < x.itens.length - 1) [x.itens[i + 1], x.itens[i]] = [x.itens[i], x.itens[i + 1]]; break;
+        case 'cima': AM().moverItem(x.itens, i, -1); break;
+        case 'baixo': AM().moverItem(x.itens, i, 1); break;
       }
+      AM().normalizarBiset(x.itens);
       salvarSessao(x); paginaTreinar();
+      if (destaque) {
+        const linha = $(`[data-campo="carga"][data-i="${destaque.i}"][data-j="${destaque.j}"]`)?.closest('tr');
+        if (linha) { linha.classList.add('proxima'); linha.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      }
     });
 
     $$('[data-desc]').forEach(b => b.addEventListener('click', () => {
@@ -230,7 +269,7 @@
     el.textContent = `${feitas}/${total} séries · ${fmtN(vol, 0)} kg`;
   }
 
-  function blocoExercicio(it, i) {
+  function blocoExercicio(it, i, papel = null, descPar = 0) {
     const e = porId[it.exId];
     const ant = ultimaVez(it.exId);
     const pr = recordes()[it.exId];
@@ -239,7 +278,7 @@
         <div class="mini">${corpoSVG(AM().vistaDe(e.musculo), AM().estado.modelo, { primario: [e.musculo], secundario: e.secundarios })}</div>
         <div class="sessao-ex-titulo">
           <a href="#/exercicio/${e.id}"><b>${esc(e.nome)}</b></a>
-          <small>Meta ${esc(it.alvo)} · descanso ${it.descanso}s${pr?.carga ? ` · 🏆 ${fmtN(pr.carga.valor)} kg` : ''}</small>
+          <small>Meta ${esc(it.alvo)} · ${papel === 'a' ? 'sem descanso → próximo' : papel === 'b' ? `descanso ${descPar}s após o par` : `descanso ${it.descanso}s`}${pr?.carga ? ` · 🏆 ${fmtN(pr.carga.valor)} kg` : ''}</small>
           ${ant ? `<small class="muted">Última vez (${fmtData(ant.data, false)}): ${ant.series.map(fmtSerie).join(', ')}</small>` : ''}
         </div>
         <div class="ctrl">

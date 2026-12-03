@@ -1,7 +1,7 @@
 // Conta e sincronização na nuvem (Supabase) do Atlas Muscular.
 (function () {
   const CFG = window.ATLAS_CONFIG || {};
-  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas', 'am.diario', 'am.dieta', 'am.agua'];
+  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas', 'am.diario', 'am.dieta', 'am.agua', 'am.treinosExcluidos'];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = () => document.getElementById('app');
@@ -134,12 +134,15 @@
   };
   function mesclar(local, remoto) {
     const r = remoto || {}, l = local || {};
+    // Treinos excluídos em qualquer aparelho não voltam na mescla
+    const excluidos = new Set([...(r['am.treinosExcluidos'] || []), ...(l['am.treinosExcluidos'] || [])]);
     const pa = l['am.planoAtivo'], pr = r['am.planoAtivo'];
     let plano = pa || pr || null;
     if (pa && pr) plano = pa.planoId === pr.planoId ? { ...pr, ...pa, feitos: { ...pr.feitos, ...pa.feitos } } : ((pa.inicio || 0) >= (pr.inicio || 0) ? pa : pr);
     return {
       'am.historico': porId(l['am.historico'], r['am.historico']).sort((a, b) => b.fim - a.fim),
-      'am.treinos': porId(l['am.treinos'], r['am.treinos']),
+      'am.treinos': porId(l['am.treinos'], r['am.treinos']).filter(t => !excluidos.has(t.id)),
+      'am.treinosExcluidos': excluidos.size ? [...excluidos].slice(-500) : null,
       'am.planosUser': porId(l['am.planosUser'], r['am.planosUser']),
       'am.medidas': porId(l['am.medidas'], r['am.medidas']).sort((a, b) => a.data - b.data),
       'am.fav': [...new Set([...(r['am.fav'] || []), ...(l['am.fav'] || [])])],

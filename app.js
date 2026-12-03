@@ -414,24 +414,64 @@
     const usados = new Set(g.itens.map(x => x.id));
     const ops = candidatos(atual.musculo, usados);
     if (!ops.length) return toast('Sem alternativas para este músculo');
-    g.itens[i] = itemTreino(ops[Math.random() * ops.length | 0]); salvarGerador(); paginaGerador();
+    const novo = itemTreino(ops[Math.random() * ops.length | 0]);
+    if (g.itens[i].biset) novo.biset = g.itens[i].biset;
+    g.itens[i] = novo; salvarGerador(); paginaGerador();
   }
 
   function minutos(itens) {
-    return Math.round(itens.reduce((t, it) => {
+    return Math.round(itens.reduce((t, it, i) => {
       const e = porId[it.id];
+      if (!e) return t;
       if (e.equip === 'cardio') return t + 10 * 60;
-      return t + it.series * (45 + it.descanso);
+      const semDescanso = it.biset && itens[i + 1]?.biset === it.biset; // 1º do bi-set: vai direto ao próximo
+      return t + it.series * (45 + (semDescanso ? 0 : +it.descanso || 0));
     }, 0) / 60);
+  }
+
+  // ---------- Bi-set: dois exercícios seguidos com o mesmo campo `biset` ----------
+  const novoBiset = () => 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  // Desfaz pares quebrados (exercício removido, movido para longe, grupo com mais de dois)
+  function normalizarBiset(itens) {
+    const qtd = {};
+    itens.forEach(it => { if (it.biset) qtd[it.biset] = (qtd[it.biset] || 0) + 1; });
+    const validos = itens.map((it, i) => it.biset && qtd[it.biset] === 2 &&
+      (itens[i - 1]?.biset === it.biset || itens[i + 1]?.biset === it.biset));
+    itens.forEach((it, i) => { if (it.biset && !validos[i]) delete it.biset; });
+    return itens;
+  }
+  // Índice do outro exercício do bi-set, ou -1
+  function parceiroBiset(itens, i) {
+    const b = itens[i]?.biset;
+    if (!b) return -1;
+    if (itens[i - 1]?.biset === b) return i - 1;
+    if (itens[i + 1]?.biset === b) return i + 1;
+    return -1;
+  }
+  // Move um exercício; num bi-set, ↑/↓ em direção ao par troca a ordem dentro dele, senão move o par inteiro
+  function moverItem(itens, i, dir) {
+    const bloco = k => { const p = parceiroBiset(itens, k); return p < 0 ? [k, k] : [Math.min(k, p), Math.max(k, p)]; };
+    const [s, e] = bloco(i), n = e - s + 1;
+    if (n === 2 && ((dir < 0 && i === e) || (dir > 0 && i === s))) { [itens[s], itens[e]] = [itens[e], itens[s]]; return; }
+    if (dir < 0) {
+      if (s === 0) return;
+      const [ps] = bloco(s - 1);
+      itens.splice(ps, 0, ...itens.splice(s, n));
+    } else {
+      if (e === itens.length - 1) return;
+      const [, ne] = bloco(e + 1);
+      itens.splice(ne - n + 1, 0, ...itens.splice(s, n));
+    }
   }
 
   function listaTreino(itens, editavel) {
     if (!itens.length) return editavel
       ? `<div class="vazio">Busque exercícios acima para montar seu treino manualmente,<br>ou escolha as opções ao lado e toque em <b>Gerar treino</b>.</div>`
       : `<div class="vazio">Nenhum exercício neste treino.</div>`;
-    return `<div class="treino-lista">${itens.map((it, i) => {
+    const item = (it, i, papel) => {
       const e = porId[it.id];
       if (!e) return '';
+      const descTxt = papel === 'a' ? 'sem descanso → próximo' : `descanso ${it.descanso}s${papel === 'b' ? ' após o par' : ''}`;
       return `<div class="treino-item">
         <span class="n">${i + 1}</span>
         <div class="mini">${corpoSVG(vistaDe(e.musculo), estado.modelo, { primario: [e.musculo], secundario: e.secundarios })}</div>
@@ -439,20 +479,37 @@
           ${editavel ? `<div class="series series-edit">
             <label><input class="campo-txt" data-ed="series" data-i="${i}" inputmode="numeric" value="${esc(it.series)}" aria-label="Séries"> séries</label>
             <label>× <input class="campo-txt" data-ed="reps" data-i="${i}" value="${esc(it.reps)}" aria-label="Repetições" maxlength="12"> reps</label>
-            <label><input class="campo-txt" data-ed="descanso" data-i="${i}" inputmode="numeric" value="${esc(it.descanso)}" aria-label="Descanso em segundos"> s desc.</label>
+            ${papel === 'a' ? '<span class="biset-sem">sem descanso</span>' : `<label><input class="campo-txt" data-ed="descanso" data-i="${i}" inputmode="numeric" value="${esc(it.descanso)}" aria-label="Descanso em segundos"> s desc.${papel === 'b' ? ' após o par' : ''}</label>`}
             <small>${EQUIPAMENTOS[e.equip].nome}</small></div>`
-          : `<div class="series">${it.series} × ${it.reps} · descanso ${it.descanso}s · ${EQUIPAMENTOS[e.equip].nome}</div>`}</div>
+          : `<div class="series">${it.series} × ${it.reps} · ${descTxt} · ${EQUIPAMENTOS[e.equip].nome}</div>`}</div>
         ${editavel ? `<div class="ctrl">
           <button data-acao="cima" data-i="${i}" title="Subir">↑</button>
           <button data-acao="baixo" data-i="${i}" title="Descer">↓</button>
           <button data-acao="trocar" data-i="${i}" title="Trocar">⟳</button>
           <button data-acao="remover" data-i="${i}" title="Remover">✕</button></div>` : ''}
       </div>`;
-    }).join('')}</div>`;
+    };
+    let html = '';
+    for (let i = 0; i < itens.length; i++) {
+      const it = itens[i], prox = itens[i + 1];
+      if (it.biset && prox?.biset === it.biset) {
+        html += `<div class="biset">
+          <div class="biset-topo"><span class="biset-tag">🔗 Bi-set</span><small>faça os dois em sequência, sem descanso; descanse só depois do par</small>
+            ${editavel ? `<button class="btn btn-peq" data-acao="desbiset" data-i="${i}">Desfazer</button>` : ''}</div>
+          ${item(it, i, 'a')}${item(prox, i + 1, 'b')}</div>`;
+        i++;
+      } else html += item(it, i, null);
+      const seg = itens[i + 1];
+      if (editavel && seg && !itens[i].biset && !seg.biset && itens[i] === it)
+        html += `<button class="biset-link" data-acao="biset" data-i="${i}" title="Juntar este exercício e o próximo em bi-set">🔗 bi-set com o próximo</button>`;
+    }
+    return `<div class="treino-lista">${html}</div>`;
   }
 
   function paginaGerador() {
     const g = estado.gerador;
+    const editando = g.editando && estado.treinos.find(t => t.id === g.editando);
+    if (g.editando && !editando) { delete g.editando; salvarGerador(); } // treino excluído enquanto era editado
     app.innerHTML = `
       <div class="gerador">
         <section class="cartao">
@@ -488,6 +545,9 @@
         </section>
         <section>
           <div class="cabecalho"><h1>Seu treino</h1></div>
+          ${editando ? `<div class="cartao editando-banner">
+            <span>✏️ Editando <b>${esc(editando.nome)}</b></span>
+            <button class="btn btn-peq" id="cancelar-edicao">Cancelar edição</button></div>` : ''}
           <div class="cartao add-manual">
             <label class="rotulo" for="g-busca">＋ Adicionar exercício <small>(monte seu treino manualmente)</small></label>
             <input id="g-busca" class="campo-txt" type="search" placeholder="Buscar por nome, músculo ou equipamento" autocomplete="off">
@@ -499,7 +559,8 @@
             <span>Objetivo: <b>${OBJETIVOS[g.objetivo].nome}</b></span></div>
             <div class="acoes acoes-treino">
               <button class="btn btn-primario" id="iniciar">▶ Iniciar treino</button>
-              <button class="btn" id="salvar">💾 Salvar treino</button>
+              ${editando ? `<button class="btn btn-primario" id="salvar-edicao">💾 Salvar alterações</button>` : ''}
+              <button class="btn" id="salvar">💾 ${editando ? 'Salvar como novo' : 'Salvar treino'}</button>
               <button class="btn" id="imprimir">🖨️ Imprimir</button>
               <button class="btn" id="limpar">🗑️ Limpar</button>
             </div>` : ''}
@@ -552,19 +613,34 @@
       const i = +b.dataset.i, it = g.itens;
       if (b.dataset.acao === 'trocar') return trocar(i);
       if (b.dataset.acao === 'remover') it.splice(i, 1);
-      if (b.dataset.acao === 'cima' && i > 0) [it[i - 1], it[i]] = [it[i], it[i - 1]];
-      if (b.dataset.acao === 'baixo' && i < it.length - 1) [it[i + 1], it[i]] = [it[i], it[i + 1]];
-      salvarGerador(); paginaGerador();
+      if (b.dataset.acao === 'cima') moverItem(it, i, -1);
+      if (b.dataset.acao === 'baixo') moverItem(it, i, 1);
+      if (b.dataset.acao === 'biset' && it[i + 1]) { const id = novoBiset(); it[i].biset = id; it[i + 1].biset = id; }
+      if (b.dataset.acao === 'desbiset') { delete it[i].biset; if (it[i + 1]) delete it[i + 1].biset; }
+      normalizarBiset(it); salvarGerador(); paginaGerador();
     }));
     $('#salvar')?.addEventListener('click', () => {
       const nome = prompt('Nome do treino:', `Treino ${estado.treinos.length + 1}`);
       if (!nome) return;
       estado.treinos.unshift({ id: Date.now().toString(36), nome, criado: new Date().toISOString(), objetivo: g.objetivo, itens: structuredClone(g.itens) });
       gravar('am.treinos', estado.treinos); toast('Treino salvo');
+      if (editando) { delete g.editando; salvarGerador(); paginaGerador(); }
+    });
+    $('#salvar-edicao')?.addEventListener('click', () => {
+      const nome = prompt('Nome do treino:', editando.nome);
+      if (nome === null) return;
+      Object.assign(editando, { nome: nome.trim() || editando.nome, objetivo: g.objetivo, itens: structuredClone(g.itens), editado: new Date().toISOString() });
+      gravar('am.treinos', estado.treinos);
+      g.itens = []; delete g.editando; salvarGerador();
+      toast('Alterações salvas'); location.hash = `#/treinos/${editando.id}`;
+    });
+    $('#cancelar-edicao')?.addEventListener('click', () => {
+      if (!confirm('Cancelar a edição? As mudanças feitas aqui não serão salvas no treino.')) return;
+      g.itens = []; delete g.editando; salvarGerador(); location.hash = `#/treinos/${editando.id}`;
     });
     $('#imprimir')?.addEventListener('click', () => print());
     $('#iniciar')?.addEventListener('click', () => window.EXTRA.iniciarSessao({ nome: `Treino de ${OBJETIVOS[g.objetivo].nome.toLowerCase()}`, itens: g.itens }));
-    $('#limpar')?.addEventListener('click', () => { g.itens = []; salvarGerador(); paginaGerador(); });
+    $('#limpar')?.addEventListener('click', () => { g.itens = []; delete g.editando; salvarGerador(); paginaGerador(); });
   }
 
   function paginaTreinos(id) {
@@ -577,15 +653,14 @@
           <span>Objetivo: <b>${OBJETIVOS[t.objetivo]?.nome || '—'}</b></span></div>
         <div class="acoes acoes-treino">
           <button class="btn btn-primario" id="iniciar">▶ Iniciar treino</button>
-          <button class="btn" id="editar">✏️ Editar no gerador</button>
+          <button class="btn" id="editar">✏️ Editar</button>
           <button class="btn" onclick="print()">🖨️ Imprimir</button>
+          <button class="btn" id="excluir">🗑️ Excluir</button>
         </div>
         ${listaTreino(t.itens, false)}`;
       $('#iniciar').addEventListener('click', () => window.EXTRA.iniciarSessao({ nome: t.nome, itens: t.itens }));
-      $('#editar').addEventListener('click', () => {
-        Object.assign(estado.gerador, { itens: structuredClone(t.itens), objetivo: t.objetivo });
-        salvarGerador(); location.hash = '#/gerador';
-      });
+      $('#editar').addEventListener('click', () => editarTreino(t));
+      $('#excluir').addEventListener('click', () => { if (excluirTreino(t)) location.hash = '#/treinos'; });
       return;
     }
     app.innerHTML = `<div class="cabecalho"><h1>Meus treinos</h1><span class="contagem">${estado.treinos.length} salvos</span></div>
@@ -595,15 +670,35 @@
           <p class="series" style="color:var(--txt2);font-size:13px">${t.itens.length} exercícios · ≈ ${minutos(t.itens)} min · ${new Date(t.criado).toLocaleDateString('pt-BR')}</p>
           <div class="acoes" style="margin:0">
             <a class="btn btn-peq btn-primario" href="#/treinos/${t.id}">Abrir</a>
-            <button class="btn btn-peq" data-del="${t.id}">Excluir</button>
+            <button class="btn btn-peq" data-edit="${t.id}">✏️ Editar</button>
+            <button class="btn btn-peq" data-del="${t.id}">🗑️ Excluir</button>
           </div>
         </div>`).join('')}</div>`
         : `<div class="vazio">Você ainda não salvou nenhum treino. <br><br><a class="btn btn-primario" href="#/gerador">⚡ Ir ao gerador</a></div>`}`;
+    $$('[data-edit]').forEach(b => b.addEventListener('click', () => editarTreino(estado.treinos.find(t => t.id === b.dataset.edit))));
     $$('[data-del]').forEach(b => b.addEventListener('click', () => {
-      if (!confirm('Excluir este treino?')) return;
-      estado.treinos = estado.treinos.filter(t => t.id !== b.dataset.del);
-      gravar('am.treinos', estado.treinos); paginaTreinos();
+      if (excluirTreino(estado.treinos.find(t => t.id === b.dataset.del))) paginaTreinos();
     }));
+  }
+
+  // Abre o treino salvo no gerador; "Salvar alterações" grava por cima dele
+  function editarTreino(t) {
+    if (!t) return;
+    const g = estado.gerador;
+    if (g.itens.length && g.editando !== t.id &&
+        !confirm(`O gerador tem ${g.itens.length} exercícios que ainda não foram salvos. Substituir pelo treino "${t.nome}"?`)) return;
+    Object.assign(g, { itens: structuredClone(t.itens), objetivo: OBJETIVOS[t.objetivo] ? t.objetivo : g.objetivo, editando: t.id });
+    salvarGerador(); location.hash = '#/gerador';
+  }
+  function excluirTreino(t) {
+    if (!t || !confirm(`Excluir o treino "${t.nome}"? Isso não pode ser desfeito.`)) return false;
+    estado.treinos = estado.treinos.filter(x => x.id !== t.id);
+    gravar('am.treinos', estado.treinos);
+    // Lembra o id para a sincronização não trazer o treino de volta de outro aparelho
+    gravar('am.treinosExcluidos', [...new Set([...ler('am.treinosExcluidos', []), t.id])].slice(-500));
+    if (estado.gerador.editando === t.id) { delete estado.gerador.editando; salvarGerador(); }
+    toast('Treino excluído');
+    return true;
   }
 
   function paginaFavoritos() {
@@ -700,7 +795,7 @@
     const titulo = $('h1', app)?.textContent;
     document.title = (titulo && rota ? `${titulo} — ` : '') + 'Atlas Muscular';
   }
-  window.AM = { estado, ler, gravar, porId, esc, norm, buscaEx, parecidos, toast, render, $, $$, app, minutos, OBJETIVOS, listaTreino, cardExercicio, grade, vistaDe, tipoDe };
+  window.AM = { estado, ler, gravar, porId, esc, norm, buscaEx, parecidos, toast, render, $, $$, app, minutos, OBJETIVOS, listaTreino, cardExercicio, grade, vistaDe, tipoDe, normalizarBiset, parceiroBiset, moverItem, novoBiset };
 
   let ultimaRota = location.hash;
   window.addEventListener('hashchange', () => {
