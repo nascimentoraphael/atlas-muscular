@@ -136,3 +136,59 @@
 @media (max-width: 700px) { .agua-outra input { max-width: none; } }
 .dieta-recalc { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; white-space: nowrap; }
 .dieta-recalc[hidden] { display: none; }
+
+/* Visão da semana */
+.dieta-visao { margin-right: 6px; }
+.dieta-visao button { padding: 6px 14px; }
+.dieta-sem-rot { cursor: default; min-width: 150px; text-transform: none; }
+.dieta-sem-resumo { margin-bottom: 16px; }
+.dieta-sem-resumo .dieta-tiles { margin-bottom: 14px; }
+@media (min-width: 1100px) { .dieta-sem-resumo .dieta-tiles { grid-template-columns: repeat(4, 1fr); } }
+.dieta-sem-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.dieta-sem-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.dieta-sem-dia { display: flex; flex-direction: column; gap: 8px; text-align: left; font: inherit; color: inherit; background: var(--sup); border: 1px solid var(--borda); border-top: 4px solid var(--borda); border-radius: 14px; padding: 10px; min-width: 0; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+button.dieta-sem-dia:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, .08); }
+.dieta-sem-dia.futuro { opacity: .45; cursor: default; }
+.dieta-sem-dia.hoje { box-shadow: 0 0 0 2px color-mix(in srgb, var(--acento) 45%, transparent); }
+.dieta-sem-dia.na-meta { border-top-color: #16a34a; }
+.dieta-sem-dia.abaixo { border-top-color: #f59e0b; }
+.dieta-sem-dia.acima { border-top-color: #d92d20; }
+.dieta-sem-dia.neutro { border-top-color: var(--acento); }
+.sd-cab { display: flex; align-items: baseline; gap: 6px; text-transform: capitalize; }
+.sd-cab small { color: var(--txt2); }
+.sd-cab em { margin-left: auto; font-style: normal; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--acento-g, var(--acento)); padding: 1px 6px; border-radius: 99px; }
+.sd-kcal b { font-size: 20px; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.sd-kcal small { color: var(--txt2); margin-left: 4px; font-size: 11.5px; }
+.sd-barra { position: relative; height: 6px; border-radius: 99px; background: var(--sup2); }
+.sd-barra span { display: block; height: 100%; border-radius: 99px; background: color-mix(in srgb, var(--acento) 70%, var(--sup2)); }
+.na-meta .sd-barra span { background: #16a34a; } .abaixo .sd-barra span { background: #f59e0b; } .acima .sd-barra span { background: #d92d20; }
+.sd-barra i { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--txt); opacity: .45; border-radius: 1px; }
+.sd-macros { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 11.5px; color: var(--txt2); font-variant-numeric: tabular-nums; }
+.sd-macros i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
+.sd-refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; flex: 1; }
+.sd-refs li { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.sd-ref-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sd-refs small { color: var(--txt2); font-variant-numeric: tabular-nums; }
+.sd-agua { font-size: 11.5px; color: var(--txt2); display: flex; flex-direction: column; gap: 3px; }
+.sd-agua .agua-barra { height: 5px; }
+.sd-vazio { margin: 0; }
+.dieta-sem-legenda { margin-top: 10px; }
+.dieta-sem-legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 3px 0 8px; vertical-align: -1px; }
+.dieta-sem-legenda i:first-child { margin-left: 0; }
+.dieta-sem-legenda i.na-meta { background: #16a34a; } .dieta-sem-legenda i.abaixo { background: #f59e0b; } .dieta-sem-legenda i.acima { background: #d92d20; }
+
+@media (max-width: 1200px) { .dieta-sem-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .dieta-dia { flex-wrap: wrap; }
+  .dieta-visao { width: 100%; margin: 0 0 6px; }
+  .dieta-sem-macros { grid-template-columns: 1fr; gap: 10px; }
+  .dieta-sem-grade { grid-template-columns: 1fr; gap: 8px; }
+  .dieta-sem-dia { display: grid; grid-template-columns: 74px 1fr; column-gap: 12px; row-gap: 6px; border-top-width: 1px; border-left: 4px solid var(--borda); }
+  .dieta-sem-dia.na-meta { border-left-color: #16a34a; border-top-color: var(--borda); }
+  .dieta-sem-dia.abaixo { border-left-color: #f59e0b; border-top-color: var(--borda); }
+  .dieta-sem-dia.acima { border-left-color: #d92d20; border-top-color: var(--borda); }
+  .dieta-sem-dia.neutro { border-left-color: var(--acento); border-top-color: var(--borda); }
+  .dieta-sem-dia > :not(.sd-cab) { grid-column: 2; }
+  .sd-cab { grid-row: 1 / span 6; flex-direction: column; gap: 2px; align-items: flex-start; }
+  .sd-cab em { margin-left: 0; }
+}

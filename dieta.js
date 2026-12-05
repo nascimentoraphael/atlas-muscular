@@ -106,16 +106,20 @@
 
   // ---------- Estado da página ----------
   let dia = diaDe(), rascunho = null, carregando = false, recalculando = -1, erro = '', entrada = { tipo: tipoPadrao(), texto: '', imagem: null, mini: null }, editandoMeta = false, editandoAgua = false;
+  let visao = sessionStorage.getItem('am.dietaVisao') === 'semana' ? 'semana' : 'dia';
+  const inicioSemana = d => somaDias(d, -new Date(d + 'T12:00:00').getDay()); // domingo
 
   const novoItem = () => ({ nome: '', porcao: '', gramas: 0, kcal: 0, proteina: 0, carboidrato: 0, gordura: 0 });
 
+  const seletorVisao = () => `<div class="segmentado seg-peq dieta-visao" role="group" aria-label="Visualização">${[['dia', 'Dia'], ['semana', 'Semana']].map(([k, n]) => `<button data-visao="${k}" class="${visao === k ? 'ativo' : ''}" aria-pressed="${visao === k}">${n}</button>`).join('')}</div>`;
   function pagina() {
+    if (visao === 'semana') return paginaSemana();
     const m = meta(), t = totalDia(dia), refeicoes = doDia(dia), hoje = diaDe();
     const rotuloDia = dia === hoje ? 'Hoje' : dia === somaDias(hoje, -1) ? 'Ontem'
       : new Date(dia + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
     AM().app.innerHTML = `
       <div class="cabecalho dieta-cab"><h1>Diário alimentar</h1>
-        <div class="dieta-dia">
+        <div class="dieta-dia">${seletorVisao()}
           <button class="btn-icone" id="d-ant" title="Dia anterior">‹</button>
           <label class="dieta-dia-rot"><b>${esc(rotuloDia)}</b><input type="date" id="d-data" value="${dia}" max="${hoje}"></label>
           <button class="btn-icone" id="d-prox" title="Próximo dia" ${dia >= hoje ? 'disabled' : ''}>›</button>
@@ -349,6 +353,79 @@
       <p class="muted dieta-dica">${comDados.length ? `Média de ${fmtN(media)} kcal nos ${comDados.length} ${comDados.length === 1 ? 'dia registrado' : 'dias registrados'}${m ? ` (${media > m.kcal ? '+' : '−'}${fmtN(Math.abs(media - m.kcal))} kcal da meta)` : ''}.` : 'Registre refeições para ver sua semana.'}</p>`;
   }
 
+  // ---------- Visão da semana (domingo a sábado) ----------
+  const fmtData = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', o).replace('.', '');
+  function statusDia(kcal, m) {
+    if (!kcal) return '';
+    if (!m) return 'neutro';
+    const r = kcal / m.kcal;
+    return r > 1.05 ? 'acima' : r >= 0.9 ? 'na-meta' : 'abaixo';
+  }
+  function paginaSemana() {
+    const m = meta(), ma = metaAgua(), hoje = diaDe(), ini = inicioSemana(dia), fim = somaDias(ini, 6);
+    const dias = Array.from({ length: 7 }, (_, i) => somaDias(ini, i)).map(d => {
+      const refs = doDia(d);
+      return { d, refs, t: total(refs.flatMap(r => r.itens)), agua: aguaDia(d), futuro: d > hoje };
+    });
+    const reg = dias.filter(x => x.t.kcal > 0), n = reg.length;
+    const media = k => n ? reg.reduce((s, x) => s + x.t[k], 0) / n : 0;
+    const comAgua = dias.filter(x => x.agua > 0);
+    const naMeta = m ? reg.filter(x => statusDia(x.t.kcal, m) === 'na-meta').length : 0;
+    const aguaOk = dias.filter(x => x.agua >= ma.ml).length;
+    const rotulo = ini === inicioSemana(hoje) ? 'Esta semana' : ini === inicioSemana(somaDias(hoje, -7)) ? 'Semana passada'
+      : `${fmtData(ini, { day: '2-digit', month: 'short' })} – ${fmtData(fim, { day: '2-digit', month: 'short' })}`;
+    const maxK = Math.max(m?.kcal * 1.2 || 0, ...dias.map(x => x.t.kcal), 1);
+    const mk = media('kcal');
+
+    AM().app.innerHTML = `
+      <div class="cabecalho dieta-cab"><h1>Diário alimentar</h1>
+        <div class="dieta-dia">${seletorVisao()}
+          <button class="btn-icone" id="s-ant" title="Semana anterior">‹</button>
+          <span class="dieta-dia-rot dieta-sem-rot"><b>${esc(rotulo)}</b></span>
+          <button class="btn-icone" id="s-prox" title="Próxima semana" ${fim >= hoje ? 'disabled' : ''}>›</button>
+          ${ini !== inicioSemana(hoje) ? '<button class="btn btn-peq" id="s-hoje">Esta semana</button>' : ''}
+        </div></div>
+      <section class="cartao dieta-sem-resumo">
+        <div class="tiles dieta-tiles">
+          <div class="tile"><span>Média por dia</span><b>${n ? fmtN(mk) + ' kcal' : '—'}</b><small>${n ? `${n} ${n === 1 ? 'dia registrado' : 'dias registrados'}${m ? ` · ${mk > m.kcal ? '+' : '−'}${fmtN(Math.abs(mk - m.kcal))} da meta` : ''}` : 'nenhum registro'}</small></div>
+          <div class="tile"><span>Total da semana</span><b>${fmtN(reg.reduce((s, x) => s + x.t.kcal, 0))} kcal</b><small>${m ? `meta: ${fmtN(m.kcal * 7)} kcal` : '&nbsp;'}</small></div>
+          <div class="tile"><span>Dias na meta</span><b>${m ? `${naMeta} de ${n || 0}` : '—'}</b><small>${m ? 'entre 90% e 105% da meta' : '<a href="#" data-ir-meta>defina sua meta</a>'}</small></div>
+          <div class="tile"><span>💧 Água</span><b>${comAgua.length ? litros(comAgua.reduce((s, x) => s + x.agua, 0) / comAgua.length) : '—'}</b><small>média · meta batida em ${aguaOk} ${aguaOk === 1 ? 'dia' : 'dias'}</small></div>
+        </div>
+        <div class="dieta-sem-macros">${MACROS.map(([k, nome, cor]) => {
+          const v = media(k), alvo = m?.[k] || 0;
+          return `<div class="macro"><div class="macro-top"><span><i style="background:${cor}"></i>${nome} <small class="muted">média</small></span>
+            <b>${fmtN(v)}${alvo ? ` <small class="muted">/ ${fmtN(alvo)} g</small>` : ' g'}</b></div>
+            <div class="macro-barra"><span style="width:${alvo ? Math.min(100, v / alvo * 100) : 0}%;background:${cor}"></span></div></div>`;
+        }).join('')}</div>
+      </section>
+      <div class="dieta-sem-grade">${dias.map(x => diaCartaoHTML(x, m, ma, maxK, hoje)).join('')}</div>
+      <p class="muted dieta-dica dieta-sem-legenda"><i class="na-meta"></i> na meta (90–105%) <i class="abaixo"></i> abaixo <i class="acima"></i> acima · Toque em um dia para ver os detalhes e registrar refeições.</p>`;
+
+    $$('[data-visao]').forEach(b => b.addEventListener('click', () => trocarVisao(b.dataset.visao)));
+    const irSemana = d => { dia = d > hoje ? hoje : d; pagina(); };
+    $('#s-ant').addEventListener('click', () => irSemana(somaDias(ini, -1)));
+    $('#s-prox').addEventListener('click', () => irSemana(somaDias(ini, 7)));
+    $('#s-hoje')?.addEventListener('click', () => irSemana(hoje));
+    $('[data-ir-meta]')?.addEventListener('click', ev => { ev.preventDefault(); editandoMeta = true; trocarVisao('dia'); $('#m-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    $$('[data-abrir-dia]').forEach(b => b.addEventListener('click', () => { dia = b.dataset.abrirDia; trocarVisao('dia'); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+  }
+  function diaCartaoHTML(x, m, ma, maxK, hoje) {
+    const st = statusDia(x.t.kcal, m), nome = fmtData(x.d, { weekday: 'short' }), data = fmtData(x.d, { day: '2-digit', month: '2-digit' });
+    if (x.futuro) return `<div class="dieta-sem-dia futuro"><div class="sd-cab"><b>${nome}</b><small>${data}</small></div><p class="muted sd-vazio">—</p></div>`;
+    const grupos = Object.keys(TIPOS).map(k => [k, x.refs.filter(r => r.tipo === k)]).filter(([, l]) => l.length);
+    return `<button class="dieta-sem-dia ${st} ${x.d === hoje ? 'hoje' : ''} ${x.d === dia ? 'sel' : ''}" data-abrir-dia="${x.d}" title="Ver ${fmtData(x.d, { weekday: 'long', day: '2-digit', month: 'long' })}">
+      <div class="sd-cab"><b>${nome}</b><small>${data}</small>${x.d === hoje ? '<em>Hoje</em>' : ''}</div>
+      <div class="sd-kcal"><b>${x.t.kcal ? fmtN(x.t.kcal) : '—'}</b><small>${x.t.kcal ? 'kcal' : ''}${m && x.t.kcal ? ` · ${Math.round(x.t.kcal / m.kcal * 100)}%` : ''}</small></div>
+      <div class="sd-barra"><span style="width:${Math.min(100, x.t.kcal / maxK * 100)}%"></span>${m ? `<i style="left:${m.kcal / maxK * 100}%"></i>` : ''}</div>
+      ${x.t.kcal ? `<div class="sd-macros">${MACROS.map(([k, n, cor]) => `<span title="${n}"><i style="background:${cor}"></i>${n[0]} ${fmtN(x.t[k])}g</span>`).join('')}</div>` : ''}
+      <ul class="sd-refs">${grupos.length ? grupos.map(([k, l]) => `<li><span>${TIPOS[k][0]}</span><span class="sd-ref-nome">${esc(l.map(r => r.titulo).join(', '))}</span><small>${fmtN(total(l.flatMap(r => r.itens)).kcal)}</small></li>`).join('')
+        : '<li class="muted">Sem refeições</li>'}</ul>
+      <div class="sd-agua" title="Água: ${litros(x.agua)} de ${litros(ma.ml)}"><span>💧 ${x.agua ? litros(x.agua) : '—'}</span><div class="agua-barra"><span style="width:${Math.min(100, x.agua / ma.ml * 100)}%"></span></div></div>
+    </button>`;
+  }
+  function trocarVisao(v) { visao = v; sessionStorage.setItem('am.dietaVisao', v); pagina(); }
+
   // ---------- Ações ----------
   async function analisar(texto, imagem) {
     if (carregando) return;
@@ -438,6 +515,7 @@
   }
 
   function ligar() {
+    $$('[data-visao]').forEach(b => b.addEventListener('click', () => trocarVisao(b.dataset.visao)));
     const irDia = d => { dia = d > diaDe() ? diaDe() : d; pagina(); };
     $('#d-ant').addEventListener('click', () => irDia(somaDias(dia, -1)));
     $('#d-prox').addEventListener('click', () => irDia(somaDias(dia, 1)));
