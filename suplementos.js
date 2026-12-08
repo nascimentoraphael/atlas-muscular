@@ -87,6 +87,7 @@
 
   function montar(el, opts = {}) {
     if (!el) return;
+    if (opts.dia) dia = opts.dia;
     const itens = ordenar(lista());
     const hoje = diaDe();
     if (dia > hoje) dia = hoje;
@@ -200,7 +201,7 @@
 
   function ligar(el, opts) {
     const hoje = diaDe();
-    const irDia = d => { dia = d > hoje ? hoje : d; montar(el, opts); };
+    const irDia = d => { dia = d > hoje ? hoje : d; montar(el, { ...opts, dia }); };
 
     $('#sup-ant', el)?.addEventListener('click', () => irDia(somaDias(dia, -1)));
     $('#sup-prox', el)?.addEventListener('click', () => irDia(somaDias(dia, 1)));

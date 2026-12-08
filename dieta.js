@@ -134,6 +134,7 @@
             : '<p class="muted">Nenhuma refeição registrada neste dia. Tire uma foto do prato ou adicione manualmente.</p>'}
         </section>
       </div>
+      <section class="cartao dieta-suplementos" id="dieta-suplementos"></section>
       <div class="prog-grade dieta-grade">
         <section class="cartao">${metaHTML(m)}</section>
         <section class="cartao"><h3>Últimos 7 dias</h3>${semanaHTML(m)}</section>
@@ -540,6 +541,7 @@
     if (rascunho) ligarRevisao(); else ligarEntrada();
     ligarMeta();
     ligarAgua();
+    window.SUPLEMENTOS?.montar($('#dieta-suplementos'), { dia });
   }
 
   function ligarEntrada() {

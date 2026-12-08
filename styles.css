@@ -423,9 +423,8 @@ h2.sec { font-size: 18px; margin: 26px 0 12px; display: flex; align-items: cente
 .conta-grade .rotulo { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
 @media (max-width: 800px) { .conta-grade { grid-template-columns: 1fr; } }
 
-/* Suplementos no perfil */
-.conta-suplementos { grid-column: 1 / -1; }
-.conta-suplementos-local { max-width: 780px; margin: 16px auto 0; }
+/* Suplementos na dieta */
+.dieta-suplementos { margin-bottom: 16px; }
 .sup-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .sup-topo h3 { margin: 0 0 2px; justify-content: flex-start; gap: 6px; }
 .sup-sub { margin: 0; font-size: 13.5px; }

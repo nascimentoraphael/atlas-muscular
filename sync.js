@@ -240,13 +240,11 @@
   function paginaConta() {
     const el = app();
     if (!configurado) {
-      el.innerHTML = `<div class="cabecalho"><h1>Conta e perfil</h1></div>
+      el.innerHTML = `<div class="cabecalho"><h1>Conta</h1></div>
         <div class="cartao sobre"><h2>Contas ainda não ativadas</h2>
         <p>Para ter login e sincronizar treinos e progresso entre aparelhos, configure o Supabase em <code>config.js</code>.
         O passo a passo está em <code>ferramentas/SUPABASE.md</code>.</p>
-        <p class="muted">Enquanto isso, tudo continua salvo neste navegador e você pode usar o backup em Progresso.</p></div>
-        <section class="cartao conta-suplementos conta-suplementos-local" id="conta-suplementos"></section>`;
-      window.SUPLEMENTOS?.montar($('#conta-suplementos', el), { local: true });
+        <p class="muted">Enquanto isso, tudo continua salvo neste navegador e você pode usar o backup em Progresso.</p></div>`;
       return;
     }
     if (recuperandoSenha && usuario) return telaNovaSenha();
@@ -288,9 +286,7 @@
             <p class="muted">Apaga da nuvem todos os dados desta conta. Os dados deste aparelho não são apagados.</p>
             <button class="btn" id="apagar-nuvem">🗑️ Apagar meus dados da nuvem</button></details>
         </div>
-        <section class="cartao conta-suplementos" id="conta-suplementos"></section>
       </div>`;
-    window.SUPLEMENTOS?.montar($('#conta-suplementos', el), { local: false });
     definirStatus(status.tipo, status.msg);
     $('#p-modelo').addEventListener('click', ev => {
       const b = ev.target.closest('[data-m]'); if (!b) return;
@@ -350,9 +346,7 @@
           ${modo === 'entrar' ? '<a href="#" data-modo="recuperar">Esqueci minha senha</a>' : ''}
         </div>
         ${localStorage.getItem('am.historico') ? '<p class="muted login-nota">Os treinos que você já tem neste aparelho serão adicionados à sua conta.</p>' : ''}
-      </div></div>
-      <section class="cartao conta-suplementos conta-suplementos-local" id="conta-suplementos"></section>`;
-    window.SUPLEMENTOS?.montar($('#conta-suplementos'), { local: true });
+      </div></div>`;
     const msg = $('#l-msg');
     app().querySelectorAll('[data-modo]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); telaLogin(a.dataset.modo); }));
     $('#google')?.addEventListener('click', async () => {
