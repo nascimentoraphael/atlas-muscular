@@ -645,7 +645,7 @@
   }
 
   // ---------- Backup ----------
-  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.medidas', 'am.perfil'];
+  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.medidas', 'am.perfil', 'am.suplementos', 'am.suplementosTomados'];
   function cartaoBackup() {
     return `<div class="cartao backup"><h3>Backup dos seus dados</h3>
       <p class="muted">Tudo fica salvo só neste navegador. Exporte para não perder ou para levar para outro aparelho. Vídeos enviados do computador não entram no backup (os links do YouTube entram).</p>

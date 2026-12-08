@@ -1,7 +1,7 @@
 // Conta e sincronização na nuvem (Supabase) do Atlas Muscular.
 (function () {
   const CFG = window.ATLAS_CONFIG || {};
-  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas', 'am.diario', 'am.dieta', 'am.agua', 'am.treinosExcluidos'];
+  const CHAVES = ['am.historico', 'am.treinos', 'am.fav', 'am.planosUser', 'am.planoAtivo', 'am.videos', 'am.gerador', 'am.modelo', 'am.perfil', 'am.ia', 'am.iaOpcoes', 'am.medidas', 'am.diario', 'am.dieta', 'am.agua', 'am.treinosExcluidos', 'am.suplementos', 'am.suplementosTomados'];
   const $ = (s, el = document) => el.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = () => document.getElementById('app');
@@ -156,6 +156,8 @@
       'am.diario': porId(l['am.diario'], r['am.diario']).sort((a, b) => a.criado - b.criado),
       'am.dieta': l['am.dieta'] ?? r['am.dieta'] ?? null,
       'am.agua': porDia(l['am.agua'], r['am.agua']),
+      'am.suplementos': porId(l['am.suplementos'], r['am.suplementos']).sort((a, b) => (a.criadoEm || 0) - (b.criadoEm || 0)),
+      'am.suplementosTomados': porDia(l['am.suplementosTomados'], r['am.suplementosTomados']),
     };
   }
 
@@ -221,7 +223,7 @@
       setTimeout(() => {
         definirStatus(usuario ? 'ok' : 'desligado');
         if (usuario && usuario.id !== antes && Date.now() - ultimaPuxada > 3000) puxar();
-        if (location.hash.startsWith('#/conta')) paginaConta();
+        if (location.hash.startsWith('#/conta') || location.hash.startsWith('#/perfil')) paginaConta();
         else if (location.hash.startsWith('#/ia')) window.EXTRA.rotas.ia?.();
       }, 0);
     });
@@ -238,11 +240,13 @@
   function paginaConta() {
     const el = app();
     if (!configurado) {
-      el.innerHTML = `<div class="cabecalho"><h1>Conta</h1></div>
+      el.innerHTML = `<div class="cabecalho"><h1>Conta e perfil</h1></div>
         <div class="cartao sobre"><h2>Contas ainda não ativadas</h2>
         <p>Para ter login e sincronizar treinos e progresso entre aparelhos, configure o Supabase em <code>config.js</code>.
         O passo a passo está em <code>ferramentas/SUPABASE.md</code>.</p>
-        <p class="muted">Enquanto isso, tudo continua salvo neste navegador e você pode usar o backup em Progresso.</p></div>`;
+        <p class="muted">Enquanto isso, tudo continua salvo neste navegador e você pode usar o backup em Progresso.</p></div>
+        <section class="cartao conta-suplementos conta-suplementos-local" id="conta-suplementos"></section>`;
+      window.SUPLEMENTOS?.montar($('#conta-suplementos', el), { local: true });
       return;
     }
     if (recuperandoSenha && usuario) return telaNovaSenha();
@@ -251,6 +255,7 @@
     const perfil = parse(localStorage.getItem('am.perfil')) || {};
     const h = parse(localStorage.getItem('am.historico')) || [];
     const t = parse(localStorage.getItem('am.treinos')) || [];
+    const s = parse(localStorage.getItem('am.suplementos')) || [];
     const provedor = usuario.app_metadata?.provider === 'google' ? 'Google' : 'e-mail e senha';
     el.innerHTML = `<div class="cabecalho"><h1>Minha conta</h1></div>
       <div class="conta-grade">
@@ -273,7 +278,7 @@
         <div class="cartao">
           <h3>Sincronização</h3>
           <p id="sync-status">${textoStatus()}</p>
-          <p class="muted">Ficam salvos na sua conta: ${h.length} treinos registrados, ${t.length} treinos montados, ${(parse(localStorage.getItem('am.medidas')) || []).length} medições corporais, ${(parse(localStorage.getItem('am.diario')) || []).length} refeições no diário, planos, favoritos, vídeos fixados (links do YouTube) e preferências.
+          <p class="muted">Ficam salvos na sua conta: ${h.length} treinos registrados, ${t.length} treinos montados, ${(parse(localStorage.getItem('am.medidas')) || []).length} medições corporais, ${(parse(localStorage.getItem('am.diario')) || []).length} refeições no diário, <span id="sync-sup-count">${s.length}</span> suplementos, planos, favoritos, vídeos fixados (links do YouTube) e preferências.
           Vídeos enviados do computador ficam só neste aparelho.</p>
           <div class="acoes">
             <button class="btn" id="sync-agora">🔄 Sincronizar agora</button>
@@ -283,7 +288,9 @@
             <p class="muted">Apaga da nuvem todos os dados desta conta. Os dados deste aparelho não são apagados.</p>
             <button class="btn" id="apagar-nuvem">🗑️ Apagar meus dados da nuvem</button></details>
         </div>
+        <section class="cartao conta-suplementos" id="conta-suplementos"></section>
       </div>`;
+    window.SUPLEMENTOS?.montar($('#conta-suplementos', el), { local: false });
     definirStatus(status.tipo, status.msg);
     $('#p-modelo').addEventListener('click', ev => {
       const b = ev.target.closest('[data-m]'); if (!b) return;
@@ -343,7 +350,9 @@
           ${modo === 'entrar' ? '<a href="#" data-modo="recuperar">Esqueci minha senha</a>' : ''}
         </div>
         ${localStorage.getItem('am.historico') ? '<p class="muted login-nota">Os treinos que você já tem neste aparelho serão adicionados à sua conta.</p>' : ''}
-      </div></div>`;
+      </div></div>
+      <section class="cartao conta-suplementos conta-suplementos-local" id="conta-suplementos"></section>`;
+    window.SUPLEMENTOS?.montar($('#conta-suplementos'), { local: true });
     const msg = $('#l-msg');
     app().querySelectorAll('[data-modo]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); telaLogin(a.dataset.modo); }));
     $('#google')?.addEventListener('click', async () => {
@@ -392,7 +401,7 @@
     return m;
   }
 
-  window.EXTRA.rotas.conta = paginaConta;
+  window.EXTRA.rotas.conta = window.EXTRA.rotas.perfil = paginaConta;
   window.SYNC = { configurado, mesclar, sb, get usuario() { return usuario; } };
   document.addEventListener('DOMContentLoaded', () => definirStatus(status.tipo));
   if (document.readyState !== 'loading') setTimeout(() => definirStatus(status.tipo), 0);

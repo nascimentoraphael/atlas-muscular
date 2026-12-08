@@ -423,6 +423,41 @@ h2.sec { font-size: 18px; margin: 26px 0 12px; display: flex; align-items: cente
 .conta-grade .rotulo { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
 @media (max-width: 800px) { .conta-grade { grid-template-columns: 1fr; } }
 
+/* Suplementos no perfil */
+.conta-suplementos { grid-column: 1 / -1; }
+.conta-suplementos-local { max-width: 780px; margin: 16px auto 0; }
+.sup-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.sup-topo h3 { margin: 0 0 2px; justify-content: flex-start; gap: 6px; }
+.sup-sub { margin: 0; font-size: 13.5px; }
+.sup-dia { display: flex; align-items: center; gap: 6px; }
+.sup-dia .btn-icone { font-size: 20px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.sup-dia .btn-icone:disabled { opacity: .3; cursor: default; }
+.sup-progresso { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.sup-barra { flex: 1; height: 8px; border-radius: 99px; background: var(--sup2); overflow: hidden; }
+.sup-barra span { display: block; height: 100%; border-radius: 99px; background: #2fbf71; transition: width .35s ease; }
+.sup-lista { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.sup-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--sup2); border: 1px solid transparent; transition: border-color .15s, background .15s; }
+.sup-item.tomado { background: color-mix(in srgb, #2fbf71 11%, var(--sup2)); border-color: color-mix(in srgb, #2fbf71 32%, var(--borda)); }
+.sup-item.editando { border-color: var(--acento); }
+.sup-item .check { flex: none; }
+.sup-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sup-nome-linha { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sup-hora { font-weight: 500; }
+.sup-acoes { display: flex; gap: 4px; flex: none; }
+.sup-acoes .btn-icone { padding: 5px 8px; font-size: 14px; }
+.sup-vazio { margin: 0 0 14px; font-size: 14px; }
+.sup-form { padding-top: 14px; border-top: 1px solid var(--borda); }
+.sup-form h4 { margin: 0 0 10px; font-size: 14.5px; }
+.sup-sugestoes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.sup-sugestoes .chip { font-size: 12.5px; }
+.sup-sugestoes .chip small { color: var(--txt2); font-weight: 500; }
+.sup-campos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.sup-campo-obs { margin-bottom: 10px; }
+.sup-check-hoje { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 12px; cursor: pointer; }
+.sup-check-hoje input { accent-color: var(--acento); width: 16px; height: 16px; }
+.sup-form .aviso.erro { margin-bottom: 12px; }
+@media (max-width: 700px) { .sup-campos { grid-template-columns: 1fr; } }
+
 /* Gerador: montar treino manualmente */
 .add-manual { margin-bottom: 14px; padding: 14px; }
 .add-manual .campo-txt { width: 100%; }

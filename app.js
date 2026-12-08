@@ -778,7 +778,7 @@
   // ---------- Roteador ----------
   function render() {
     const [, rota = '', param] = (location.hash.replace(/^#/, '') || '/').split('/');
-    const mapaRota = { '': 'inicio', musculo: 'inicio', exercicio: 'exercicios', exercicios: 'exercicios', gerador: 'gerador', treinos: 'treinos', favoritos: 'favoritos', sobre: 'sobre', config: 'sobre', conta: 'conta', treinar: 'treinar', progresso: 'progresso', historico: 'progresso', planos: 'planos', ia: 'ia', medidas: 'medidas' };
+    const mapaRota = { '': 'inicio', musculo: 'inicio', exercicio: 'exercicios', exercicios: 'exercicios', gerador: 'gerador', treinos: 'treinos', favoritos: 'favoritos', sobre: 'sobre', config: 'sobre', conta: 'conta', perfil: 'conta', treinar: 'treinar', progresso: 'progresso', historico: 'progresso', planos: 'planos', ia: 'ia', medidas: 'medidas' };
     $$('.lateral nav a').forEach(a => a.classList.toggle('ativo', a.dataset.rota === mapaRota[rota]));
     const p = param && decodeURIComponent(param);
     switch (rota) {

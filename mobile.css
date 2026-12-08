@@ -72,6 +72,8 @@ button, a, .chip, .segmentado button { touch-action: manipulation; }
   .dieta-itens tfoot td[data-l]::before { content: attr(data-l); display: block; font-size: 10.5px; color: var(--txt2); }
   .dieta-dia { width: 100%; }
   .dieta-dia-rot { flex: 1; }
+  .sup-dia { width: 100%; }
+  .sup-dia-rot { flex: 1; }
   .dieta-anel { width: 132px; height: 132px; }
 }
 
