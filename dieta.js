@@ -306,7 +306,9 @@
     g.onstop = () => {
       stream.getTracks().forEach(t => t.stop());
       const descartar = g._descartar;
-      const blob = new Blob(pedacos, { type: g.mimeType || 'audio/webm' });
+      // Tira parâmetros como ";codecs=opus" do tipo, senão o data URL vira "audio/webm;codecs=opus;base64,..."
+      const tipo = (g.mimeType || 'audio/webm').split(';')[0];
+      const blob = new Blob(pedacos, { type: tipo });
       pedacos = []; gravador = null; gravando = false;
       if (descartar) { pintarVoz(); return; }
       transcrever(blob, alvo);
@@ -322,7 +324,8 @@
   }
 
   async function transcrever(blob, alvo) {
-    if (!alvo || !blob.size) { pintarVoz(); return; }
+    if (!alvo) { pintarVoz(); return; }
+    if (!blob.size) { AM().toast('Não gravei nenhum áudio. Fale mais perto do microfone e tente de novo.'); pintarVoz(); return; }
     if (blob.size > MAX_AUDIO) { AM().toast('Áudio muito longo. Fale em trechos mais curtos.'); pintarVoz(); return; }
     const sb = window.SYNC?.sb;
     if (!sb || !window.SYNC.usuario) { AM().toast('Entre na sua conta para transcrever o áudio.'); return; }

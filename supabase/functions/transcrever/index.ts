@@ -74,7 +74,8 @@ Deno.serve(async (req) => {
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return json({ erro: "Pedido inválido." }, 400); }
   const audio = String(b.audio ?? "");
-  const m = audio.match(/^data:(audio\/[a-z0-9.+-]+);base64,(.+)$/i);
+  // Aceita parâmetros no tipo, ex.: "data:audio/webm;codecs=opus;base64,..."
+  const m = audio.match(/^data:(audio\/[a-z0-9.+-]+)(?:;[a-z0-9._=+-]+)*;base64,(.+)$/i);
   if (!m) return json({ erro: "Áudio inválido ou vazio." }, 400);
   if (audio.length > MAX_BASE64) return json({ erro: "Áudio grande demais. Fale em trechos mais curtos." }, 413);
 
