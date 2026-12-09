@@ -167,21 +167,45 @@
 
   // ---------- Voz (ditado por fala) ----------
   // Transcreve a fala para o campo de texto ativo (entrada ou correção da revisão).
-  // Nenhum áudio é guardado ou enviado; só o texto final entra em `entrada.texto` / `rascunho.correcao`.
+  // Dois modos: logado + MediaRecorder grava o áudio e transcreve com OpenAI (Whisper via Edge
+  // Function "transcrever"), mais preciso em pt-BR; sem login usa o reconhecimento nativo do navegador.
+  // Nenhum áudio é guardado: o clipe é enviado só para transcrever e descartado.
   const Recon = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const MediaRec = window.MediaRecorder;
+  const temMicrofone = !!(navigator.mediaDevices?.getUserMedia);
+  const temSpeech = !!Recon;
+  const temGravador = !!(MediaRec && temMicrofone);
+  const vozSuportada = temSpeech || temGravador;
+  const MAX_AUDIO = 4_000_000; // bytes do áudio (~4 MB)
+
   let rec = null, escutando = false, interimVoz = '', alvoVoz = null;
+  let gravador = null, pedacos = [], gravando = false, transcrevendo = false;
+
+  const capturando = () => escutando || gravando || transcrevendo;
+
+  function modoVoz() {
+    if (window.SYNC?.usuario && temGravador) return 'transcrever';
+    if (temSpeech) return 'navegador';
+    if (temGravador) return 'login';
+    return null;
+  }
 
   function pintarVoz() {
     if (!alvoVoz) return;
     const b = $(alvoVoz.mic), dica = $(alvoVoz.dica);
+    const ativo = capturando();
     if (b) {
-      b.classList.toggle('gravando', escutando);
-      b.setAttribute('aria-pressed', String(escutando));
-      b.textContent = escutando ? '⏹' : '🎤';
-      b.title = escutando ? 'Parar ditado' : 'Ditar por voz';
-      b.setAttribute('aria-label', escutando ? 'Parar ditado por voz' : `Ditar ${alvoVoz.label || 'por voz'}`);
+      b.classList.toggle('gravando', ativo);
+      b.setAttribute('aria-pressed', String(ativo));
+      b.textContent = ativo ? '⏹' : '🎤';
+      b.title = ativo ? 'Parar ditado' : 'Ditar por voz';
+      b.setAttribute('aria-label', ativo ? 'Parar ditado por voz' : `Ditar ${alvoVoz.label || 'por voz'}`);
     }
-    if (dica) { dica.hidden = !escutando; dica.textContent = escutando ? `🎤 Ouvindo… ${interimVoz}`.trim() : ''; }
+    let texto = '';
+    if (gravando) texto = '🎤 Gravando… toque em ⏹ para parar';
+    else if (transcrevendo) texto = '⏳ Transcrevendo o áudio…';
+    else if (escutando) texto = `🎤 Ouvindo… ${interimVoz}`.trim();
+    if (dica) { dica.hidden = !texto; dica.textContent = texto; }
   }
 
   function anexarVoz(texto) {
@@ -194,6 +218,7 @@
     alvoVoz.aoAtualizar?.();
   }
 
+  // --- Reconhecimento nativo do navegador (fallback sem login) ---
   function reconhecimento() {
     if (!Recon) return null;
     if (!rec) {
@@ -201,6 +226,7 @@
       rec.lang = 'pt-BR';
       rec.continuous = true;
       rec.interimResults = true;
+      rec.maxAlternatives = 1;
       rec.onstart = () => { escutando = true; pintarVoz(); };
       rec.onresult = ev => {
         if (!alvoVoz) return;
@@ -223,29 +249,114 @@
     return rec;
   }
 
-  // Liga o microfone de um campo. `alvo`: { mic, dica, ta, get, set, label?, max?, aoAtualizar? }
-  function montarVoz(alvo) {
-    const mic = $(alvo.mic);
-    if (!mic) return;
+  function iniciarSpeech() {
     const r = reconhecimento();
     if (!r) return;
-    alvoVoz = alvo;
-    mic.addEventListener('click', () => {
-      if (escutando) { pararVoz(); return; }
-      try { r.start(); escutando = true; pintarVoz(); AM().toast('🎤 Ouvindo… fale agora'); }
-      catch (e) {
-        escutando = e?.name === 'InvalidStateError';
-        pintarVoz();
-        if (!escutando) AM().toast('Não consegui iniciar o microfone.');
-      }
-    });
-    pintarVoz();
+    try {
+      r.lang = 'pt-BR';
+      r.start(); escutando = true; pintarVoz(); AM().toast('🎤 Ouvindo… fale agora');
+    } catch (e) {
+      escutando = e?.name === 'InvalidStateError';
+      pintarVoz();
+      if (!escutando) AM().toast('Não consegui iniciar o microfone.');
+    }
   }
 
-  function pararVoz() {
+  // --- Gravação + transcrição (Whisper/OpenAI) ---
+  function blobParaDataUrl(blob) {
+    return new Promise((ok, falha) => {
+      const fr = new FileReader();
+      fr.onload = () => ok(fr.result);
+      fr.onerror = () => falha(fr.error);
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  async function iniciarGravacao() {
+    const alvo = alvoVoz;
+    const sb = window.SYNC?.sb;
+    if (!sb || !window.SYNC.usuario) { AM().toast('Entre na sua conta para ditar por voz.'); location.hash = '#/conta'; return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) {
+      AM().toast(e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'Permissão do microfone negada. Libere o microfone ou digite.' : 'Nenhum microfone encontrado.');
+      return;
+    }
+    if (alvoVoz !== alvo) { stream.getTracks().forEach(t => t.stop()); return; }
+    pedacos = [];
+    const mime = MediaRec.isTypeSupported?.('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
+    try { gravador = new MediaRec(mime ? { mimeType: mime } : undefined); } catch { gravador = new MediaRec(); }
+    const g = gravador;
+    g.ondataavailable = e => { if (e.data?.size) pedacos.push(e.data); };
+    g.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const descartar = g._descartar;
+      const blob = new Blob(pedacos, { type: g.mimeType || 'audio/webm' });
+      pedacos = []; gravador = null; gravando = false;
+      if (descartar) { pintarVoz(); return; }
+      transcrever(blob, alvo);
+    };
+    g.start();
+    gravando = true; pintarVoz();
+    AM().toast('🎤 Gravando… toque em ⏹ para parar');
+  }
+
+  async function transcrever(blob, alvo) {
+    if (!alvo || !blob.size) { pintarVoz(); return; }
+    if (blob.size > MAX_AUDIO) { AM().toast('Áudio muito longo. Fale em trechos mais curtos.'); pintarVoz(); return; }
+    const sb = window.SYNC?.sb;
+    if (!sb || !window.SYNC.usuario) { AM().toast('Entre na sua conta para transcrever o áudio.'); return; }
+    transcrevendo = true; pintarVoz();
+    try {
+      const audio = await blobParaDataUrl(blob);
+      const { data, error } = await sb.functions.invoke('transcrever', { body: { audio, mime: blob.type } });
+      if (error) {
+        let msg = error.message;
+        try { msg = (await error.context.json()).erro || msg; } catch { /* resposta sem JSON */ }
+        throw new Error(msg);
+      }
+      const texto = String(data?.texto || '').trim();
+      if (!texto) { AM().toast('Não entendi o áudio. Tente de novo ou digite.'); return; }
+      if (alvo === alvoVoz) anexarVoz(texto);
+    } catch (e) {
+      AM().toast(/Failed to fetch|NetworkError/i.test(e.message) ? 'Sem conexão com o servidor. Verifique sua internet.' : (e.message || 'Não consegui transcrever o áudio.'));
+    } finally {
+      transcrevendo = false; pintarVoz();
+    }
+  }
+
+  function pararCaptura() { // botão ⏹: encerra e transcreve (ou aceita o que o navegador ouviu)
+    if (gravador) { try { gravador.stop(); } catch { /* já parado */ } return; }
     if (rec) { try { rec.stop(); } catch { /* já parado */ } }
     escutando = false; interimVoz = ''; pintarVoz();
   }
+
+  function cancelarVoz() { // navegação/ações: descarta sem transcrever
+    if (gravador) { gravador._descartar = true; try { gravador.stop(); } catch { /* já parado */ } }
+    if (rec) { try { rec.abort ? rec.abort() : rec.stop(); } catch { /* já parado */ } }
+    escutando = false; interimVoz = ''; pintarVoz();
+  }
+
+  function aoClicarMic() {
+    if (transcrevendo) { AM().toast('Aguarde a transcrição terminar.'); return; }
+    if (gravando || escutando) { pararCaptura(); return; }
+    const modo = modoVoz();
+    if (modo === 'transcrever') return iniciarGravacao();
+    if (modo === 'navegador') return iniciarSpeech();
+    if (modo === 'login') { AM().toast('Entre na sua conta para ditar por voz.'); location.hash = '#/conta'; return; }
+    AM().toast('Este navegador não suporta ditado. Digite.');
+  }
+
+  // Liga o microfone de um campo. `alvo`: { mic, dica, ta, get, set, label?, max?, aoAtualizar? }
+  function montarVoz(alvo) {
+    const mic = $(alvo.mic);
+    if (!mic || !vozSuportada) return;
+    alvoVoz = alvo;
+    mic.addEventListener('click', aoClicarMic);
+    pintarVoz();
+  }
+
+  const pararVoz = cancelarVoz;
   window.addEventListener('hashchange', pararVoz);
   document.addEventListener('visibilitychange', () => { if (document.hidden) pararVoz(); });
 
@@ -263,7 +374,7 @@
       <label class="rotulo" for="d-texto">${entrada.imagem ? 'Detalhes que ajudam (opcional)' : 'Ou descreva o que comeu'}</label>
       <div class="dieta-voz">
         <textarea id="d-texto" class="campo-txt" rows="2" maxlength="600" placeholder="${entrada.imagem ? 'Ex.: frito no azeite, o copo é de suco de laranja sem açúcar' : 'Ex.: 2 ovos mexidos, 1 pão francês com manteiga e café com leite'}">${esc(entrada.texto)}</textarea>
-        ${Recon ? `<button type="button" class="btn-icone dieta-mic ${escutando ? 'gravando' : ''}" id="d-voz" aria-pressed="${escutando}" title="${escutando ? 'Parar ditado' : 'Ditar por voz'}" aria-label="${escutando ? 'Parar ditado por voz' : 'Ditar refeição por voz'}">${escutando ? '⏹' : '🎤'}</button>` : ''}
+        ${vozSuportada ? `<button type="button" class="btn-icone dieta-mic ${escutando ? 'gravando' : ''}" id="d-voz" aria-pressed="${escutando}" title="${escutando ? 'Parar ditado' : 'Ditar por voz'}" aria-label="${escutando ? 'Parar ditado por voz' : 'Ditar refeição por voz'}">${escutando ? '⏹' : '🎤'}</button>` : ''}
       </div>
       <p class="muted dieta-voz-dica" id="d-voz-dica"${escutando ? '' : ' hidden'}>${escutando ? `🎤 Ouvindo… ${esc(interimVoz)}`.trim() : ''}</p>
       ${!window.SYNC?.configurado ? '<p class="aviso">A análise com IA precisa das contas ativadas neste site. Você ainda pode adicionar manualmente.</p>'
@@ -311,7 +422,7 @@
       ${r.imagem || r.texto ? `<details class="dieta-corrigir"><summary>A IA errou algum alimento?</summary>
         <div class="dieta-voz">
           <textarea id="r-correcao" class="campo-txt" rows="2" maxlength="600" placeholder="Ex.: não é arroz, é purê de batata; o bife era maior, uns 200 g">${esc(r.correcao || '')}</textarea>
-          ${Recon ? `<button type="button" class="btn-icone dieta-mic ${escutando ? 'gravando' : ''}" id="r-voz" aria-pressed="${escutando}" title="${escutando ? 'Parar ditado' : 'Ditar por voz'}" aria-label="${escutando ? 'Parar ditado por voz' : 'Ditar correção por voz'}">${escutando ? '⏹' : '🎤'}</button>` : ''}
+          ${vozSuportada ? `<button type="button" class="btn-icone dieta-mic ${escutando ? 'gravando' : ''}" id="r-voz" aria-pressed="${escutando}" title="${escutando ? 'Parar ditado' : 'Ditar por voz'}" aria-label="${escutando ? 'Parar ditado por voz' : 'Ditar correção por voz'}">${escutando ? '⏹' : '🎤'}</button>` : ''}
         </div>
         <p class="muted dieta-voz-dica" id="r-voz-dica"${escutando ? '' : ' hidden'}>${escutando ? `🎤 Ouvindo… ${esc(interimVoz)}`.trim() : ''}</p>
         <button class="btn btn-peq" id="r-reanalisar" ${carregando ? 'disabled' : ''}>${carregando ? '<span class="giro"></span> Analisando…' : '✨ Analisar de novo'}</button></details>` : ''}

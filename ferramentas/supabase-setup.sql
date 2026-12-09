@@ -26,7 +26,7 @@ create table if not exists public.ia_uso (
   user_id uuid not null references auth.users (id) on delete cascade,
   criado_em timestamptz not null default now()
 );
--- tipo: 'treino' (gerar-treino) ou 'refeicao' (analisar-refeicao); cada um tem sua cota diária
+-- tipo: 'treino' (gerar-treino), 'refeicao' (analisar-refeicao) ou 'transcricao' (transcrever); cada um tem sua cota diária
 alter table public.ia_uso add column if not exists tipo text not null default 'treino';
 create index if not exists ia_uso_user_data on public.ia_uso (user_id, criado_em desc);
 alter table public.ia_uso enable row level security;
