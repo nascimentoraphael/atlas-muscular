@@ -179,9 +179,9 @@
   const MAX_AUDIO = 4_000_000; // bytes do áudio (~4 MB)
 
   let rec = null, escutando = false, interimVoz = '', alvoVoz = null;
-  let gravador = null, pedacos = [], gravando = false, transcrevendo = false;
+  let gravador = null, pedacos = [], preparando = false, gravando = false, transcrevendo = false;
 
-  const capturando = () => escutando || gravando || transcrevendo;
+  const capturando = () => preparando || escutando || gravando || transcrevendo;
 
   function modoVoz() {
     if (window.SYNC?.usuario && temGravador) return 'transcrever';
@@ -202,20 +202,21 @@
       b.setAttribute('aria-label', ativo ? 'Parar ditado por voz' : `Ditar ${alvoVoz.label || 'por voz'}`);
     }
     let texto = '';
-    if (gravando) texto = '🎤 Gravando… toque em ⏹ para parar';
+    if (preparando) texto = '⏳ Pedindo permissão do microfone…';
+    else if (gravando) texto = '🎤 Gravando… toque em ⏹ para parar';
     else if (transcrevendo) texto = '⏳ Transcrevendo o áudio…';
     else if (escutando) texto = `🎤 Ouvindo… ${interimVoz}`.trim();
     if (dica) { dica.hidden = !texto; dica.textContent = texto; }
   }
 
-  function anexarVoz(texto) {
-    if (!alvoVoz) return;
-    const atual = alvoVoz.get() || '';
+  function anexarVoz(texto, alvo = alvoVoz) {
+    if (!alvo) return;
+    const atual = alvo.get() || '';
     const sep = atual && !/\s$/.test(atual) ? ' ' : '';
-    alvoVoz.set((atual + sep + texto.trim()).slice(0, alvoVoz.max || 600));
-    const el = $(alvoVoz.ta);
-    if (el) el.value = alvoVoz.get();
-    alvoVoz.aoAtualizar?.();
+    alvo.set((atual + sep + texto.trim()).slice(0, alvo.max || 600));
+    const el = $(alvo.ta);
+    if (el) el.value = alvo.get();
+    alvo.aoAtualizar?.();
   }
 
   // --- Reconhecimento nativo do navegador (fallback sem login) ---
@@ -272,20 +273,34 @@
     });
   }
 
+  // Se a gravação falhar de vez, cai no ditado nativo do navegador (quando existir).
+  function falharGravacao() {
+    AM().toast('Não consegui gravar o áudio. Vou usar o ditado do navegador.');
+    if (temSpeech) iniciarSpeech();
+  }
+
   async function iniciarGravacao() {
     const alvo = alvoVoz;
     const sb = window.SYNC?.sb;
     if (!sb || !window.SYNC.usuario) { AM().toast('Entre na sua conta para ditar por voz.'); location.hash = '#/conta'; return; }
+    preparando = true; pintarVoz();
     let stream;
     try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
     catch (e) {
+      preparando = false; pintarVoz();
       AM().toast(e?.name === 'NotAllowedError' || e?.name === 'SecurityError' ? 'Permissão do microfone negada. Libere o microfone ou digite.' : 'Nenhum microfone encontrado.');
       return;
     }
-    if (alvoVoz !== alvo) { stream.getTracks().forEach(t => t.stop()); return; }
+    preparando = false;
     pedacos = [];
     const mime = MediaRec.isTypeSupported?.('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '';
-    try { gravador = new MediaRec(mime ? { mimeType: mime } : undefined); } catch { gravador = new MediaRec(); }
+    try {
+      // O 1º argumento é o stream; a opção de formato vem depois.
+      gravador = mime ? new MediaRec(stream, { mimeType: mime }) : new MediaRec(stream);
+    } catch {
+      stream.getTracks().forEach(t => t.stop());
+      pintarVoz(); falharGravacao(); return;
+    }
     const g = gravador;
     g.ondataavailable = e => { if (e.data?.size) pedacos.push(e.data); };
     g.onstop = () => {
@@ -296,7 +311,12 @@
       if (descartar) { pintarVoz(); return; }
       transcrever(blob, alvo);
     };
-    g.start();
+    try { g.start(); }
+    catch {
+      stream.getTracks().forEach(t => t.stop());
+      gravador = null; gravando = false; pintarVoz();
+      falharGravacao(); return;
+    }
     gravando = true; pintarVoz();
     AM().toast('🎤 Gravando… toque em ⏹ para parar');
   }
@@ -317,7 +337,8 @@
       }
       const texto = String(data?.texto || '').trim();
       if (!texto) { AM().toast('Não entendi o áudio. Tente de novo ou digite.'); return; }
-      if (alvo === alvoVoz) anexarVoz(texto);
+      const destino = alvo && $(alvo.ta) ? alvo : (alvoVoz && $(alvoVoz.ta) ? alvoVoz : null);
+      if (destino) anexarVoz(texto, destino);
     } catch (e) {
       AM().toast(/Failed to fetch|NetworkError/i.test(e.message) ? 'Sem conexão com o servidor. Verifique sua internet.' : (e.message || 'Não consegui transcrever o áudio.'));
     } finally {
@@ -338,6 +359,7 @@
   }
 
   function aoClicarMic() {
+    if (preparando) { AM().toast('Aguardando a permissão do microfone…'); return; }
     if (transcrevendo) { AM().toast('Aguarde a transcrição terminar.'); return; }
     if (gravando || escutando) { pararCaptura(); return; }
     const modo = modoVoz();
