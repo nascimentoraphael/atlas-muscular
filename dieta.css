@@ -39,6 +39,15 @@
 .dieta-foto img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
 .dieta-trocar { margin-bottom: 10px; }
 .dieta-add textarea { margin-bottom: 12px; resize: vertical; }
+.dieta-voz { position: relative; margin-bottom: 12px; }
+.dieta-voz textarea { margin-bottom: 0; padding-right: 46px; }
+.dieta-mic { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; }
+.dieta-mic.gravando { border-color: var(--acento); color: var(--acento); animation: dieta-pulso 1.2s ease-in-out infinite; }
+@keyframes dieta-pulso {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(224, 54, 79, .35); }
+  50% { box-shadow: 0 0 0 6px rgba(224, 54, 79, 0); }
+}
+.dieta-voz-dica { font-size: 12.5px; margin: -6px 0 12px; padding-left: 2px; }
 .dieta-recentes { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--borda); }
 .dieta-recentes > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .dieta-recentes .chip { font-size: 12.5px; }
@@ -64,6 +73,9 @@
 .dieta-corrigir { margin-bottom: 12px; }
 .dieta-corrigir summary { cursor: pointer; font-size: 13.5px; color: var(--txt2); margin-bottom: 8px; }
 .dieta-corrigir textarea { margin-bottom: 8px; }
+.dieta-corrigir .dieta-voz { margin-bottom: 8px; }
+.dieta-corrigir .dieta-voz textarea { margin-bottom: 0; }
+.dieta-corrigir .dieta-voz-dica { margin: -4px 0 8px; }
 
 /* Lista do dia */
 .dieta-grupo + .dieta-grupo { margin-top: 14px; }

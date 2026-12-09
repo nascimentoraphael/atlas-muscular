@@ -165,6 +165,90 @@
       </div></section>`;
   }
 
+  // ---------- Voz (ditado por fala) ----------
+  // Transcreve a fala para o campo de texto ativo (entrada ou correção da revisão).
+  // Nenhum áudio é guardado ou enviado; só o texto final entra em `entrada.texto` / `rascunho.correcao`.
+  const Recon = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null, escutando = false, interimVoz = '', alvoVoz = null;
+
+  function pintarVoz() {
+    if (!alvoVoz) return;
+    const b = $(alvoVoz.mic), dica = $(alvoVoz.dica);
+    if (b) {
+      b.classList.toggle('gravando', escutando);
+      b.setAttribute('aria-pressed', String(escutando));
+      b.textContent = escutando ? '⏹' : '🎤';
+      b.title = escutando ? 'Parar ditado' : 'Ditar por voz';
+      b.setAttribute('aria-label', escutando ? 'Parar ditado por voz' : `Ditar ${alvoVoz.label || 'por voz'}`);
+    }
+    if (dica) { dica.hidden = !escutando; dica.textContent = escutando ? `🎤 Ouvindo… ${interimVoz}`.trim() : ''; }
+  }
+
+  function anexarVoz(texto) {
+    if (!alvoVoz) return;
+    const atual = alvoVoz.get() || '';
+    const sep = atual && !/\s$/.test(atual) ? ' ' : '';
+    alvoVoz.set((atual + sep + texto.trim()).slice(0, alvoVoz.max || 600));
+    const el = $(alvoVoz.ta);
+    if (el) el.value = alvoVoz.get();
+    alvoVoz.aoAtualizar?.();
+  }
+
+  function reconhecimento() {
+    if (!Recon) return null;
+    if (!rec) {
+      rec = new Recon();
+      rec.lang = 'pt-BR';
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.onstart = () => { escutando = true; pintarVoz(); };
+      rec.onresult = ev => {
+        if (!alvoVoz) return;
+        let finais = '', parciais = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          if (res.isFinal) finais += res[0].transcript; else parciais += res[0].transcript;
+        }
+        if (finais.trim()) anexarVoz(finais);
+        interimVoz = parciais.trim();
+        pintarVoz();
+      };
+      rec.onerror = ev => {
+        if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') AM().toast('Permissão do microfone negada. Libere o microfone ou digite.');
+        else if (ev.error === 'audio-capture') AM().toast('Nenhum microfone encontrado.');
+        else if (ev.error && ev.error !== 'aborted' && ev.error !== 'no-speech') AM().toast('Não consegui ouvir. Tente de novo.');
+      };
+      rec.onend = () => { escutando = false; interimVoz = ''; pintarVoz(); };
+    }
+    return rec;
+  }
+
+  // Liga o microfone de um campo. `alvo`: { mic, dica, ta, get, set, label?, max?, aoAtualizar? }
+  function montarVoz(alvo) {
+    const mic = $(alvo.mic);
+    if (!mic) return;
+    const r = reconhecimento();
+    if (!r) return;
+    alvoVoz = alvo;
+    mic.addEventListener('click', () => {
+      if (escutando) { pararVoz(); return; }
+      try { r.start(); escutando = true; pintarVoz(); AM().toast('🎤 Ouvindo… fale agora'); }
+      catch (e) {
+        escutando = e?.name === 'InvalidStateError';
+        pintarVoz();
+        if (!escutando) AM().toast('Não consegui iniciar o microfone.');
+      }
+    });
+    pintarVoz();
+  }
+
+  function pararVoz() {
+    if (rec) { try { rec.stop(); } catch { /* já parado */ } }
+    escutando = false; interimVoz = ''; pintarVoz();
+  }
+  window.addEventListener('hashchange', pararVoz);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pararVoz(); });
+
   // ---------- Entrada (foto / texto / manual) ----------
   function entradaHTML() {
     const logado = !!window.SYNC?.usuario;
@@ -177,7 +261,11 @@
       <input type="file" id="d-arquivo" accept="image/*" hidden>
       ${entrada.imagem ? '<button class="btn btn-peq dieta-trocar" id="d-trocar">Trocar foto</button>' : ''}
       <label class="rotulo" for="d-texto">${entrada.imagem ? 'Detalhes que ajudam (opcional)' : 'Ou descreva o que comeu'}</label>
-      <textarea id="d-texto" class="campo-txt" rows="2" maxlength="600" placeholder="${entrada.imagem ? 'Ex.: frito no azeite, o copo é de suco de laranja sem açúcar' : 'Ex.: 2 ovos mexidos, 1 pão francês com manteiga e café com leite'}">${esc(entrada.texto)}</textarea>
+      <div class="dieta-voz">
+        <textarea id="d-texto" class="campo-txt" rows="2" maxlength="600" placeholder="${entrada.imagem ? 'Ex.: frito no azeite, o copo é de suco de laranja sem açúcar' : 'Ex.: 2 ovos mexidos, 1 pão francês com manteiga e café com leite'}">${esc(entrada.texto)}</textarea>
+        ${Recon ? `<button type="button" class="btn-icone dieta-mic ${escutando ? 'gravando' : ''}" id="d-voz" aria-pressed="${escutando}" title="${escutando ? 'Parar ditado' : 'Ditar por voz'}" aria-label="${escutando ? 'Parar ditado por voz' : 'Ditar refeição por voz'}">${escutando ? '⏹' : '🎤'}</button>` : ''}
+      </div>
+      <p class="muted dieta-voz-dica" id="d-voz-dica"${escutando ? '' : ' hidden'}>${escutando ? `🎤 Ouvindo… ${esc(interimVoz)}`.trim() : ''}</p>
       ${!window.SYNC?.configurado ? '<p class="aviso">A análise com IA precisa das contas ativadas neste site. Você ainda pode adicionar manualmente.</p>'
         : !logado ? '<p class="aviso">Para analisar com IA, <a href="#/conta">entre na sua conta</a>. Você ainda pode adicionar manualmente.</p>' : ''}
       <div class="acoes" style="margin-bottom:0">
@@ -221,7 +309,11 @@
       </table></div>
       <p class="muted dieta-dica">Mude os gramas e as calorias e macros se ajustam na mesma proporção. Trocou o nome do alimento? Toque em ✨ para recalcular com IA. P = proteína, C = carboidrato, G = gordura (em gramas).</p>
       ${r.imagem || r.texto ? `<details class="dieta-corrigir"><summary>A IA errou algum alimento?</summary>
-        <textarea id="r-correcao" class="campo-txt" rows="2" maxlength="600" placeholder="Ex.: não é arroz, é purê de batata; o bife era maior, uns 200 g"></textarea>
+        <div class="dieta-voz">
+          <textarea id="r-correcao" class="campo-txt" rows="2" maxlength="600" placeholder="Ex.: não é arroz, é purê de batata; o bife era maior, uns 200 g">${esc(r.correcao || '')}</textarea>
+          ${Recon ? `<button type="button" class="btn-icone dieta-mic ${escutando ? 'gravando' : ''}" id="r-voz" aria-pressed="${escutando}" title="${escutando ? 'Parar ditado' : 'Ditar por voz'}" aria-label="${escutando ? 'Parar ditado por voz' : 'Ditar correção por voz'}">${escutando ? '⏹' : '🎤'}</button>` : ''}
+        </div>
+        <p class="muted dieta-voz-dica" id="r-voz-dica"${escutando ? '' : ' hidden'}>${escutando ? `🎤 Ouvindo… ${esc(interimVoz)}`.trim() : ''}</p>
         <button class="btn btn-peq" id="r-reanalisar" ${carregando ? 'disabled' : ''}>${carregando ? '<span class="giro"></span> Analisando…' : '✨ Analisar de novo'}</button></details>` : ''}
       <div class="acoes" style="margin-bottom:0">
         <button class="btn btn-primario" id="r-salvar">💾 Salvar no diário</button>
@@ -425,7 +517,7 @@
       <div class="sd-agua" title="Água: ${litros(x.agua)} de ${litros(ma.ml)}"><span>💧 ${x.agua ? litros(x.agua) : '—'}</span><div class="agua-barra"><span style="width:${Math.min(100, x.agua / ma.ml * 100)}%"></span></div></div>
     </button>`;
   }
-  function trocarVisao(v) { visao = v; sessionStorage.setItem('am.dietaVisao', v); pagina(); }
+  function trocarVisao(v) { pararVoz(); visao = v; sessionStorage.setItem('am.dietaVisao', v); pagina(); }
 
   // ---------- Ações ----------
   async function analisar(texto, imagem) {
@@ -517,7 +609,7 @@
 
   function ligar() {
     $$('[data-visao]').forEach(b => b.addEventListener('click', () => trocarVisao(b.dataset.visao)));
-    const irDia = d => { dia = d > diaDe() ? diaDe() : d; pagina(); };
+    const irDia = d => { pararVoz(); dia = d > diaDe() ? diaDe() : d; pagina(); };
     $('#d-ant').addEventListener('click', () => irDia(somaDias(dia, -1)));
     $('#d-prox').addEventListener('click', () => irDia(somaDias(dia, 1)));
     $('#d-hoje')?.addEventListener('click', () => irDia(diaDe()));
@@ -532,6 +624,7 @@
       pagina();
     }));
     $$('[data-editar]').forEach(b => b.addEventListener('click', () => {
+      pararVoz();
       const r = diario().find(x => x.id === b.dataset.editar);
       if (!r) return;
       rascunho = { ...r, editId: r.id, itens: r.itens.map(i => ({ ...i })), mini: fotos()[r.id] || null, observacoes: '', confianca: null };
@@ -548,8 +641,13 @@
     const atualizarBotao = () => { const b = $('#d-analisar'); if (b && !carregando) b.disabled = !window.SYNC?.usuario || (!entrada.imagem && entrada.texto.trim().length < 3); };
     $$('[data-tipo]').forEach(b => b.addEventListener('click', () => { entrada.tipo = b.dataset.tipo; $$('[data-tipo]').forEach(x => x.classList.toggle('ativo', x === b)); }));
     $('#d-texto').addEventListener('input', ev => { entrada.texto = ev.target.value; atualizarBotao(); });
+    montarVoz({
+      mic: '#d-voz', dica: '#d-voz-dica', ta: '#d-texto', label: 'refeição por voz',
+      get: () => entrada.texto, set: v => { entrada.texto = v; }, aoAtualizar: atualizarBotao,
+    });
     $('#d-trocar')?.addEventListener('click', () => $('#d-arquivo').click());
     $('#d-arquivo').addEventListener('change', async ev => {
+      pararVoz();
       const arq = ev.target.files?.[0];
       if (!arq) return;
       try {
@@ -558,12 +656,14 @@
       } catch (e) { erro = e.message; }
       pagina();
     });
-    $('#d-analisar').addEventListener('click', () => { rascunho = null; analisar(entrada.texto.trim(), entrada.imagem); });
+    $('#d-analisar').addEventListener('click', () => { pararVoz(); rascunho = null; analisar(entrada.texto.trim(), entrada.imagem); });
     $('#d-manual').addEventListener('click', () => {
+      pararVoz();
       rascunho = { tipo: entrada.tipo, titulo: '', itens: [novoItem()], origem: 'manual', mini: entrada.mini };
       erro = ''; pagina(); $('[data-c="nome"]')?.focus();
     });
     $$('[data-repetir]').forEach(b => b.addEventListener('click', () => {
+      pararVoz();
       const r = diario().find(x => x.id === b.dataset.repetir);
       if (!r) return;
       rascunho = { tipo: entrada.tipo, titulo: r.titulo, itens: r.itens.map(i => ({ ...i })), origem: r.origem, mini: fotos()[r.id] || null };
@@ -607,13 +707,23 @@
     $$('[data-recalc]').forEach(b => b.addEventListener('click', () => recalcularItem(+b.dataset.recalc)));
     $$('[data-rem]').forEach(b => b.addEventListener('click', () => { r.itens.splice(+b.dataset.rem, 1); if (!r.itens.length) r.itens.push(novoItem()); pagina(); }));
     $('#r-mais').addEventListener('click', () => { r.itens.push(novoItem()); pagina(); $$('[data-c="nome"]').at(-1)?.focus(); });
+    const correcao = $('#r-correcao');
+    if (correcao) {
+      r.correcao = r.correcao || '';
+      correcao.addEventListener('input', () => { r.correcao = correcao.value; });
+      montarVoz({
+        mic: '#r-voz', dica: '#r-voz-dica', ta: '#r-correcao', label: 'correção por voz',
+        get: () => r.correcao, set: v => { r.correcao = v; },
+      });
+    }
     $('#r-reanalisar')?.addEventListener('click', () => {
-      const corr = $('#r-correcao').value.trim();
-      if (!corr) return $('#r-correcao').focus();
+      const corr = (r.correcao || '').trim();
+      if (!corr) return $('#r-correcao')?.focus();
+      pararVoz();
       analisar([r.texto, corr].filter(Boolean).join('\n'), r.imagem || null);
     });
     $('#r-salvar').addEventListener('click', salvarRascunho);
-    $('#r-cancelar').addEventListener('click', () => { rascunho = null; erro = ''; pagina(); });
+    $('#r-cancelar').addEventListener('click', () => { pararVoz(); rascunho = null; erro = ''; pagina(); });
   }
 
   function ligarMeta() {

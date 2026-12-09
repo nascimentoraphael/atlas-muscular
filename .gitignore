@@ -6,3 +6,4 @@ node_modules/
 
 # Arquivos temporários do Supabase CLI
 supabase/.temp/
+.aider*
