@@ -105,7 +105,8 @@
   }
 
   // ---------- Estado da página ----------
-  let dia = diaDe(), rascunho = null, carregando = false, recalculando = -1, erro = '', entrada = { tipo: tipoPadrao(), texto: '', imagem: null, mini: null }, editandoMeta = false, editandoAgua = false;
+  let dia = diaDe(), rascunho = null, carregando = false, recalculando = -1, erro = '', entrada = { tipo: tipoPadrao(), texto: '', imagens: [], minis: [] }, editandoMeta = false, editandoAgua = false;
+  const MAX_FOTOS = 3; // uma é obrigatória para analisar; as outras ajudam a IA
   let visao = sessionStorage.getItem('am.dietaVisao') === 'semana' ? 'semana' : 'dia';
   const inicioSemana = d => somaDias(d, -new Date(d + 'T12:00:00').getDay()); // domingo
 
@@ -388,28 +389,31 @@
   // ---------- Entrada (foto / texto / manual) ----------
   function entradaHTML() {
     const logado = !!window.SYNC?.usuario;
+    const nf = entrada.imagens.length, podeFoto = nf < MAX_FOTOS;
     const recentes = [...new Map(diario().slice().sort((a, b) => b.criado - a.criado).map(r => [r.titulo, r])).values()].slice(0, 6);
     return `<h3>Adicionar refeição</h3>
       <div class="segmentado seg-peq dieta-tipos">${Object.entries(TIPOS).map(([k, [ic, n]]) => `<button data-tipo="${k}" class="${entrada.tipo === k ? 'ativo' : ''}">${ic} ${n}</button>`).join('')}</div>
-      <label class="dieta-foto ${entrada.imagem ? 'com-foto' : ''}" for="d-camera">
-        ${entrada.imagem ? `<img src="${entrada.imagem}" alt="Foto da refeição">` : `<span class="dieta-foto-ic">📷</span><b>Tirar foto do prato</b><small class="muted">Abre a câmera do aparelho. A IA identifica os alimentos e estima calorias e macros</small>`}
-      </label>
+      <div class="dieta-fotos ${nf ? '' : 'vazio'}">
+        ${entrada.minis.map((m, i) => `<div class="dieta-foto-item"><img src="${m}" alt="Foto ${i + 1} da refeição"><button type="button" data-remover-foto="${i}" title="Remover foto" aria-label="Remover foto ${i + 1}">✕</button></div>`).join('')}
+        ${podeFoto ? `<label class="dieta-foto-add" for="d-camera"><span class="dieta-foto-ic">📷</span><b>${nf ? 'Adicionar foto' : 'Tirar foto do prato'}</b><small class="muted">${nf ? 'Câmera' : '1 obrigatória · até 3'}</small></label>` : ''}
+      </div>
       <input type="file" id="d-camera" class="arquivo-oculto" accept="image/*" capture="environment">
-      <input type="file" id="d-arquivo" class="arquivo-oculto" accept="image/*">
+      <input type="file" id="d-arquivo" class="arquivo-oculto" accept="image/*" multiple>
       <div class="dieta-foto-acoes">
         <label class="btn btn-peq" for="d-arquivo">🖼️ Escolher imagem</label>
-        ${entrada.imagem ? '<button class="btn btn-peq" id="d-trocar">📷 Trocar foto</button>' : ''}
+        ${nf ? `<span class="dieta-foto-cont muted">${nf} de ${MAX_FOTOS} foto${nf > 1 ? 's' : ''}</span>` : ''}
       </div>
-      <label class="rotulo" for="d-texto">${entrada.imagem ? 'Detalhes que ajudam (opcional)' : 'Ou descreva o que comeu'}</label>
+      <p class="muted dieta-foto-dica">${nf >= MAX_FOTOS ? 'Máximo de 3 fotos. Remova uma para trocar.' : nf ? 'Fotos extras ajudam a IA: mostre o prato inteiro, um detalhe e o rótulo/embalagem quando houver.' : 'A foto é obrigatória para a análise por foto. Você pode adicionar até 3 ângulos para melhorar a precisão.'}</p>
+      <label class="rotulo" for="d-texto">${nf ? 'Detalhes que ajudam (opcional)' : 'Ou descreva o que comeu'}</label>
       <div class="dieta-voz">
-        <textarea id="d-texto" class="campo-txt" rows="2" maxlength="600" placeholder="${entrada.imagem ? 'Ex.: frito no azeite, o copo é de suco de laranja sem açúcar' : 'Ex.: 2 ovos mexidos, 1 pão francês com manteiga e café com leite'}">${esc(entrada.texto)}</textarea>
+        <textarea id="d-texto" class="campo-txt" rows="2" maxlength="600" placeholder="${nf ? 'Ex.: frito no azeite, o copo é de suco de laranja sem açúcar' : 'Ex.: 2 ovos mexidos, 1 pão francês com manteiga e café com leite'}">${esc(entrada.texto)}</textarea>
         ${vozSuportada ? `<button type="button" class="btn-icone dieta-mic ${escutando ? 'gravando' : ''}" id="d-voz" aria-pressed="${escutando}" title="${escutando ? 'Parar ditado' : 'Ditar por voz'}" aria-label="${escutando ? 'Parar ditado por voz' : 'Ditar refeição por voz'}">${escutando ? '⏹' : '🎤'}</button>` : ''}
       </div>
       <p class="muted dieta-voz-dica" id="d-voz-dica"${escutando ? '' : ' hidden'}>${escutando ? `🎤 Ouvindo… ${esc(interimVoz)}`.trim() : ''}</p>
       ${!window.SYNC?.configurado ? '<p class="aviso">A análise com IA precisa das contas ativadas neste site. Você ainda pode adicionar manualmente.</p>'
         : !logado ? '<p class="aviso">Para analisar com IA, <a href="#/conta">entre na sua conta</a>. Você ainda pode adicionar manualmente.</p>' : ''}
       <div class="acoes" style="margin-bottom:0">
-        <button class="btn btn-primario" id="d-analisar" ${carregando || !logado || (!entrada.imagem && entrada.texto.trim().length < 3) ? 'disabled' : ''}>
+        <button class="btn btn-primario" id="d-analisar" ${carregando || !logado || (!nf && entrada.texto.trim().length < 3) ? 'disabled' : ''}>
           ${carregando ? '<span class="giro"></span> Analisando…' : '✨ Estimar com IA'}</button>
         <button class="btn" id="d-manual">✏️ Adicionar manualmente</button>
       </div>
@@ -427,9 +431,10 @@
   function revisaoHTML() {
     for (const it of rascunho.itens) if (it._base === undefined) it._base = it.nome;
     const r = rascunho, t = total(r.itens);
+    const minis = r.minis?.length ? r.minis : r.mini ? [r.mini] : [];
     return `<h3>${r.editId ? 'Editar refeição' : r.origem === 'manual' ? 'Nova refeição' : 'Confira a estimativa'}</h3>
+      ${minis.length ? `<div class="dieta-rev-fotos">${minis.map((m, i) => `<img class="dieta-rev-foto" src="${m}" alt="Foto ${i + 1} da refeição">`).join('')}</div>` : ''}
       <div class="dieta-rev-topo">
-        ${r.mini ? `<img class="dieta-rev-foto" src="${r.mini}" alt="">` : ''}
         <div>
           <input id="r-titulo" class="campo-txt" maxlength="80" placeholder="Nome da refeição" value="${esc(r.titulo)}">
           <div class="segmentado seg-peq dieta-tipos">${Object.entries(TIPOS).map(([k, [ic, n]]) => `<button data-rtipo="${k}" class="${r.tipo === k ? 'ativo' : ''}">${ic} ${n}</button>`).join('')}</div>
@@ -448,7 +453,7 @@
           <td id="t-kcal" data-l="kcal"><b>${fmtN(t.kcal)}</b></td><td id="t-proteina" data-l="Prot.">${fmtN(t.proteina)}</td><td id="t-carboidrato" data-l="Carb.">${fmtN(t.carboidrato)}</td><td id="t-gordura" data-l="Gord.">${fmtN(t.gordura)}</td><td></td></tr></tfoot>
       </table></div>
       <p class="muted dieta-dica">Mude os gramas e as calorias e macros se ajustam na mesma proporção. Trocou o nome do alimento? Toque em ✨ para recalcular com IA. P = proteína, C = carboidrato, G = gordura (em gramas).</p>
-      ${r.imagem || r.texto ? `<details class="dieta-corrigir"><summary>A IA errou algum alimento?</summary>
+      ${r.imagens?.length || r.texto ? `<details class="dieta-corrigir"><summary>A IA errou algum alimento?</summary>
         <div class="dieta-voz">
           <textarea id="r-correcao" class="campo-txt" rows="2" maxlength="600" placeholder="Ex.: não é arroz, é purê de batata; o bife era maior, uns 200 g">${esc(r.correcao || '')}</textarea>
           ${vozSuportada ? `<button type="button" class="btn-icone dieta-mic ${escutando ? 'gravando' : ''}" id="r-voz" aria-pressed="${escutando}" title="${escutando ? 'Parar ditado' : 'Ditar por voz'}" aria-label="${escutando ? 'Parar ditado por voz' : 'Ditar correção por voz'}">${escutando ? '⏹' : '🎤'}</button>` : ''}
@@ -660,13 +665,18 @@
   function trocarVisao(v) { pararVoz(); visao = v; sessionStorage.setItem('am.dietaVisao', v); pagina(); }
 
   // ---------- Ações ----------
-  async function analisar(texto, imagem) {
+  async function analisar(texto, imagens) {
     if (carregando) return;
     const sb = window.SYNC?.sb;
     if (!sb || !window.SYNC.usuario) { location.hash = '#/conta'; return; }
+    const fotosIA = (Array.isArray(imagens) ? imagens : imagens ? [imagens] : []).filter(Boolean).slice(0, MAX_FOTOS);
     carregando = true; erro = ''; pagina();
     try {
-      const { data, error } = await sb.functions.invoke('analisar-refeicao', { body: { imagem, texto, tipo: TIPOS[rascunho?.tipo || entrada.tipo][1] } });
+      // Envia as 1–3 fotos: a função analisa todas para estimar melhor. "imagem" mantém
+      // compatibilidade com versões antigas da função (usa só a primeira).
+      const { data, error } = await sb.functions.invoke('analisar-refeicao', {
+        body: { imagens: fotosIA, imagem: fotosIA[0] || null, texto, tipo: TIPOS[rascunho?.tipo || entrada.tipo][1] },
+      });
       if (error) {
         let msg = error.message;
         try { msg = (await error.context.json()).erro || msg; } catch { /* resposta sem JSON */ }
@@ -674,9 +684,10 @@
       }
       if (!data?.refeicao) throw new Error(data?.erro || 'Resposta vazia da IA.');
       const ref = data.refeicao;
+      const minis = (rascunho?.minis?.length ? rascunho.minis : entrada.minis).slice(0, MAX_FOTOS);
       rascunho = {
-        editId: rascunho?.editId, tipo: rascunho?.tipo || entrada.tipo, mini: rascunho?.mini ?? entrada.mini,
-        imagem, texto, origem: imagem ? 'foto' : 'texto',
+        editId: rascunho?.editId, tipo: rascunho?.tipo || entrada.tipo, mini: minis[0] ?? null,
+        minis, imagens: fotosIA, texto, origem: fotosIA.length ? 'foto' : 'texto',
         titulo: ref.titulo || 'Refeição', itens: ref.itens, confianca: ref.confianca, observacoes: ref.observacoes,
       };
       if (typeof data.restantes === 'number' && data.restantes <= 5) AM().toast(`Restam ${data.restantes} análises hoje`);
@@ -743,7 +754,7 @@
     gravar('am.diario', [...todas.filter(x => x.id !== reg.id), reg]);
     if (r.mini && !antiga) guardarFoto(reg.id, r.mini);
     AM().toast(antiga ? 'Refeição atualizada' : `${TIPOS[reg.tipo][1]} salvo · ${fmtN(total(itens).kcal)} kcal`);
-    rascunho = null; erro = ''; entrada = { tipo: tipoPadrao(), texto: '', imagem: null, mini: null };
+    rascunho = null; erro = ''; entrada = { tipo: tipoPadrao(), texto: '', imagens: [], minis: [] };
     pagina();
   }
 
@@ -767,7 +778,8 @@
       pararVoz();
       const r = diario().find(x => x.id === b.dataset.editar);
       if (!r) return;
-      rascunho = { ...r, editId: r.id, itens: r.itens.map(i => ({ ...i })), mini: fotos()[r.id] || null, observacoes: '', confianca: null };
+      const mini = fotos()[r.id] || null;
+      rascunho = { ...r, editId: r.id, itens: r.itens.map(i => ({ ...i })), mini, minis: mini ? [mini] : [], imagens: [], observacoes: '', confianca: null };
       erro = ''; pagina(); $('.dieta-add').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }));
 
@@ -778,7 +790,7 @@
   }
 
   function ligarEntrada() {
-    const atualizarBotao = () => { const b = $('#d-analisar'); if (b && !carregando) b.disabled = !window.SYNC?.usuario || (!entrada.imagem && entrada.texto.trim().length < 3); };
+    const atualizarBotao = () => { const b = $('#d-analisar'); if (b && !carregando) b.disabled = !window.SYNC?.usuario || (!entrada.imagens.length && entrada.texto.trim().length < 3); };
     $$('[data-tipo]').forEach(b => b.addEventListener('click', () => { entrada.tipo = b.dataset.tipo; $$('[data-tipo]').forEach(x => x.classList.toggle('ativo', x === b)); }));
     $('#d-texto').addEventListener('input', ev => { entrada.texto = ev.target.value; atualizarBotao(); });
     montarVoz({
@@ -787,30 +799,39 @@
     });
     const aoEscolherFoto = async ev => {
       pararVoz();
-      const arq = ev.target.files?.[0];
+      const arquivos = [...(ev.target.files || [])];
       ev.target.value = ''; // permite tirar/escolher a mesma foto de novo
-      if (!arq) return;
-      try {
-        const img = await carregarImagem(arq);
-        entrada.imagem = paraIA(img); entrada.mini = miniatura(img); erro = '';
-      } catch (e) { erro = e.message; }
+      if (!arquivos.length) return;
+      erro = '';
+      for (const arq of arquivos) {
+        if (entrada.imagens.length >= MAX_FOTOS) { erro = `Máximo de ${MAX_FOTOS} fotos por refeição.`; break; }
+        try {
+          const img = await carregarImagem(arq);
+          entrada.imagens.push(paraIA(img));
+          entrada.minis.push(miniatura(img));
+        } catch (e) { erro = e.message; break; }
+      }
       pagina();
     };
     // Dois inputs: #d-camera abre a câmera (capture) e #d-arquivo a galeria/arquivos
     $('#d-camera').addEventListener('change', aoEscolherFoto);
     $('#d-arquivo').addEventListener('change', aoEscolherFoto);
-    $('#d-trocar')?.addEventListener('click', () => $('#d-camera').click());
-    $('#d-analisar').addEventListener('click', () => { pararVoz(); rascunho = null; analisar(entrada.texto.trim(), entrada.imagem); });
+    $$('[data-remover-foto]').forEach(b => b.addEventListener('click', () => {
+      const i = +b.dataset.removerFoto;
+      entrada.imagens.splice(i, 1); entrada.minis.splice(i, 1); erro = ''; pagina();
+    }));
+    $('#d-analisar').addEventListener('click', () => { pararVoz(); rascunho = null; analisar(entrada.texto.trim(), entrada.imagens); });
     $('#d-manual').addEventListener('click', () => {
       pararVoz();
-      rascunho = { tipo: entrada.tipo, titulo: '', itens: [novoItem()], origem: 'manual', mini: entrada.mini };
+      rascunho = { tipo: entrada.tipo, titulo: '', itens: [novoItem()], origem: 'manual', mini: entrada.minis[0] || null };
       erro = ''; pagina(); $('[data-c="nome"]')?.focus();
     });
     $$('[data-repetir]').forEach(b => b.addEventListener('click', () => {
       pararVoz();
       const r = diario().find(x => x.id === b.dataset.repetir);
       if (!r) return;
-      rascunho = { tipo: entrada.tipo, titulo: r.titulo, itens: r.itens.map(i => ({ ...i })), origem: r.origem, mini: fotos()[r.id] || null };
+      const mini = fotos()[r.id] || null;
+      rascunho = { tipo: entrada.tipo, titulo: r.titulo, itens: r.itens.map(i => ({ ...i })), origem: r.origem, mini, minis: mini ? [mini] : [], imagens: [] };
       erro = ''; pagina();
     }));
   }
@@ -864,7 +885,7 @@
       const corr = (r.correcao || '').trim();
       if (!corr) return $('#r-correcao')?.focus();
       pararVoz();
-      analisar([r.texto, corr].filter(Boolean).join('\n'), r.imagem || null);
+      analisar([r.texto, corr].filter(Boolean).join('\n'), r.imagens || []);
     });
     $('#r-salvar').addEventListener('click', salvarRascunho);
     $('#r-cancelar').addEventListener('click', () => { pararVoz(); rascunho = null; erro = ''; pagina(); });

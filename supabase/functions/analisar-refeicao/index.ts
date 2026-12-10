@@ -1,10 +1,11 @@
-// Atlas Muscular: estima calorias e macros de uma refeição a partir de uma foto (e/ou descrição em texto).
+// Atlas Muscular: estima calorias e macros de uma refeição a partir de até 3 fotos (e/ou descrição em texto).
 // Usa os mesmos segredos de "gerar-treino": OPENAI_API_KEY (prioridade; modelo em OPENAI_MODEL) ou ANTHROPIC_API_KEY.
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const LIMITE_DIARIO = 30; // análises por usuário a cada 24 h
 const MAX_IMAGEM = 2_000_000; // caracteres do data URL (~1,5 MB)
+const MAX_FOTOS = 3; // a mesma refeição em ângulos diferentes
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -14,18 +15,19 @@ const CORS = {
 const json = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
-const SYSTEM = `Você é um nutricionista que estima, em português do Brasil, as calorias e os macronutrientes de refeições a partir de fotos e descrições, para o diário alimentar do site Atlas Muscular.
+const SYSTEM = `Você é um nutricionista que estima, em português do Brasil, as calorias e os macronutrientes de refeições a partir de uma ou mais fotos e descrições, para o diário alimentar do site Atlas Muscular.
 
 Como estimar:
 - Identifique cada alimento visível separadamente (ex.: arroz, feijão, bife, salada, molho, bebida).
 - Estime a porção em gramas (ou ml para bebidas, tratando 1 ml ≈ 1 g) usando referências da foto: tamanho do prato (~26 cm), talheres, copos, mãos, embalagens.
+- Quando houver mais de uma foto, trate todas como a mesma refeição em ângulos diferentes: combine as informações, use a melhor foto para estimar cada porção e NÃO conte o mesmo alimento duas vezes.
 - Considere o preparo provável e inclua gordura de cocção quando o alimento parecer frito, refogado ou com molho. Prefira valores típicos da culinária brasileira (tabela TACO como referência).
-- Se a pessoa descrever a refeição ou corrigir porções no texto, o texto prevalece sobre o que a foto sugere.
+- Se a pessoa descrever a refeição ou corrigir porções no texto, o texto prevalece sobre o que as fotos sugerem.
 - "porcao" é uma medida caseira curta, como "4 colheres de sopa", "1 concha média", "1 unidade", "1 copo (200 ml)".
 - kcal deve ser coerente com os macros (proteína 4, carboidrato 4, gordura 9 kcal/g; álcool 7 kcal/g quando houver).
-- "confianca": alta se os alimentos e porções estão claros; media no caso comum; baixa se a foto está ruim, a comida está escondida ou há muitos ingredientes misturados.
+- "confianca": alta se os alimentos e porções estão claros; media no caso comum; baixa se as fotos estão ruins, a comida está escondida ou há muitos ingredientes misturados. Com mais de uma foto, a confiança tende a ser maior.
 - Em "observacoes", 1 a 2 frases curtas: o que mais pode mudar a estimativa (óleo, molho, açúcar escondido, tamanho real). Nada de sermão nem julgamento sobre a comida.
-- Se a imagem não mostrar comida nem bebida, responda nao_e_comida = true e itens vazio.
+- Se nenhuma foto mostrar comida nem bebida, responda nao_e_comida = true e itens vazio.
 - Nada de markdown.`;
 
 const ITEM = {
@@ -56,13 +58,15 @@ const SCHEMA = {
 };
 
 type Resultado = { texto: string } | { erro: string; status: number };
-const RECUSA = { erro: "A IA não conseguiu analisar essa imagem. Tente outra foto.", status: 422 };
+const RECUSA = { erro: "A IA não conseguiu analisar as fotos. Tente outras imagens.", status: 422 };
 
-async function viaOpenAI(chave: string, pedido: string, imagem: string | null): Promise<Resultado> {
+async function viaOpenAI(chave: string, pedido: string, imagens: string[]): Promise<Resultado> {
   const modelo = Deno.env.get("OPENAI_MODEL") || "gpt-5-mini";
   const raciocinio = /^(gpt-5|o\d)/.test(modelo);
-  const conteudo: unknown[] = [{ type: "text", text: pedido }];
-  if (imagem) conteudo.unshift({ type: "image_url", image_url: { url: imagem, detail: "high" } });
+  const conteudo: unknown[] = [
+    ...imagens.map((url) => ({ type: "image_url", image_url: { url, detail: "high" } })),
+    { type: "text", text: pedido },
+  ];
   let res: Response;
   try {
     res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -89,14 +93,15 @@ async function viaOpenAI(chave: string, pedido: string, imagem: string | null): 
   return { texto: escolha?.message?.content ?? "" };
 }
 
-async function viaClaude(chave: string, pedido: string, imagem: string | null): Promise<Resultado> {
+async function viaClaude(chave: string, pedido: string, imagens: string[]): Promise<Resultado> {
   const client = new Anthropic({ apiKey: chave });
   // deno-lint-ignore no-explicit-any
-  const conteudo: any[] = [{ type: "text", text: pedido }];
-  if (imagem) {
+  const conteudo: any[] = [];
+  for (const imagem of imagens) {
     const [, tipo, dados] = imagem.match(/^data:(image\/(?:jpeg|png|webp));base64,(.+)$/) ?? [];
-    conteudo.unshift({ type: "image", source: { type: "base64", media_type: tipo, data: dados } });
+    if (tipo && dados) conteudo.push({ type: "image", source: { type: "base64", media_type: tipo, data: dados } });
   }
+  conteudo.push({ type: "text", text: pedido });
   let r;
   try {
     r = await client.beta.messages.create({
@@ -145,26 +150,37 @@ Deno.serve(async (req) => {
   // 3) Pedido
   let b: Record<string, unknown>;
   try { b = await req.json(); } catch { return json({ erro: "Pedido inválido." }, 400); }
-  const imagem = typeof b.imagem === "string" && b.imagem ? b.imagem : null;
+  // Aceita a lista nova "imagens" (1 a 3) e, por compatibilidade, o campo antigo "imagem".
+  const brutas: unknown[] = Array.isArray(b.imagens) ? b.imagens : typeof b.imagem === "string" && b.imagem ? [b.imagem] : [];
+  const imagens = brutas
+    .filter((x): x is string => typeof x === "string" && x.length > 0)
+    .slice(0, MAX_FOTOS);
   const texto = String(b.texto ?? "").slice(0, 600).trim();
-  if (imagem && (imagem.length > MAX_IMAGEM || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(imagem))) {
-    return json({ erro: "Imagem inválida ou grande demais." }, 400);
+  for (const imagem of imagens) {
+    if (imagem.length > MAX_IMAGEM || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(imagem)) {
+      return json({ erro: "Imagem inválida ou grande demais." }, 400);
+    }
   }
-  if (!imagem && texto.length < 3) return json({ erro: "Envie uma foto ou descreva a refeição." }, 400);
+  if (!imagens.length && texto.length < 3) return json({ erro: "Envie pelo menos uma foto ou descreva a refeição." }, 400);
   const tipo = String(b.tipo ?? "").slice(0, 20);
   const pedido = [
-    imagem ? "Estime as calorias e os macros da refeição na foto." : "Estime as calorias e os macros da refeição descrita (sem foto).",
+    imagens.length > 1
+      ? `Estime as calorias e os macros da refeição usando as ${imagens.length} fotos (ângulos diferentes da mesma refeição).`
+      : imagens.length === 1
+        ? "Estime as calorias e os macros da refeição na foto."
+        : "Estime as calorias e os macros da refeição descrita (sem foto).",
+    imagens.length > 1 && "Combine as fotos: não conte o mesmo alimento duas vezes; use a melhor foto para estimar cada porção.",
     tipo && `Refeição: ${tipo}.`,
     texto && `Descrição ou correções da pessoa: ${texto}`,
   ].filter(Boolean).join("\n");
 
   // 4) IA
-  const r = chaveOpenAI ? await viaOpenAI(chaveOpenAI, pedido, imagem) : await viaClaude(chave!, pedido, imagem);
+  const r = chaveOpenAI ? await viaOpenAI(chaveOpenAI, pedido, imagens) : await viaClaude(chave!, pedido, imagens);
   if ("erro" in r) return json({ erro: r.erro }, r.status);
 
   let ref;
   try { ref = JSON.parse(r.texto); } catch { return json({ erro: "Resposta da IA veio incompleta. Tente de novo." }, 502); }
-  if (ref.nao_e_comida) return json({ erro: "Não encontrei comida nessa foto. Tente outra imagem ou descreva a refeição." }, 422);
+  if (ref.nao_e_comida) return json({ erro: "Não encontrei comida nas fotos. Tente outra imagem ou descreva a refeição." }, 422);
   ref.itens = (Array.isArray(ref.itens) ? ref.itens : []).slice(0, 25).map((it: Record<string, unknown>) => ({
     nome: String(it.nome ?? "").slice(0, 80) || "Alimento",
     porcao: String(it.porcao ?? "").slice(0, 60),
