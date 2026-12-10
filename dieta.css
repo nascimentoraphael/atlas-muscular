@@ -37,7 +37,12 @@
 .dieta-foto-ic { font-size: 34px; }
 .dieta-foto.com-foto { padding: 0; border-style: solid; overflow: hidden; }
 .dieta-foto img { width: 100%; max-height: 280px; object-fit: cover; display: block; }
-.dieta-trocar { margin-bottom: 10px; }
+.dieta-foto-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: -2px 0 10px; }
+.dieta-foto-acoes .btn { margin: 0; }
+/* Input de arquivo funcional porém invisível. Não use display:none/hidden: em alguns
+   Android/tablets e WebViews o seletor (e a câmera) deixa de abrir. */
+.arquivo-oculto { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
 .dieta-add textarea { margin-bottom: 12px; resize: vertical; }
 .dieta-voz { position: relative; margin-bottom: 12px; }
 .dieta-voz textarea { margin-bottom: 0; padding-right: 46px; }

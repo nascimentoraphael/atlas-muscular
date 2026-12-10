@@ -391,11 +391,15 @@
     const recentes = [...new Map(diario().slice().sort((a, b) => b.criado - a.criado).map(r => [r.titulo, r])).values()].slice(0, 6);
     return `<h3>Adicionar refeição</h3>
       <div class="segmentado seg-peq dieta-tipos">${Object.entries(TIPOS).map(([k, [ic, n]]) => `<button data-tipo="${k}" class="${entrada.tipo === k ? 'ativo' : ''}">${ic} ${n}</button>`).join('')}</div>
-      <label class="dieta-foto ${entrada.imagem ? 'com-foto' : ''}" for="d-arquivo">
-        ${entrada.imagem ? `<img src="${entrada.imagem}" alt="Foto da refeição">` : `<span class="dieta-foto-ic">📷</span><b>Tirar ou escolher foto do prato</b><small class="muted">A IA identifica os alimentos e estima calorias e macros</small>`}
+      <label class="dieta-foto ${entrada.imagem ? 'com-foto' : ''}" for="d-camera">
+        ${entrada.imagem ? `<img src="${entrada.imagem}" alt="Foto da refeição">` : `<span class="dieta-foto-ic">📷</span><b>Tirar foto do prato</b><small class="muted">Abre a câmera do aparelho. A IA identifica os alimentos e estima calorias e macros</small>`}
       </label>
-      <input type="file" id="d-arquivo" accept="image/*" hidden>
-      ${entrada.imagem ? '<button class="btn btn-peq dieta-trocar" id="d-trocar">Trocar foto</button>' : ''}
+      <input type="file" id="d-camera" class="arquivo-oculto" accept="image/*" capture="environment">
+      <input type="file" id="d-arquivo" class="arquivo-oculto" accept="image/*">
+      <div class="dieta-foto-acoes">
+        <label class="btn btn-peq" for="d-arquivo">🖼️ Escolher imagem</label>
+        ${entrada.imagem ? '<button class="btn btn-peq" id="d-trocar">📷 Trocar foto</button>' : ''}
+      </div>
       <label class="rotulo" for="d-texto">${entrada.imagem ? 'Detalhes que ajudam (opcional)' : 'Ou descreva o que comeu'}</label>
       <div class="dieta-voz">
         <textarea id="d-texto" class="campo-txt" rows="2" maxlength="600" placeholder="${entrada.imagem ? 'Ex.: frito no azeite, o copo é de suco de laranja sem açúcar' : 'Ex.: 2 ovos mexidos, 1 pão francês com manteiga e café com leite'}">${esc(entrada.texto)}</textarea>
@@ -781,17 +785,21 @@
       mic: '#d-voz', dica: '#d-voz-dica', ta: '#d-texto', label: 'refeição por voz',
       get: () => entrada.texto, set: v => { entrada.texto = v; }, aoAtualizar: atualizarBotao,
     });
-    $('#d-trocar')?.addEventListener('click', () => $('#d-arquivo').click());
-    $('#d-arquivo').addEventListener('change', async ev => {
+    const aoEscolherFoto = async ev => {
       pararVoz();
       const arq = ev.target.files?.[0];
+      ev.target.value = ''; // permite tirar/escolher a mesma foto de novo
       if (!arq) return;
       try {
         const img = await carregarImagem(arq);
         entrada.imagem = paraIA(img); entrada.mini = miniatura(img); erro = '';
       } catch (e) { erro = e.message; }
       pagina();
-    });
+    };
+    // Dois inputs: #d-camera abre a câmera (capture) e #d-arquivo a galeria/arquivos
+    $('#d-camera').addEventListener('change', aoEscolherFoto);
+    $('#d-arquivo').addEventListener('change', aoEscolherFoto);
+    $('#d-trocar')?.addEventListener('click', () => $('#d-camera').click());
     $('#d-analisar').addEventListener('click', () => { pararVoz(); rascunho = null; analisar(entrada.texto.trim(), entrada.imagem); });
     $('#d-manual').addEventListener('click', () => {
       pararVoz();
