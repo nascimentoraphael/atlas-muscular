@@ -986,5 +986,5 @@
   }
 
   window.EXTRA.rotas.dieta = pagina;
-  window.DIETA = { meta, metaAgua, aguaDia, totalDia, diaDe };
+  window.DIETA = { meta, metaAgua, aguaDia, totalDia, diaDe, _teste: { sequenciaAgua, AGUA_CONQUISTAS, somaDias, somarAgua, config } };
 })();

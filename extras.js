@@ -1290,6 +1290,7 @@
     graficoLinha,
     exercicio(e, el) { montarVideo(e, el); progressoExercicio(e, el); },
     rotas: { treinar: paginaTreinar, progresso: paginaProgresso, historico: paginaHistorico, planos: paginaPlanos, config: paginaConfig },
+    _teste: { e1rm, volumeDe, volumeReg, seriesTotais, recordes, historicoExercicio, sequenciaSemanas, ofensivaTreino, statsGamificacao, inicioSemana, MARCOS_TREINO, MARCOS_PRS, MARCOS_VOLUME },
   };
 
   // Indicador de treino em andamento na navegação
