@@ -372,7 +372,26 @@
     }
     salvarSessao(null);
     location.hash = `#/historico/${reg.id}`;
-    toast(prs.length ? `🏆 ${prs.length} novo(s) recorde(s)!` : 'Treino salvo');
+    const msgs = [];
+    const maxAntes = Math.max(0, ...Object.values(antes).map(r => r.carga?.valor || 0));
+    const maxDepois = Math.max(maxAntes, ...itens.flatMap(it => it.series.map(s => s.carga)));
+    if (maxDepois > maxAntes && maxDepois > 0) {
+      const exId = itens.find(it => it.series.some(s => s.carga === maxDepois))?.exId;
+      msgs.push(`💥 Novo peso máximo: ${fmtN(maxDepois)} kg${exId && porId[exId] ? ` em ${porId[exId].nome}` : ''}!`);
+    }
+    if (prs.length) msgs.push(`🏆 ${prs.length} novo(s) recorde(s) pessoal(is)!`);
+    const of = ofensivaTreino(h);
+    const marcoOf = MARCOS_TREINO.find(([n]) => n === of.atual);
+    if (marcoOf) msgs.push(`${marcoOf[1]} Conquista: ${marcoOf[2]} (${of.atual} dias seguidos)!`);
+    else if (of.atual > 1) msgs.push(`🔥 Ofensiva: ${of.atual} dias seguidos treinando!`);
+    const totalPRs = h.reduce((t, r) => t + (r.prs?.length || 0), 0);
+    const marcoPR = MARCOS_PRS.find(([n]) => n === totalPRs);
+    if (marcoPR && prs.length) msgs.push(`🎖️ Marco de recordes: ${marcoPR[2]}!`);
+    const volTotal = h.reduce((t, r) => t + volumeReg(r), 0);
+    const volAntes = volTotal - volumeReg(reg);
+    const marcoVol = MARCOS_VOLUME.find(([n]) => volTotal >= n && volAntes < n);
+    if (marcoVol) msgs.push(`${marcoVol[1]} Você já levantou ${marcoVol[2]} no total!`);
+    toast(msgs[0] || 'Treino salvo!');
   }
 
   // ---------- Histórico ----------
@@ -535,6 +554,63 @@
     return n;
   }
 
+  // ---------- Gamificação ----------
+  const diaDe = ts => { const d = new Date(ts); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const somaDias = (dia, n) => { const d = new Date(dia + 'T12:00:00'); d.setDate(d.getDate() + n); return diaDe(d); };
+  const MARCOS_TREINO = [[2, '💪', 'Aquecendo', '2 dias seguidos'], [3, '🔥', 'No ritmo', '3 dias seguidos'], [7, '⚡', '1 semana', '7 dias seguidos'], [14, '🏅', '2 semanas', '14 dias seguidos'], [30, '🏆', '30 dias', '30 dias seguidos'], [60, '👑', 'Imparável', '60 dias seguidos']];
+  const MARCOS_PRS = [[1, '🎯', '1º recorde', '1 recorde quebrado'], [5, '🥉', '5 recordes', '5 recordes quebrados'], [10, '🥈', '10 recordes', '10 recordes quebrados'], [25, '🥇', '25 recordes', '25 recordes quebrados'], [50, '💎', '50 recordes', '50 recordes quebrados'], [100, '👑', '100 recordes', '100 recordes quebrados']];
+  const MARCOS_VOLUME = [[1000, '📦', '1 tonelada', '1.000 kg levantados'], [10000, '🚚', '10 toneladas', '10.000 kg levantados'], [50000, '🏗️', '50 toneladas', '50.000 kg levantados'], [100000, '🦣', '100 toneladas', '100.000 kg levantados'], [250000, '🚀', '250 toneladas', '250.000 kg levantados'], [500000, '🌋', '500 toneladas', '500.000 kg levantados']];
+
+  function ofensivaTreino(h) {
+    const dias = new Set(h.map(r => diaDe(r.fim)));
+    const hoje = diaDe(Date.now());
+    const treinouHoje = dias.has(hoje);
+    let atual = 0, d = treinouHoje ? hoje : somaDias(hoje, -1);
+    while (dias.has(d)) { atual++; d = somaDias(d, -1); if (atual > 500) break; }
+    // recorde
+    const ordenados = [...dias].sort();
+    let recorde = 0, cur = 0, ant = null;
+    for (const dia of ordenados) {
+      cur = ant && dia === somaDias(ant, 1) ? cur + 1 : 1;
+      if (cur > recorde) recorde = cur;
+      ant = dia;
+    }
+    const prox = MARCOS_TREINO.find(([n]) => n > atual) || null;
+    return { atual, recorde: Math.max(recorde, atual), treinouHoje, prox, conquistas: MARCOS_TREINO.filter(([n]) => Math.max(recorde, atual) >= n) };
+  }
+
+  function statsGamificacao(h) {
+    const totalPRs = h.reduce((t, r) => t + (r.prs?.length || 0), 0);
+    const volTotal = h.reduce((t, r) => t + volumeReg(r), 0);
+    let maiorCarga = { valor: 0, exId: null, data: 0 };
+    for (const reg of h) for (const it of reg.itens) for (const s of it.series) {
+      if (s.carga > maiorCarga.valor) maiorCarga = { valor: s.carga, exId: it.exId, data: reg.fim, reps: s.reps };
+    }
+    const proxPR = MARCOS_PRS.find(([n]) => n > totalPRs) || null;
+    const proxVol = MARCOS_VOLUME.find(([n]) => n > volTotal) || null;
+    // recordes recentes (últimos PRs)
+    const recentes = [];
+    for (const reg of h) for (const p of (reg.prs || [])) recentes.push({ ...p, data: reg.fim, nome: porId[p.exId]?.nome || p.exId });
+    recentes.sort((a, b) => b.data - a.data);
+    return {
+      totalPRs, volTotal, maiorCarga, recentes: recentes.slice(0, 5),
+      proxPR, proxVol,
+      conquistasPR: MARCOS_PRS.filter(([n]) => totalPRs >= n),
+      conquistasVol: MARCOS_VOLUME.filter(([n]) => volTotal >= n),
+    };
+  }
+
+  function conquistasHTML(marcos, obtidas, atual, prox, rotuloAtual) {
+    const proxPct = prox ? Math.min(100, atual / prox[0] * 100) : 100;
+    const badges = marcos.map(([n, ic, nome, desc]) => {
+      const ok = atual >= n;
+      return `<div class="agua-conq ${ok ? 'ok' : ''}" title="${esc(nome)}: ${esc(desc)}${ok ? ' (conquistado!)' : ''}"><span class="agua-conq-ic">${ic}</span><small>${n >= 1000 ? fmtN(n / 1000) + 'k' : n}</small></div>`;
+    }).join('');
+    const dica = prox ? `Faltam ${fmtN(prox[0] - atual)} para “${prox[2]}”.` : `Você desbloqueou tudo em ${rotuloAtual}. Incrível!`;
+    return `<div class="agua-prox"><div class="agua-prox-barra"><span style="width:${proxPct}%"></span></div><small class="muted">${esc(dica)}</small></div>
+      <div class="agua-conquistas">${badges}</div>`;
+  }
+
   let metrica = 'volume';
   function paginaProgresso() {
     const h = historico();
@@ -551,17 +627,75 @@
     const volTotal = h.reduce((t, r) => t + volumeReg(r), 0);
     const serTotal = h.reduce((t, r) => t + seriesTotais(r), 0);
     const seq = sequenciaSemanas(h);
+    const ofensiva = ofensivaTreino(h);
+    const g = statsGamificacao(h);
     const recs = recordes(h);
     const listaRec = Object.entries(recs).filter(([id]) => porId[id])
       .sort((a, b) => (b[1].e1rm?.valor || 0) - (a[1].e1rm?.valor || 0) || (b[1].reps?.valor || 0) - (a[1].reps?.valor || 0));
+
+    const proxOfPct = ofensiva.prox ? Math.min(100, ofensiva.atual / ofensiva.prox[0] * 100) : 100;
+    const dicaOf = !ofensiva.treinouHoje && ofensiva.atual > 0
+      ? `Treine hoje para manter sua ofensiva de ${ofensiva.atual} ${ofensiva.atual === 1 ? 'dia' : 'dias'}!`
+      : ofensiva.prox ? `Faltam ${ofensiva.prox[0] - ofensiva.atual} ${ofensiva.prox[0] - ofensiva.atual === 1 ? 'dia' : 'dias'} para “${ofensiva.prox[2]}”.`
+      : 'Você desbloqueou todas as ofensivas. Lenda!';
+    const badgesOf = MARCOS_TREINO.map(([n, ic, nome, desc]) => {
+      const ok = ofensiva.recorde >= n;
+      return `<div class="agua-conq ${ok ? 'ok' : ''}" title="${esc(nome)}: ${esc(desc)}${ok ? ' (conquistado!)' : ''}"><span class="agua-conq-ic">${ic}</span><small>${n}d</small></div>`;
+    }).join('');
+
+    const nomeMaior = g.maiorCarga.exId ? porId[g.maiorCarga.exId]?.nome : null;
+    const recentesPR = g.recentes.length ? `<div class="game-recentes">${g.recentes.map(p => `<div class="game-recente"><span class="game-recente-ic">🏆</span><div><b>${esc(p.nome)}</b><small class="muted">${NOME_PR[p.tipo]}: ${p.tipo === 'reps' ? p.valor + ' reps' : fmtN(p.valor) + ' kg'} · ${fmtData(p.data, false)}</small></div></div>`).join('')}</div>` : '<p class="muted" style="margin:8px 0 0">Quebre um recorde no treino para ver aqui.</p>';
 
     el.innerHTML = `
       <div class="cabecalho"><h1>Progresso</h1><span class="contagem">${h.length} treinos registrados</span></div>
       <div class="tiles">
         ${tile('Treinos', h.length)}${tile('Nesta semana', estaSemana)}
-        ${tile('Sequência', seq + (seq === 1 ? ' semana' : ' semanas'), 'com pelo menos 1 treino')}
-        ${tile('Volume total', fmtN(volTotal / 1000, 1) + ' t')}${tile('Séries', serTotal)}
+        ${tile('Sequência', seq + (seq === 1 ? ' semana' : ' semanas'), 'semanas com treino')}
+        ${tile('Volume total', fmtN(volTotal / 1000, 1) + ' t')}${tile('Recordes', g.totalPRs, 'recordes quebrados')}
       </div>
+
+      <div class="prog-grade game-grade">
+        <div class="cartao">
+          <h3>🔥 Ofensiva de treinos</h3>
+          <div class="agua-game-topo">
+            <div class="agua-seq ${ofensiva.atual > 0 ? 'acesa' : ''}">
+              <span class="agua-seq-fogo">${ofensiva.atual > 0 ? '🔥' : '💤'}</span>
+              <div><b>${ofensiva.atual} ${ofensiva.atual === 1 ? 'dia seguido' : 'dias seguidos'}</b><small class="muted">treinando${ofensiva.treinouHoje ? ' · hoje já contou!' : ''}</small></div>
+            </div>
+            <div class="agua-recorde"><small class="muted">Recorde</small><b>🏅 ${ofensiva.recorde}</b></div>
+          </div>
+          <div class="agua-prox"><div class="agua-prox-barra"><span style="width:${proxOfPct}%"></span></div><small class="muted">${esc(dicaOf)}</small></div>
+          <div class="agua-conquistas" aria-label="Conquistas de ofensiva">${badgesOf}</div>
+        </div>
+
+        <div class="cartao">
+          <h3>🏆 Recordes quebrados</h3>
+          <div class="agua-game-topo">
+            <div class="agua-seq ${g.totalPRs > 0 ? 'acesa' : ''}">
+              <span class="agua-seq-fogo">🏆</span>
+              <div><b>${g.totalPRs} ${g.totalPRs === 1 ? 'recorde' : 'recordes'}</b><small class="muted">quebrados no total</small></div>
+            </div>
+            <div class="agua-recorde"><small class="muted">Maior carga</small><b>${g.maiorCarga.valor ? fmtN(g.maiorCarga.valor) + ' kg' : '—'}</b></div>
+          </div>
+          ${nomeMaior ? `<p class="muted" style="margin:6px 0 0">Seu maior peso: <b style="color:var(--txt)">${fmtN(g.maiorCarga.valor)} kg</b> em ${esc(nomeMaior)}.</p>` : ''}
+          ${conquistasHTML(MARCOS_PRS, g.conquistasPR, g.totalPRs, g.proxPR, 'recordes')}
+          ${recentesPR}
+        </div>
+
+        <div class="cartao">
+          <h3>🏋️ Peso levantado</h3>
+          <div class="agua-game-topo">
+            <div class="agua-seq ${volTotal > 0 ? 'acesa' : ''}">
+              <span class="agua-seq-fogo">🏋️</span>
+              <div><b>${fmtN(volTotal / 1000, 1)} t</b><small class="muted">de volume total levantado</small></div>
+            </div>
+            <div class="agua-recorde"><small class="muted">Séries</small><b>${fmtN(serTotal)}</b></div>
+          </div>
+          <p class="muted" style="margin:6px 0 0">Soma de carga × repetições de todos os seus treinos.</p>
+          ${conquistasHTML(MARCOS_VOLUME, g.conquistasVol, Math.round(volTotal), g.proxVol, 'volume')}
+        </div>
+      </div>
+
       <div class="prog-grade">
         <div class="cartao">
           <h3>Por semana <span class="muted">últimas 12</span></h3>
