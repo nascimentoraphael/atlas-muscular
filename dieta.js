@@ -469,11 +469,43 @@
 
   // ---------- Água ----------
   const litros = ml => fmtN(ml / 1000, 2).replace(/,(\d)0$/, ',$1') + ' L';
+  const AGUA_CONQUISTAS = [
+    [3, '💧', 'Hidratado', '3 dias seguidos'],
+    [7, '🌊', '1 semana', '7 dias seguidos'],
+    [14, '🏄', '2 semanas', '14 dias seguidos'],
+    [30, '🏆', '30 dias', '30 dias seguidos'],
+    [60, '💎', '60 dias', '60 dias seguidos'],
+    [100, '👑', '100 dias', '100 dias seguidos'],
+  ];
+  function sequenciaAgua() {
+    const ma = metaAgua().ml, hoje = diaDe(), todos = aguaDias();
+    const bateu = d => num(todos[d]?.ml) >= ma;
+    const bateuHoje = bateu(hoje);
+    let atual = 0, d = bateuHoje ? hoje : somaDias(hoje, -1);
+    while (bateu(d)) { atual++; d = somaDias(d, -1); if (atual > 400) break; }
+    let recorde = 0, cur = 0;
+    for (let i = 400; i >= 0; i--) { const dia = somaDias(hoje, -i); if (bateu(dia)) { cur++; if (cur > recorde) recorde = cur; } else cur = 0; }
+    const prox = AGUA_CONQUISTAS.find(([n]) => n > atual) || null;
+    const conquistas = AGUA_CONQUISTAS.filter(([n]) => recorde >= n);
+    return { atual, recorde: Math.max(recorde, atual), bateuHoje, prox, conquistas };
+  }
   function aguaHTML() {
     const ma = metaAgua(), v = aguaDia(dia), pct = Math.min(100, v / ma.ml * 100), copos = Math.ceil(ma.ml / 250), cheios = Math.floor(v / 250);
     const exp = ma.manual ? 'Meta definida por você.'
       : ma.semPeso ? `Referência geral para adultos. <a href="#" data-agua-meta>Informe seu peso</a> na meta diária para calcular pela sua medida (35 ml por kg).`
       : `35 ml × ${fmtN(ma.peso, 1)} kg = ${litros(ma.base)}${ma.extra ? ` + ${litros(ma.extra)} pelo nível de atividade (${esc(ATIVIDADE[ma.atividade]?.[1].toLowerCase())})` : ''}${ma.ml === ma.piso ? ` (mínimo de referência: ${litros(ma.piso)})` : ''}.`;
+    const seq = sequenciaAgua();
+    const proxPct = seq.prox ? Math.min(100, seq.atual / seq.prox[0] * 100) : 100;
+    const conquistas = AGUA_CONQUISTAS.map(([n, ic, nome, desc]) => {
+      const ok = seq.recorde >= n;
+      return `<div class="agua-conq ${ok ? 'ok' : ''}" title="${esc(nome)}: ${esc(desc)}${ok ? ' (conquistado!)' : ''}">
+        <span class="agua-conq-ic">${ic}</span><small>${n}d</small>
+      </div>`;
+    }).join('');
+    const dicaSeq = !seq.bateuHoje && seq.atual > 0
+      ? `Beba ${litros(ma.ml - v)} hoje para manter sua sequência de ${seq.atual} ${seq.atual === 1 ? 'dia' : 'dias'}!`
+      : seq.prox ? `Faltam ${seq.prox[0] - seq.atual} ${seq.prox[0] - seq.atual === 1 ? 'dia' : 'dias'} para desbloquear “${seq.prox[2]}”.`
+      : 'Você desbloqueou todas as conquistas de água. Incrível!';
     return `<section class="cartao dieta-agua">
       <div class="agua-topo"><h3>💧 Água</h3>
         <div class="agua-valor"><b>${litros(v)}</b> <span class="muted">de ${litros(ma.ml)}</span></div>
@@ -491,6 +523,24 @@
         <button class="btn">+ Adicionar</button>
       </form>
       <p class="muted dieta-dica">${v >= ma.ml ? '✅ Meta de água batida! ' : `Faltam ${litros(ma.ml - v)}. `}${exp} Conta água e outras bebidas sem álcool; beba mais em dias quentes e de treino longo.</p>
+
+      <div class="agua-game">
+        <div class="agua-game-topo">
+          <div class="agua-seq ${seq.atual > 0 ? 'acesa' : ''}">
+            <span class="agua-seq-fogo">${seq.atual > 0 ? '🔥' : '💧'}</span>
+            <div><b>${seq.atual} ${seq.atual === 1 ? 'dia seguido' : 'dias seguidos'}</b><small class="muted">batendo a meta de água${seq.bateuHoje ? ' · hoje já contou!' : ''}</small></div>
+          </div>
+          <div class="agua-recorde" title="Seu maior número de dias seguidos batendo a meta">
+            <small class="muted">Recorde</small><b>🏅 ${seq.recorde}</b>
+          </div>
+        </div>
+        <div class="agua-prox">
+          <div class="agua-prox-barra"><span style="width:${proxPct}%"></span></div>
+          <small class="muted">${esc(dicaSeq)}</small>
+        </div>
+        <div class="agua-conquistas" aria-label="Conquistas de hidratação">${conquistas}</div>
+      </div>
+
       ${editandoAgua ? `<form id="a-form" class="agua-form" novalidate>
         <label class="med-campo"><span>Minha meta <small>ml por dia</small></span><input name="ml" class="campo-txt" inputmode="numeric" value="${ma.manual ? ma.ml : ''}" placeholder="automática: ${fmtN(ma.manual ? 0 : ma.ml)}"></label>
         <p class="aviso erro" id="a-erro" hidden></p>
@@ -501,9 +551,18 @@
   }
 
   function ligarAgua() {
+    const celebrarAgua = (antes, novo, ma) => {
+      if (!(antes < ma.ml && novo >= ma.ml)) return null;
+      const seq = sequenciaAgua();
+      const marco = AGUA_CONQUISTAS.find(([n]) => n === seq.atual);
+      if (marco) return `${marco[1]} Conquista desbloqueada: ${marco[2]} (${seq.atual} dias seguidos)!`;
+      if (seq.atual > 1) return `🔥 Meta batida! ${seq.atual} dias seguidos de hidratação!`;
+      return '💧 Meta de água batida! +1 dia na sequência.';
+    };
     $$('[data-agua]').forEach(b => b.addEventListener('click', () => {
       const ml = +b.dataset.agua, ma = metaAgua(), antes = aguaDia(dia), novo = somarAgua(dia, ml);
-      if (ml > 0 && antes < ma.ml && novo >= ma.ml) AM().toast('💧 Meta de água batida!');
+      const msg = ml > 0 ? celebrarAgua(antes, novo, ma) : null;
+      if (msg) AM().toast(msg);
       pagina();
     }));
     $('#a-outra').addEventListener('submit', ev => {
@@ -511,7 +570,7 @@
       const inp = $('#a-ml'), ml = Math.round(num(inp.value));
       if (!ml || ml > 3000) { AM().toast(ml ? 'Use até 3000 ml por vez' : 'Digite a quantidade em ml'); inp.focus(); return; }
       const ma = metaAgua(), antes = aguaDia(dia), novo = somarAgua(dia, ml);
-      AM().toast(antes < ma.ml && novo >= ma.ml ? '💧 Meta de água batida!' : `+${fmtN(ml)} ml de água`);
+      AM().toast(celebrarAgua(antes, novo, ma) || `+${fmtN(ml)} ml de água`);
       pagina();
     });
     $('#a-ajustar').addEventListener('click', () => { editandoAgua = !editandoAgua; pagina(); $('#a-form input')?.focus(); });

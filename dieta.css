@@ -223,3 +223,28 @@ button.dieta-sem-dia:hover { transform: translateY(-2px); box-shadow: 0 6px 18px
   .sd-cab { grid-row: 1 / span 6; flex-direction: column; gap: 2px; align-items: flex-start; }
   .sd-cab em { margin-left: 0; }
 }
+
+/* Gamificação da água */
+.agua-game { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--borda); }
+.agua-game-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.agua-seq { display: flex; align-items: center; gap: 10px; }
+.agua-seq-fogo { font-size: 28px; line-height: 1; filter: grayscale(.35); transition: transform .2s; }
+.agua-seq.acesa .agua-seq-fogo { filter: none; }
+.agua-seq b { display: block; font-size: 16px; }
+.agua-seq small { display: block; margin-top: 2px; }
+.agua-recorde { text-align: right; }
+.agua-recorde small { display: block; margin-bottom: 2px; }
+.agua-recorde b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.agua-prox { margin-top: 10px; }
+.agua-prox-barra { height: 6px; border-radius: 99px; background: var(--sup2); overflow: hidden; margin-bottom: 6px; }
+.agua-prox-barra span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #f59e0b, #fb7185); transition: width .5s ease; }
+.agua-conquistas { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.agua-conq { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 52px; padding: 8px 6px; border-radius: 12px; border: 1px solid var(--borda); background: var(--sup2); opacity: .45; filter: grayscale(.8); transition: .2s; }
+.agua-conq.ok { opacity: 1; filter: none; background: color-mix(in srgb, #38bdf8 12%, var(--sup)); border-color: color-mix(in srgb, #38bdf8 40%, var(--borda)); }
+.agua-conq-ic { font-size: 20px; line-height: 1; }
+.agua-conq small { font-size: 11px; color: var(--txt2); font-weight: 600; }
+.agua-conq.ok small { color: var(--txt); }
+@media (max-width: 700px) {
+  .agua-conq { min-width: 46px; padding: 6px 4px; }
+  .agua-seq-fogo { font-size: 24px; }
+}
