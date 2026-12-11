@@ -483,3 +483,18 @@ h2.sec { font-size: 18px; margin: 26px 0 12px; display: flex; align-items: cente
 .editando-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
   border-left: 4px solid var(--acento); padding: 10px 14px; }
 @media print { .biset-link, .biset-topo .btn { display: none !important; } }
+
+/* Bloqueio quando deslogado: só a tela de login */
+body.nao-logado .lateral,
+body.nao-logado .topo .busca,
+body.nao-logado .topo .seletor-modelo,
+body.nao-logado .topo .topo-gerador,
+body.nao-logado .topo #tema,
+body.nao-logado .mais-folha { display: none !important; }
+body.nao-logado .principal { margin-left: 0; }
+body.nao-logado .topo { justify-content: space-between; }
+body.nao-logado .topo .marca { margin-right: 0; }
+body.nao-logado #app { padding-top: 24px; }
+@media (max-width: 700px) {
+  body.nao-logado .principal { margin-left: 0; padding-bottom: 0; }
+}

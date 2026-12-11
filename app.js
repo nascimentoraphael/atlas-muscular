@@ -776,10 +776,43 @@
   });
 
   // ---------- Roteador ----------
+  function bloqueioLogin() {
+    const sync = window.SYNC;
+    if (!sync?.configurado) return false;
+    if (!sync.pronto) {
+      app.innerHTML = `<div class="login-wrap"><div class="cartao login"><h1>Carregando…</h1><p class="muted">Verificando sua conta.</p></div></div>`;
+      return true;
+    }
+    if (!sync.usuario) {
+      if (location.hash !== '#/conta' && !location.hash.startsWith('#/conta/')) location.hash = '#/conta';
+      window.EXTRA?.rotas?.conta?.();
+      return true;
+    }
+    return false;
+  }
+
   function render() {
     const [, rota = '', param] = (location.hash.replace(/^#/, '') || '/').split('/');
     const mapaRota = { '': 'inicio', musculo: 'inicio', exercicio: 'exercicios', exercicios: 'exercicios', gerador: 'gerador', treinos: 'treinos', favoritos: 'favoritos', sobre: 'sobre', config: 'sobre', conta: 'conta', perfil: 'conta', treinar: 'treinar', progresso: 'progresso', historico: 'progresso', planos: 'planos', ia: 'ia', medidas: 'medidas', dieta: 'dieta' };
     $$('.lateral nav a').forEach(a => a.classList.toggle('ativo', a.dataset.rota === mapaRota[rota]));
+
+    const rotaConta = rota === 'conta' || rota === 'perfil';
+    if (!rotaConta && bloqueioLogin()) {
+      document.title = 'Entrar — Atlas Muscular';
+      return;
+    }
+    // Mesmo na rota de conta, se estiver deslogado mostra só o login (sem acesso ao app)
+    if (rotaConta && window.SYNC?.configurado && !window.SYNC?.usuario) {
+      if (!window.SYNC.pronto) {
+        app.innerHTML = `<div class="login-wrap"><div class="cartao login"><h1>Carregando…</h1><p class="muted">Verificando sua conta.</p></div></div>`;
+        document.title = 'Entrar — Atlas Muscular';
+        return;
+      }
+      window.EXTRA?.rotas?.conta?.();
+      document.title = 'Entrar — Atlas Muscular';
+      return;
+    }
+
     const p = param && decodeURIComponent(param);
     switch (rota) {
       case '': paginaInicio(); break;

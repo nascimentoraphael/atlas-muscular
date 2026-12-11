@@ -14,6 +14,7 @@
   }) : null;
 
   let usuario = null;
+  let pronto = !configurado; // sem Supabase configurado não há auth para aguardar
   let status = { tipo: 'desligado', msg: '' }; // desligado | ok | pendente | sincronizando | erro | offline
   let aplicando = false;
   let recuperandoSenha = false;
@@ -57,6 +58,7 @@
 
   function definirStatus(tipo, msg = '') {
     status = { tipo, msg };
+    aplicarBloqueio();
     const b = $('#conta-btn');
     if (b) {
       b.dataset.status = tipo;
@@ -212,10 +214,18 @@
   }
 
   // ---------- Sessão ----------
+  const ROTA_LIVRE = rota => rota === 'conta' || rota === 'perfil';
+  function rotaAtual() { return (location.hash.replace(/^#\/?/, '') || '').split('/')[0]; }
+  function aplicarBloqueio() {
+    const bloqueado = configurado && !usuario;
+    document.body.classList.toggle('nao-logado', bloqueado);
+  }
+
   if (sb) {
     sb.auth.onAuthStateChange((evento, sessao) => {
       const antes = usuario?.id;
       usuario = sessao?.user || null;
+      pronto = true;
       if (evento === 'PASSWORD_RECOVERY') { recuperandoSenha = true; location.hash = '#/conta'; }
       // Limpa o ?code= do retorno do login
       const u = new URL(location.href);
@@ -223,10 +233,28 @@
       setTimeout(() => {
         definirStatus(usuario ? 'ok' : 'desligado');
         if (usuario && usuario.id !== antes && Date.now() - ultimaPuxada > 3000) puxar();
-        if (location.hash.startsWith('#/conta') || location.hash.startsWith('#/perfil')) paginaConta();
-        else if (location.hash.startsWith('#/ia')) window.EXTRA.rotas.ia?.();
+        const entrouAgora = !antes && !!usuario;
+        if (!usuario) {
+          if (!ROTA_LIVRE(rotaAtual())) location.hash = '#/conta';
+          else { paginaConta(); window.AM?.render?.(); }
+        } else if (entrouAgora && ROTA_LIVRE(rotaAtual()) && !recuperandoSenha) {
+          location.hash = '#/'; // acabou de entrar: leva para o app
+        } else if (location.hash.startsWith('#/ia')) {
+          window.EXTRA.rotas.ia?.();
+        } else {
+          window.AM?.render?.();
+        }
       }, 0);
     });
+    // Garante liberação mesmo se o evento inicial atrasar/falhar
+    sb.auth.getSession().then(({ data }) => {
+      if (pronto) return;
+      usuario = data?.session?.user || null;
+      pronto = true;
+      definirStatus(usuario ? 'ok' : 'desligado');
+      if (!usuario && !ROTA_LIVRE(rotaAtual())) location.hash = '#/conta';
+      else window.AM?.render?.();
+    }).catch(() => { pronto = true; if (!ROTA_LIVRE(rotaAtual())) location.hash = '#/conta'; else window.AM?.render?.(); });
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && usuario && Date.now() - ultimaPuxada > 30000) puxar();
     });
@@ -396,7 +424,7 @@
   }
 
   window.EXTRA.rotas.conta = window.EXTRA.rotas.perfil = paginaConta;
-  window.SYNC = { configurado, mesclar, sb, get usuario() { return usuario; } };
+  window.SYNC = { configurado, mesclar, sb, get usuario() { return usuario; }, get pronto() { return pronto; } };
   document.addEventListener('DOMContentLoaded', () => definirStatus(status.tipo));
   if (document.readyState !== 'loading') setTimeout(() => definirStatus(status.tipo), 0);
 })();
