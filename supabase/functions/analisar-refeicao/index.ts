@@ -1,5 +1,6 @@
 // Atlas Muscular: estima calorias e macros de uma refeição a partir de até 3 fotos (e/ou descrição em texto).
 // Usa os mesmos segredos de "gerar-treino": OPENAI_API_KEY (prioridade; modelo em OPENAI_MODEL) ou ANTHROPIC_API_KEY.
+// Se o modelo configurado não existir/estiver bloqueado, tenta automaticamente os modelos de reserva com visão.
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -58,10 +59,37 @@ const SCHEMA = {
 };
 
 type Resultado = { texto: string } | { erro: string; status: number };
+type ModeloIndisponivel = { modeloIndisponivel: string };
 const RECUSA = { erro: "A IA não conseguiu analisar as fotos. Tente outras imagens.", status: 422 };
 
-async function viaOpenAI(chave: string, pedido: string, imagens: string[]): Promise<Resultado> {
-  const modelo = Deno.env.get("OPENAI_MODEL") || "gpt-5-mini";
+// Modelos de reserva (todos com suporte a imagem), na ordem em que serão tentados se o
+// modelo configurado em OPENAI_MODEL não existir ou não estiver liberado para a chave.
+const MODELOS_RESERVA = ["gpt-4o-mini", "gpt-4.1-mini", "gpt-5-mini", "gpt-4o"];
+
+function modelosOpenAI(): string[] {
+  const principal = (Deno.env.get("OPENAI_MODEL") || "gpt-5-mini").trim();
+  return [...new Set([principal, ...MODELOS_RESERVA].filter(Boolean))];
+}
+
+// 404 (ou 400/403 citando modelo) costuma significar "modelo não existe / não liberado".
+function modeloIndisponivel(status: number, erro?: { code?: string; message?: string }): boolean {
+  const msg = String(erro?.message ?? "").toLowerCase();
+  if (erro?.code === "model_not_found") return true;
+  if (status === 404) return true;
+  return (status === 400 || status === 403) && /model/.test(msg) &&
+    /(not found|does not exist|not available|not supported|unsupported|invalid|not a chat)/.test(msg);
+}
+
+async function viaOpenAIComFallback(chave: string, pedido: string, imagens: string[]): Promise<Resultado> {
+  for (const modelo of modelosOpenAI()) {
+    const r = await viaOpenAI(chave, pedido, imagens, modelo);
+    if (!("modeloIndisponivel" in r)) return r;
+    console.warn(`OpenAI: modelo "${modelo}" indisponível; tentando o próximo.`);
+  }
+  return { erro: "Nenhum modelo da OpenAI disponível para esta chave. Confira OPENAI_MODEL e as permissões da chave.", status: 502 };
+}
+
+async function viaOpenAI(chave: string, pedido: string, imagens: string[], modelo: string): Promise<Resultado | ModeloIndisponivel> {
   const raciocinio = /^(gpt-5|o\d)/.test(modelo);
   const conteudo: unknown[] = [
     ...imagens.map((url) => ({ type: "image_url", image_url: { url, detail: "high" } })),
@@ -83,9 +111,10 @@ async function viaOpenAI(chave: string, pedido: string, imagens: string[]): Prom
     return { erro: "Não foi possível falar com a IA.", status: 502 };
   }
   const corpo = await res.json().catch(() => ({}));
+  if (modeloIndisponivel(res.status, corpo?.error)) return { modeloIndisponivel: modelo };
   if (res.status === 429) return { erro: "A IA está ocupada ou sem créditos. Tente em alguns segundos.", status: 429 };
   if (!res.ok) {
-    console.error("OpenAI", res.status, corpo?.error?.message);
+    console.error("OpenAI", modelo, res.status, corpo?.error?.message);
     return { erro: `Erro da IA (${res.status}).`, status: 502 };
   }
   const escolha = corpo.choices?.[0];
@@ -175,7 +204,7 @@ Deno.serve(async (req) => {
   ].filter(Boolean).join("\n");
 
   // 4) IA
-  const r = chaveOpenAI ? await viaOpenAI(chaveOpenAI, pedido, imagens) : await viaClaude(chave!, pedido, imagens);
+  const r = chaveOpenAI ? await viaOpenAIComFallback(chaveOpenAI, pedido, imagens) : await viaClaude(chave!, pedido, imagens);
   if ("erro" in r) return json({ erro: r.erro }, r.status);
 
   let ref;

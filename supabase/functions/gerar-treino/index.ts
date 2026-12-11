@@ -92,11 +92,38 @@ const lista = (v: unknown, validos: Record<string, string>) =>
   (Array.isArray(v) ? v : []).filter((x) => typeof x === "string" && x in validos);
 
 type Resultado = { texto: string } | { erro: string; status: number };
+type ModeloIndisponivel = { modeloIndisponivel: string };
 const GRANDE = { erro: "O treino ficou grande demais. Peça menos dias ou menos exercícios.", status: 422 };
 const RECUSA = { erro: "A IA não pôde montar esse treino. Reformule o pedido.", status: 422 };
 
-async function viaOpenAI(chave: string, pedido: string): Promise<Resultado> {
-  const modelo = Deno.env.get("OPENAI_MODEL") || "gpt-5-mini";
+// Modelos de reserva na ordem em que serão tentados se o modelo configurado em
+// OPENAI_MODEL não existir ou não estiver liberado para a chave.
+const MODELOS_RESERVA = ["gpt-4o-mini", "gpt-4.1-mini", "gpt-5-mini", "gpt-4o"];
+
+function modelosOpenAI(): string[] {
+  const principal = (Deno.env.get("OPENAI_MODEL") || "gpt-5-mini").trim();
+  return [...new Set([principal, ...MODELOS_RESERVA].filter(Boolean))];
+}
+
+// 404 (ou 400/403 citando modelo) costuma significar "modelo não existe / não liberado".
+function modeloIndisponivel(status: number, erro?: { code?: string; message?: string }): boolean {
+  const msg = String(erro?.message ?? "").toLowerCase();
+  if (erro?.code === "model_not_found") return true;
+  if (status === 404) return true;
+  return (status === 400 || status === 403) && /model/.test(msg) &&
+    /(not found|does not exist|not available|not supported|unsupported|invalid|not a chat)/.test(msg);
+}
+
+async function viaOpenAIComFallback(chave: string, pedido: string): Promise<Resultado> {
+  for (const modelo of modelosOpenAI()) {
+    const r = await viaOpenAI(chave, pedido, modelo);
+    if (!("modeloIndisponivel" in r)) return r;
+    console.warn(`OpenAI: modelo "${modelo}" indisponível; tentando o próximo.`);
+  }
+  return { erro: "Nenhum modelo da OpenAI disponível para esta chave. Confira OPENAI_MODEL e as permissões da chave.", status: 502 };
+}
+
+async function viaOpenAI(chave: string, pedido: string, modelo: string): Promise<Resultado | ModeloIndisponivel> {
   const raciocinio = /^(gpt-5|o\d)/.test(modelo);
   let res: Response;
   try {
@@ -114,9 +141,10 @@ async function viaOpenAI(chave: string, pedido: string): Promise<Resultado> {
     return { erro: "Não foi possível falar com a IA.", status: 502 };
   }
   const corpo = await res.json().catch(() => ({}));
+  if (modeloIndisponivel(res.status, corpo?.error)) return { modeloIndisponivel: modelo };
   if (res.status === 429) return { erro: "A IA está ocupada ou sem créditos. Tente em alguns segundos.", status: 429 };
   if (!res.ok) {
-    console.error("OpenAI", res.status, corpo?.error?.message);
+    console.error("OpenAI", modelo, res.status, corpo?.error?.message);
     return { erro: `Erro da IA (${res.status}).`, status: 502 };
   }
   const escolha = corpo.choices?.[0];
@@ -188,7 +216,7 @@ Deno.serve(async (req) => {
   ].filter(Boolean).join("\n");
 
   // 4) IA
-  const r = chaveOpenAI ? await viaOpenAI(chaveOpenAI, pedido) : await viaClaude(chave!, pedido);
+  const r = chaveOpenAI ? await viaOpenAIComFallback(chaveOpenAI, pedido) : await viaClaude(chave!, pedido);
   if ("erro" in r) return json({ erro: r.erro }, r.status);
   const texto = r.texto;
 
