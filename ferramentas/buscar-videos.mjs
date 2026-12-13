@@ -64,13 +64,30 @@ const tokensDe = txt => norm(txt).replace(/\(.*?\)/g, ' ').split(/[^a-z0-9]+/).f
 const VOCAB = new Set(EXERCICIOS.flatMap(e => tokensDe(e.nome)));
 const temPalavra = (t, w) => new RegExp(`(^|[^a-z])${w}([^a-z]|$)`).test(t);
 
+// Vários exercícios só têm tutoriais em inglês (ex.: medicine ball). Sem isso o
+// título em inglês nunca casaria com o nome em português e a nota ficaria negativa.
+// A chave é o token do nome em português; os valores são os equivalentes em inglês.
+const ALIASES = {
+  arremesso: ['throw', 'pass'],
+  bola: ['ball'],
+  medicinal: ['medicine', 'med ball', 'medball'],
+  peito: ['chest'],
+  pinca: ['pinch'],
+  anilha: ['anilhas', 'plate'],
+  anilhas: ['anilha', 'plate'],
+  rolo: ['foam roll', 'foam roller', 'roller'],
+  espuma: ['foam'],
+  panturrilha: ['calf', 'calves'],
+};
+const casaTermo = (t, w) => t.includes(w) || (ALIASES[w] || []).some(a => t.includes(a));
+
 const ehFem = v => /(^|[^a-z])(mulher|mulheres|feminin\w*|garota|girl|women|female)([^a-z]|$)/.test(norm(v.titulo + ' ' + v.canal))
   || NOMES_F.some(w => temPalavra(norm(v.canal), w));
 
 function nota(v, ex, genero, evitarId) {
   const t = norm(v.titulo + ' ' + v.canal), canal = norm(v.canal), nomeEx = norm(ex.nome);
   const tokens = nomeEx.replace(/\(.*?\)/g, ' ').split(/[^a-z0-9]+/).filter(w => w.length > 2 && !PALAVRAS_VAZIAS.has(w));
-  const acerto = tokens.filter(w => t.includes(w)).length / Math.max(1, tokens.length);
+  const acerto = tokens.filter(w => casaTermo(t, w)).length / Math.max(1, tokens.length);
   let n = acerto * 50;
   if (acerto < 0.5) n -= 15;
   // Palavras de outros exercícios da biblioteca que não fazem parte deste (ex.: "francês" em tríceps na corda)
@@ -110,8 +127,10 @@ const BUSCA = {
   'hundred': 'hundred pilates exercício abdominal cem',
   'slam-com-bola-medicinal': 'medicine ball slam arremessar bola medicinal no chão',
   'kettlebell-gorilla-row': 'gorilla row kettlebell remada',
-  'arremesso-de-bola-medicinal-no-peito': 'chest pass arremesso de peito bola medicinal',
-  'pinca-com-anilhas': 'plate pinch pegada em pinça anilhas antebraço',
+  'arremesso-de-bola-medicinal-no-peito': 'medicine ball chest pass',
+  'pinca-com-anilhas': 'pegada em pinça com anilhas',
+  'rolo-de-espuma-no-quadriceps': 'liberação miofascial com rolo no quadríceps',
+  'liberacao-de-panturrilha-com-bola': 'liberação miofascial panturrilha com bolinha',
   'paralelas': 'mergulho nas paralelas dips tríceps',
   'rosca-no-cabo': 'rosca bíceps na polia baixa barra',
   'hiperextensao-lombar': 'hiperextensão lombar banco romano',
