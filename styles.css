@@ -243,6 +243,12 @@ h2.sec { font-size: 18px; margin: 26px 0 12px; display: flex; align-items: cente
 .series-tab tr.feito td { background: color-mix(in srgb, #2fbf71 14%, var(--sup)); }
 .check { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--borda); background: var(--sup2); font-weight: 700; color: var(--txt2); }
 .check.on { background: #2fbf71; border-color: #2fbf71; color: #fff; }
+.rolagem-x { overflow-x: auto; }
+.series-esteira input { width: 64px; }
+.series-esteira th small { font-weight: 400; }
+.crono { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 82px; padding: 7px 10px; border: 1px solid var(--borda); border-radius: 9px; background: var(--sup2); color: var(--txt); font: inherit; font-variant-numeric: tabular-nums; }
+.crono.rodando { border-color: var(--acento); color: var(--acento); }
+.crono-t { font-weight: 700; }
 .add-ex { max-width: 860px; margin-top: 14px; }
 .add-ex input, .campo-txt { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--borda); background: var(--sup2); color: var(--txt); font: inherit; }
 .add-ex-res { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }

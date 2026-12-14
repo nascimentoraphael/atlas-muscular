@@ -68,6 +68,29 @@ test('historicoExercicio retorna sessões ordenadas com métricas', () => {
   assert.equal(hx[1].cargaMax, 100);
 });
 
+test('esteira usa velocidade, inclinação e tempo em vez de carga/reps', () => {
+  const h = [{
+    id: 'a', fim: diaMs('2026-06-01'),
+    itens: [{ exId: 'corrida-na-esteira', series: [
+      { carga: 0, reps: 0, velocidade: 8, inclinacao: 2, tempo: 600 },
+      { carga: 0, reps: 0, velocidade: 10, inclinacao: 5, tempo: 900 },
+    ] }],
+  }];
+  const { historicoExercicio, ehEsteira, distanciaReg, tempoReg, volumeReg } = carregarExtras(h);
+  assert.ok(ehEsteira('corrida-na-esteira'));
+  const hx = historicoExercicio('corrida-na-esteira')[0];
+  assert.equal(hx.cargaMax, 0);
+  assert.equal(hx.repsMax, 0);
+  assert.equal(hx.velMax, 10);
+  assert.equal(hx.inclMax, 5);
+  assert.equal(hx.tempoTotal, 1500);
+  assert.equal(volumeReg(h[0]), 0);
+  assert.equal(tempoReg(h[0]), 1500);
+  const esperado = (8 * 600 + 10 * 900) / 3600; // km
+  assert.ok(Math.abs(hx.distancia - esperado) < 0.001);
+  assert.ok(Math.abs(distanciaReg(h[0]) - esperado) < 0.001);
+});
+
 test('sequenciaSemanas conta semanas consecutivas com treino', () => {
   const { sequenciaSemanas, inicioSemana } = carregarExtras();
   const base = inicioSemana(Date.now()); // início da semana atual

@@ -4,6 +4,11 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const porId = Object.fromEntries(EXERCICIOS.map(e => [e.id, e]));
+  // Exercícios de esteira não usam carga/repetições: registram velocidade, inclinação e tempo.
+  const CARDIO_ESTEIRA = new Set(['corrida-na-esteira']);
+  const ehEsteira = exId => CARDIO_ESTEIRA.has(exId);
+  const serieEsteira = s => s.velocidade != null || s.tempo != null;
+  const temDadosEsteira = it => ehEsteira(it.exId) && it.series.some(serieEsteira);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const ler = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -19,6 +24,9 @@
   const fmtDur = min => min >= 60 ? `${Math.floor(min / 60)}h ${String(min % 60).padStart(2, '0')}min` : `${min} min`;
   const fmtRelogio = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(ss).padStart(2, '0'); };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const tempoSerie = s => num(s.tempo) + (s.inicio ? (Date.now() - s.inicio) / 1000 : 0); // segundos, inclui cronômetro em andamento
+  const pararCrono = s => { s.tempo = Math.max(1, Math.round(tempoSerie(s))); s.inicio = 0; };
+  const distanciaSerie = s => (num(s.velocidade) * num(s.tempo)) / 3600; // km
 
   // ---------- Dados ----------
   const historico = () => ler('am.historico', []);
@@ -27,9 +35,12 @@
   const salvarSessao = s => s ? gravar('am.sessao', s) : localStorage.removeItem('am.sessao');
 
   const e1rm = (carga, reps) => (carga > 0 && reps > 0) ? (reps === 1 ? carga : carga * (1 + reps / 30)) : 0;
-  const volumeDe = series => series.reduce((t, s) => t + s.carga * s.reps, 0);
+  const volumeDe = series => series.reduce((t, s) => t + num(s.carga) * num(s.reps), 0);
   const seriesTotais = reg => reg.itens.reduce((t, it) => t + it.series.length, 0);
   const volumeReg = reg => reg.itens.reduce((t, it) => t + volumeDe(it.series), 0);
+  const distanciaDe = series => series.reduce((t, s) => t + distanciaSerie(s), 0);
+  const distanciaReg = reg => reg.itens.reduce((t, it) => t + (ehEsteira(it.exId) ? distanciaDe(it.series) : 0), 0);
+  const tempoReg = reg => reg.itens.reduce((t, it) => t + (ehEsteira(it.exId) ? it.series.reduce((u, s) => u + num(s.tempo), 0) : 0), 0);
 
   // Desempenho por sessão de um exercício (ordem cronológica)
   function historicoExercicio(exId, h = historico()) {
@@ -38,10 +49,14 @@
       if (it.exId !== exId || !it.series.length) continue;
       out.push({
         data: reg.fim, regId: reg.id, series: it.series,
-        cargaMax: Math.max(...it.series.map(s => s.carga)),
-        e1rm: Math.max(...it.series.map(s => e1rm(s.carga, s.reps))),
-        repsMax: Math.max(...it.series.map(s => s.reps)),
+        cargaMax: Math.max(...it.series.map(s => num(s.carga))),
+        e1rm: Math.max(...it.series.map(s => e1rm(num(s.carga), num(s.reps)))),
+        repsMax: Math.max(...it.series.map(s => num(s.reps))),
         volume: volumeDe(it.series),
+        velMax: Math.max(...it.series.map(s => num(s.velocidade))),
+        inclMax: Math.max(...it.series.map(s => num(s.inclinacao))),
+        tempoTotal: it.series.reduce((t, s) => t + num(s.tempo), 0),
+        distancia: distanciaDe(it.series),
       });
     }
     return out.sort((a, b) => a.data - b.data);
@@ -51,7 +66,7 @@
     const r = {};
     for (const reg of [...h].sort((a, b) => a.fim - b.fim)) for (const it of reg.itens) for (const s of it.series) {
       const x = r[it.exId] ||= { carga: null, e1rm: null, reps: null };
-      const atual = { carga: s.carga, e1rm: e1rm(s.carga, s.reps), reps: s.reps };
+      const atual = { carga: num(s.carga), e1rm: e1rm(num(s.carga), num(s.reps)), reps: num(s.reps) };
       for (const k of ['carga', 'e1rm', 'reps']) {
         if (atual[k] > 0 && (!x[k] || atual[k] > x[k].valor)) x[k] = { valor: atual[k], data: reg.fim, serie: s };
       }
@@ -77,8 +92,32 @@
     if (location.hash === '#/treinar') AM().render();
   }
 
+  // Sessões antigas de esteira tinham carga/reps; converte para o formato com tempo.
+  function migrarSessaoEsteira(s) {
+    let mudou = false;
+    for (const it of s.itens || []) {
+      if (!ehEsteira(it.exId)) continue;
+      for (const serie of it.series || []) {
+        if (serie.velocidade != null) continue;
+        serie.velocidade = ''; serie.inclinacao = ''; serie.tempo = 0; serie.inicio = 0;
+        delete serie.carga; delete serie.reps; mudou = true;
+      }
+    }
+    if (mudou) salvarSessao(s);
+    return s;
+  }
+
   function novoItemSessao(it) {
     const n = Math.max(1, it.series || 3);
+    if (ehEsteira(it.id)) {
+      const alvo = String(it.reps ?? '').trim();
+      const alvoTxt = !alvo || alvo === '0' ? '10 min' : /^\d+$/.test(alvo) ? `${alvo} min` : alvo;
+      return {
+        exId: it.id, alvo: `${n} × ${alvoTxt}`, descanso: it.descanso ?? 60,
+        series: Array.from({ length: n }, () => ({ velocidade: '', inclinacao: '', tempo: 0, inicio: 0, feito: false })),
+        ...(it.biset ? { biset: it.biset } : {}),
+      };
+    }
     return {
       exId: it.id, alvo: `${n} × ${it.reps || '10'}`, descanso: it.descanso ?? 90,
       repsAlvo: parseInt(it.reps) || '',
@@ -128,6 +167,11 @@
     const s = sessao();
     const cron = $('#cron');
     if (s && cron) cron.textContent = fmtRelogio((Date.now() - s.inicio) / 1000);
+    if (s) $$('.crono-t').forEach(el => {
+      const it = s.itens[+el.dataset.i], serie = it?.series[+el.dataset.j];
+      if (serie) el.textContent = fmtRelogio(tempoSerie(serie));
+    });
+    if (s) atualizarResumo(s);
     const barra = $('#descanso');
     if (!barra) return;
     const resta = s ? (s.descansoAte - Date.now()) / 1000 : 0;
@@ -144,6 +188,7 @@
   function paginaTreinar() {
     const s = sessao();
     if (!s) return telaInicioTreino();
+    migrarSessaoEsteira(s);
     app().innerHTML = `<div id="treino-raiz"></div>`;
     const el = $('#treino-raiz');
     el.innerHTML = `
@@ -198,13 +243,28 @@
         case 'feito': {
           const j = +b.dataset.j, serie = it.series[j];
           if (!serie.feito) {
-            // Completa com os valores sugeridos se o campo estiver vazio
             const linha = b.closest('tr');
-            const ic = $('[data-campo="carga"]', linha), ir = $('[data-campo="reps"]', linha);
-            if (serie.carga === '' && ic.placeholder !== '—') serie.carga = ic.placeholder;
-            if (serie.reps === '' && ir.placeholder !== '—') serie.reps = ir.placeholder;
-            if (!num(serie.reps)) { toast('Informe as repetições'); ir.focus(); return; }
-            serie.feito = true;
+            if (ehEsteira(it.exId)) {
+              // Esteira: sem carga/reps — confere velocidade, inclinação e encerra o cronômetro
+              const iv = $('[data-campo="velocidade"]', linha), ii = $('[data-campo="inclinacao"]', linha);
+              if (serie.velocidade === '' && iv?.placeholder !== '—') serie.velocidade = iv.placeholder;
+              if (serie.inclinacao === '' && ii?.placeholder !== '—') serie.inclinacao = ii.placeholder;
+              if (!num(serie.velocidade)) { toast('Informe a velocidade'); iv?.focus(); return; }
+              if (serie.inicio) pararCrono(serie);
+              if (!serie.tempo) {
+                serie.inicio = Date.now();
+                toast('Cronômetro iniciado — toque ✓ de novo para concluir');
+                break;
+              }
+              serie.feito = true;
+            } else {
+              // Completa com os valores sugeridos se o campo estiver vazio
+              const ic = $('[data-campo="carga"]', linha), ir = $('[data-campo="reps"]', linha);
+              if (serie.carga === '' && ic.placeholder !== '—') serie.carga = ic.placeholder;
+              if (serie.reps === '' && ir.placeholder !== '—') serie.reps = ir.placeholder;
+              if (!num(serie.reps)) { toast('Informe as repetições'); ir.focus(); return; }
+              serie.feito = true;
+            }
             const p = AM().parceiroBiset(x.itens, i), outro = x.itens[p];
             if (outro && outro.series[j] && !outro.series[j].feito) {
               // Bi-set: sem descanso, vai direto para a mesma série do outro exercício
@@ -217,11 +277,19 @@
           } else serie.feito = false;
           break;
         }
+        case 'crono': {
+          const j = +b.dataset.j, serie = it.series[j];
+          if (serie.inicio) pararCrono(serie); else serie.inicio = Date.now();
+          break;
+        }
         case 'biset': if (x.itens[i + 1]) { const id = AM().novoBiset(); it.biset = id; x.itens[i + 1].biset = id; } break;
         case 'desbiset': delete it.biset; if (x.itens[i + 1]) delete x.itens[i + 1].biset; break;
         case 'mais': {
           const ult = it.series[it.series.length - 1];
-          it.series.push({ carga: ult?.carga ?? '', reps: '', feito: false }); break;
+          it.series.push(ehEsteira(it.exId)
+            ? { velocidade: ult?.velocidade ?? '', inclinacao: ult?.inclinacao ?? '', tempo: 0, inicio: 0, feito: false }
+            : { carga: ult?.carga ?? '', reps: '', feito: false });
+          break;
         }
         case 'menos': if (it.series.length > 1) it.series.pop(); break;
         case 'remover': if (!confirm(`Remover ${porId[it.exId].nome}?`)) return; x.itens.splice(i, 1); break;
@@ -261,12 +329,19 @@
     });
   }
 
-  function atualizarResumo() {
-    const s = sessao(), el = $('#sessao-resumo');
+  function atualizarResumo(s = sessao()) {
+    const el = $('#sessao-resumo');
     if (!s || !el) return;
-    let feitas = 0, total = 0, vol = 0;
-    s.itens.forEach(it => it.series.forEach(x => { total++; if (x.feito) { feitas++; vol += num(x.carga) * num(x.reps); } }));
-    el.textContent = `${feitas}/${total} séries · ${fmtN(vol, 0)} kg`;
+    let feitas = 0, total = 0, vol = 0, tempo = 0;
+    s.itens.forEach(it => it.series.forEach(x => {
+      total++;
+      if (x.feito) { feitas++; vol += num(x.carga) * num(x.reps); }
+      if (ehEsteira(it.exId)) tempo += tempoSerie(x);
+    }));
+    const partes = [`${feitas}/${total} séries`];
+    if (vol > 0) partes.push(`${fmtN(vol, 0)} kg`);
+    if (tempo > 0) partes.push(`${fmtRelogio(tempo)} na esteira`);
+    el.textContent = partes.join(' · ');
   }
 
   function blocoExercicio(it, i, papel = null, descPar = 0) {
@@ -287,7 +362,24 @@
           <button data-op="remover" data-i="${i}" title="Remover">✕</button>
         </div>
       </header>
-      <table class="series-tab">
+      ${ehEsteira(it.exId) ? `<div class="rolagem-x">
+      <table class="series-tab series-esteira">
+        <thead><tr><th>Série</th><th>Anterior</th><th>Velocidade <small>km/h</small></th><th>Inclinação <small>%</small></th><th>Tempo</th><th></th></tr></thead>
+        <tbody>${it.series.map((s, j) => {
+          const a = ant?.series[j];
+          const phV = s.velocidade === '' && j > 0 && it.series[j - 1].velocidade !== '' ? it.series[j - 1].velocidade : (a?.velocidade != null && a.velocidade !== '' ? a.velocidade : '—');
+          const phI = s.inclinacao === '' && j > 0 && it.series[j - 1].inclinacao !== '' ? it.series[j - 1].inclinacao : (a?.inclinacao != null && a.inclinacao !== '' ? a.inclinacao : '—');
+          const rodando = !!s.inicio;
+          return `<tr class="${s.feito ? 'feito' : ''}">
+            <td>${j + 1}</td>
+            <td class="muted">${a ? fmtSerie(a) : '—'}</td>
+            <td><input inputmode="decimal" data-campo="velocidade" data-i="${i}" data-j="${j}" value="${esc(s.velocidade ?? '')}" placeholder="${esc(phV)}" aria-label="Velocidade série ${j + 1}"></td>
+            <td><input inputmode="decimal" data-campo="inclinacao" data-i="${i}" data-j="${j}" value="${esc(s.inclinacao ?? '')}" placeholder="${esc(phI)}" aria-label="Inclinação série ${j + 1}"></td>
+            <td><button class="crono ${rodando ? 'rodando' : ''}" data-op="crono" data-i="${i}" data-j="${j}" title="${rodando ? 'Pausar cronômetro' : 'Iniciar cronômetro'}"><span class="crono-ic">${rodando ? '⏸' : '▶'}</span> <span class="crono-t" data-i="${i}" data-j="${j}">${fmtRelogio(tempoSerie(s))}</span></button></td>
+            <td><button class="check ${s.feito ? 'on' : ''}" data-op="feito" data-i="${i}" data-j="${j}" title="Marcar série como feita">✓</button></td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table></div>` : `<table class="series-tab">
         <thead><tr><th>Série</th><th>Anterior</th><th>kg</th><th>Reps</th><th></th></tr></thead>
         <tbody>${it.series.map((s, j) => {
           const a = ant?.series[j];
@@ -301,11 +393,12 @@
             <td><button class="check ${s.feito ? 'on' : ''}" data-op="feito" data-i="${i}" data-j="${j}" title="Marcar série como feita">✓</button></td>
           </tr>`;
         }).join('')}</tbody>
-      </table>
+      </table>`}
       <div class="acoes" style="margin:8px 0 0">
         <button class="btn btn-peq" data-op="mais" data-i="${i}">＋ Série</button>
         <button class="btn btn-peq" data-op="menos" data-i="${i}">− Série</button>
       </div>
+      ${ehEsteira(it.exId) ? '<p class="muted" style="margin:6px 0 0;font-size:12.5px">▶ inicia o cronômetro · ✓ encerra e registra o tempo</p>' : ''}
     </section>`;
   }
 
@@ -343,9 +436,13 @@
 
   function finalizar() {
     const s = sessao();
+    // Encerra cronômetros que ainda estejam correndo
+    s.itens.forEach(it => it.series.forEach(serie => { if (serie.inicio) pararCrono(serie); }));
     const itens = s.itens.map(it => ({
       exId: it.exId,
-      series: it.series.filter(x => x.feito).map(x => ({ carga: num(x.carga), reps: num(x.reps) })),
+      series: it.series.filter(x => x.feito).map(x => ehEsteira(it.exId)
+        ? { carga: 0, reps: 0, velocidade: num(x.velocidade), inclinacao: num(x.inclinacao), tempo: Math.round(num(x.tempo)) }
+        : { carga: num(x.carga), reps: num(x.reps) }),
     })).filter(it => it.series.length);
     if (!itens.length) return toast('Marque pelo menos uma série como feita (✓)');
     const pendentes = s.itens.reduce((t, it) => t + it.series.filter(x => !x.feito).length, 0);
@@ -355,6 +452,7 @@
     const antes = recordes(h);
     const prs = [];
     for (const it of itens) {
+      if (ehEsteira(it.exId)) continue; // esteira não tem recorde de carga/reps
       const r = antes[it.exId];
       if (!r) continue; // primeira vez não conta como recorde
       const cMax = Math.max(...it.series.map(x => x.carga));
@@ -395,14 +493,17 @@
   }
 
   // ---------- Histórico ----------
-  const fmtSerie = s => s.carga ? `${fmtN(s.carga)}×${s.reps}` : `${s.reps} reps`;
+  const fmtSerie = s => s.velocidade != null
+    ? `${fmtN(s.velocidade)} km/h · ${fmtN(s.inclinacao || 0)}% · ${fmtRelogio(s.tempo || 0)}`
+    : s.carga ? `${fmtN(s.carga)}×${s.reps}` : `${s.reps} reps`;
   const NOME_PR = { carga: 'Maior carga', e1rm: '1RM estimada', reps: 'Mais repetições' };
 
   function linhaHistorico(reg) {
     const dur = Math.max(1, Math.round((reg.fim - reg.inicio) / 60000));
+    const vol = volumeReg(reg), dist = distanciaReg(reg);
     return `<a class="hist-item" href="#/historico/${reg.id}">
       <div><b>${esc(reg.nome)}</b><small>${fmtData(reg.fim)} · ${fmtDur(dur)}</small></div>
-      <div class="hist-num"><span>${seriesTotais(reg)} ${seriesTotais(reg) === 1 ? 'série' : 'séries'}</span><span>${fmtN(volumeReg(reg), 0)} kg</span>
+      <div class="hist-num"><span>${seriesTotais(reg)} ${seriesTotais(reg) === 1 ? 'série' : 'séries'}</span><span>${vol > 0 ? fmtN(vol, 0) + ' kg' : dist > 0 ? fmtN(dist, 2) + ' km' : '—'}</span>
       ${reg.prs?.length ? `<span class="pr">🏆 ${reg.prs.length}</span>` : ''}</div></a>`;
   }
 
@@ -410,15 +511,22 @@
     const reg = historico().find(r => r.id === id);
     if (!reg) { app().innerHTML = '<div class="vazio">Treino não encontrado. <a href="#/progresso">Ver progresso</a></div>'; return; }
     const dur = Math.max(1, Math.round((reg.fim - reg.inicio) / 60000));
+    const vol = volumeReg(reg), dist = distanciaReg(reg), tempoCardio = tempoReg(reg);
     app().innerHTML = `
       <a class="voltar" href="#/progresso">← Progresso</a>
       <div class="cabecalho"><h1>${esc(reg.nome)}</h1><span class="contagem">${new Date(reg.fim).toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'short' })}</span></div>
       <div class="tiles">
-        ${tile('Duração', fmtDur(dur))}${tile('Séries', seriesTotais(reg))}${tile('Volume', fmtN(volumeReg(reg), 0) + ' kg')}${tile('Recordes', reg.prs?.length || 0)}
+        ${tile('Duração', fmtDur(dur))}${tile('Séries', seriesTotais(reg))}
+        ${vol > 0 ? tile('Volume', fmtN(vol, 0) + ' kg') : dist > 0 ? tile('Distância', fmtN(dist, 2) + ' km') : tile('Volume', '0 kg')}
+        ${tempoCardio > 0 ? tile('Tempo na esteira', fmtRelogio(tempoCardio)) : ''}${tile('Recordes', reg.prs?.length || 0)}
       </div>
       ${reg.prs?.length ? `<div class="cartao prs"><h3>🏆 Novos recordes</h3>${reg.prs.map(p => `
         <div>${esc(porId[p.exId]?.nome || p.exId)} — ${NOME_PR[p.tipo]}: <b>${p.tipo === 'reps' ? p.valor + ' reps' : fmtN(p.valor) + ' kg'}</b></div>`).join('')}</div>` : ''}
-      <div class="grade">${reg.itens.map(it => `
+      <div class="grade">${reg.itens.map(it => temDadosEsteira(it) ? `
+        <div class="cartao"><h3><a href="#/exercicio/${it.exId}">${esc(porId[it.exId]?.nome || it.exId)}</a></h3>
+          <table class="series-tab"><thead><tr><th>Série</th><th>Velocidade</th><th>Inclinação</th><th>Tempo</th><th>Distância</th></tr></thead>
+          <tbody>${it.series.map((s, j) => `<tr><td>${j + 1}</td><td>${fmtN(s.velocidade)} km/h</td><td>${fmtN(s.inclinacao)}%</td><td>${fmtRelogio(s.tempo || 0)}</td><td class="muted">${fmtN(distanciaSerie(s), 2)} km</td></tr>`).join('')}</tbody></table>
+        </div>` : `
         <div class="cartao"><h3><a href="#/exercicio/${it.exId}">${esc(porId[it.exId]?.nome || it.exId)}</a></h3>
           <table class="series-tab"><thead><tr><th>Série</th><th>kg</th><th>Reps</th><th>1RM est.</th></tr></thead>
           <tbody>${it.series.map((s, j) => `<tr><td>${j + 1}</td><td>${fmtN(s.carga)}</td><td>${s.reps}</td><td class="muted">${s.carga ? fmtN(e1rm(s.carga, s.reps)) : '—'}</td></tr>`).join('')}</tbody></table>
@@ -428,7 +536,10 @@
         <button class="btn" id="excluir">🗑️ Excluir registro</button>
       </div>`;
     $('#repetir').addEventListener('click', () => iniciarSessao({
-      nome: reg.nome, itens: reg.itens.map(it => ({ id: it.exId, series: it.series.length, reps: String(it.series[0].reps), descanso: 90 })),
+      nome: reg.nome, itens: reg.itens.map(it => ({
+        id: it.exId, series: it.series.length,
+        reps: ehEsteira(it.exId) ? '10 min' : String(it.series[0].reps), descanso: 90,
+      })),
     }));
     $('#excluir').addEventListener('click', () => {
       if (!confirm('Excluir este registro do histórico?')) return;
@@ -630,7 +741,7 @@
     const ofensiva = ofensivaTreino(h);
     const g = statsGamificacao(h);
     const recs = recordes(h);
-    const listaRec = Object.entries(recs).filter(([id]) => porId[id])
+    const listaRec = Object.entries(recs).filter(([id]) => porId[id] && !ehEsteira(id))
       .sort((a, b) => (b[1].e1rm?.valor || 0) - (a[1].e1rm?.valor || 0) || (b[1].reps?.valor || 0) - (a[1].reps?.valor || 0));
 
     const proxOfPct = ofensiva.prox ? Math.min(100, ofensiva.atual / ofensiva.prox[0] * 100) : 100;
@@ -1263,6 +1374,27 @@
       return;
     }
     const r = recordes()[e.id] || {};
+    if (ehEsteira(e.id) && hx.some(x => x.velMax > 0 || x.tempoTotal > 0)) {
+      const velMax = Math.max(...hx.map(x => x.velMax));
+      const inclMax = Math.max(...hx.map(x => x.inclMax));
+      const tempoTotal = hx.reduce((t, x) => t + x.tempoTotal, 0);
+      card.innerHTML = `<h3>Seu progresso</h3>
+        <div class="tiles tiles-peq">
+          ${tile('Velocidade máx.', fmtN(velMax) + ' km/h')}${tile('Inclinação máx.', fmtN(inclMax) + '%')}
+          ${tile('Tempo total', fmtRelogio(tempoTotal))}${tile('Sessões', hx.length)}
+        </div>
+        <div class="g-wrap" id="g-ex"></div>
+        <div class="hist-mini">${hx.slice(-4).reverse().map(x => `<a href="#/historico/${x.regId}">
+          <span>${fmtData(x.data, false)}</span><span class="muted">${fmtN(x.distancia, 2)} km · ${fmtRelogio(x.tempoTotal)}</span></a>`).join('')}</div>`;
+      painel.prepend(card);
+      const dados = hx.map(x => ({
+        rotulo: fmtData(x.data, false), rotuloLongo: fmtData(x.data),
+        valor: Math.round(x.distancia * 100) / 100,
+        extra: `${fmtN(x.velMax)} km/h · ${fmtN(x.inclMax)}% · ${fmtRelogio(x.tempoTotal)}`,
+      }));
+      graficoLinha($('#g-ex', card), dados, { nome: 'Distância', fmt: v => fmtN(v, 2) + ' km' });
+      return;
+    }
     const comCarga = hx.some(x => x.cargaMax > 0);
     card.innerHTML = `<h3>Seu progresso</h3>
       <div class="tiles tiles-peq">
@@ -1290,7 +1422,7 @@
     graficoLinha,
     exercicio(e, el) { montarVideo(e, el); progressoExercicio(e, el); },
     rotas: { treinar: paginaTreinar, progresso: paginaProgresso, historico: paginaHistorico, planos: paginaPlanos, config: paginaConfig },
-    _teste: { e1rm, volumeDe, volumeReg, seriesTotais, recordes, historicoExercicio, sequenciaSemanas, ofensivaTreino, statsGamificacao, inicioSemana, MARCOS_TREINO, MARCOS_PRS, MARCOS_VOLUME },
+    _teste: { e1rm, volumeDe, volumeReg, seriesTotais, recordes, historicoExercicio, sequenciaSemanas, ofensivaTreino, statsGamificacao, inicioSemana, MARCOS_TREINO, MARCOS_PRS, MARCOS_VOLUME, ehEsteira, distanciaDe, distanciaReg, tempoReg, tempoSerie },
   };
 
   // Indicador de treino em andamento na navegação
