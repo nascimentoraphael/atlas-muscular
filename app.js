@@ -38,6 +38,8 @@
 
   const estado = {
     modelo: new URLSearchParams(location.search).get('model') || ler('am.modelo', 'm'),
+    modoMapa: ler('am.modoMapa', 'basico'),
+    articulacaoAtiva: 'ombro',
     equip: new Set(ler('am.equip', [])),
     nivel: new Set(ler('am.nivel', [])),
     favoritos: new Set(ler('am.fav', [])),
@@ -46,6 +48,7 @@
     libBusca: '', libMusculo: '', libOrdem: 'nome', libTipo: '', libFav: false, libVideo: false, libSecundario: true,
   };
   if (!['m', 'f'].includes(estado.modelo)) estado.modelo = 'm';
+  if (!['basico', 'avancado', 'articulacoes'].includes(estado.modoMapa)) estado.modoMapa = 'basico';
   const salvarFiltros = () => { gravar('am.equip', [...estado.equip]); gravar('am.nivel', [...estado.nivel]); };
   const salvarGerador = () => gravar('am.gerador', estado.gerador);
 
@@ -141,7 +144,7 @@
 
   function ligarCorpos(raiz, aoClicar) {
     $$('.corpo.interativo .m', raiz).forEach(g => {
-      const ir = () => aoClicar(g.dataset.m);
+      const ir = () => aoClicar(g.dataset.m, g.dataset.pai);
       g.addEventListener('click', ir);
       g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ir(); } });
     });
@@ -160,10 +163,67 @@
   });
 
   // ---------- Páginas ----------
+  const MODOS_MAPA = [
+    { id: 'basico', titulo: 'Básico', sub: 'Grupos musculares' },
+    { id: 'avancado', titulo: 'Avançado', sub: 'Anatomia muscular detalhada' },
+    { id: 'articulacoes', titulo: 'Articulações', sub: 'Foco em articulações e movimentos' },
+  ];
+
+  function painelArticulacaoHTML(artId) {
+    const art = window.ARTICULACOES?.[artId];
+    if (!art) return '';
+    const muscSet = new Set(art.musculos);
+    const relacionados = filtrar(EXERCICIOS)
+      .filter(e => muscSet.has(e.musculo) || (e.equip === 'alongamento' && e.secundarios.some(s => muscSet.has(s))))
+      .sort((a, b) => (a.equip === 'alongamento' ? -1 : 0) - (b.equip === 'alongamento' ? -1 : 0))
+      .slice(0, 6);
+    return `
+      <div class="art-detalhe" id="painel-articulacao">
+        <div class="art-detalhe-topo">
+          <div>
+            <h3>${esc(art.nome)}</h3>
+            <span class="muted">${esc(art.tipo)}</span>
+          </div>
+          <div class="art-seletores">
+            ${Object.entries(window.ARTICULACOES).map(([id, a]) =>
+              `<button type="button" class="chip ${id === artId ? 'on' : ''}" data-art-chip="${id}">${esc(a.nome.split(' ')[0])}</button>`
+            ).join('')}
+          </div>
+        </div>
+        <div class="art-blocos">
+          <div>
+            <span class="rotulo">Movimentos principais</span>
+            <div class="art-movs">${art.movimentos.map(mv => `<span class="badge">${esc(mv)}</span>`).join('')}</div>
+          </div>
+          <div>
+            <span class="rotulo">Músculos envolvidos</span>
+            <div class="lista-musculos">
+              ${art.musculos.map(m => `<a class="chip" href="#/musculo/${m}">${esc(MUSCULOS[m].nome)}</a>`).join('')}
+            </div>
+          </div>
+        </div>
+        <p class="art-dica">💡 ${esc(art.dica)}</p>
+        ${relacionados.length ? `
+          <div class="art-exercicios">
+            <span class="rotulo">Exercícios e mobilidade relacionados</span>
+            <div class="art-ex-lista">
+              ${relacionados.map(e => `<a class="chip" href="#/exercicio/${e.id}">${EQUIPAMENTOS[e.equip].icone} ${esc(e.nome)}</a>`).join('')}
+            </div>
+          </div>` : ''}
+      </div>`;
+  }
+
   function paginaInicio() {
     const contar = m => filtrar(EXERCICIOS).filter(e => e.musculo === m).length;
     const nVideos = new Set(Object.keys(window.VIDEOS_PRONTOS || {}).map(k => k.split('|')[0])).size;
     const nTreinos = ler('am.historico', []).length;
+    const modo = estado.modoMapa;
+    const dicaPadrao = modo === 'avancado'
+      ? 'Passe o cursor ou clique em uma região anatômica para ver os exercícios.'
+      : modo === 'articulacoes'
+        ? 'Clique em uma articulação para explorar movimentos e músculos envolvidos.'
+        : 'Clique em um músculo para ver os exercícios.';
+
     app.innerHTML = `
       <section class="hero">
         <div class="hero-txt">
@@ -184,11 +244,21 @@
       </section>
       <div class="home">
         <section class="mapa">
-          <div class="mapa-corpos">
-            <figure>${corpoSVG('frente', estado.modelo, { interativo: true })}<figcaption>Frente</figcaption></figure>
-            <figure>${corpoSVG('costas', estado.modelo, { interativo: true })}<figcaption>Costas</figcaption></figure>
+          <div class="mapa-topo">
+            <div class="seletor-modo-mapa" role="tablist" aria-label="Modo de visualização do atlas">
+              ${MODOS_MAPA.map(m => `
+                <button type="button" role="tab" aria-selected="${modo === m.id}" data-modo-mapa="${m.id}" class="${modo === m.id ? 'ativo' : ''}">
+                  <strong>${m.titulo}</strong>
+                  <span>${m.sub}</span>
+                </button>`).join('')}
+            </div>
           </div>
-          <p class="dica-mapa">Clique em um músculo para ver os exercícios.</p>
+          <div class="mapa-corpos">
+            <figure>${corpoSVG('frente', estado.modelo, { interativo: true, modo, articulacao: estado.articulacaoAtiva })}<figcaption>Frente</figcaption></figure>
+            <figure>${corpoSVG('costas', estado.modelo, { interativo: true, modo, articulacao: estado.articulacaoAtiva })}<figcaption>Costas</figcaption></figure>
+          </div>
+          <p class="dica-mapa" id="mapa-foco">${dicaPadrao}</p>
+          ${modo === 'articulacoes' ? painelArticulacaoHTML(estado.articulacaoAtiva) : ''}
         </section>
         <aside class="painel">
           ${painelFiltros()}
@@ -200,18 +270,65 @@
           </div>
         </aside>
       </div>`;
-    ligarCorpos(app, m => (location.hash = `#/musculo/${m}`));
+
+    $$('[data-modo-mapa]', app).forEach(b => b.addEventListener('click', () => {
+      estado.modoMapa = b.dataset.modoMapa;
+      gravar('am.modoMapa', estado.modoMapa);
+      paginaInicio();
+    }));
+
+    const focoEl = $('#mapa-foco', app);
+    if (modo === 'articulacoes') {
+      const selecionarArt = id => {
+        estado.articulacaoAtiva = id;
+        paginaInicio();
+      };
+      $$('.corpo.interativo .art', app).forEach(g => {
+        const id = g.dataset.j;
+        g.addEventListener('click', () => selecionarArt(id));
+        g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selecionarArt(id); } });
+        g.addEventListener('mouseenter', () => {
+          $$(`.corpo .art[data-j="${id}"]`, app).forEach(x => x.classList.add('hover'));
+          const info = window.ARTICULACOES?.[id];
+          if (info && focoEl) focoEl.innerHTML = `<b>${esc(info.nome)}</b> · ${esc(info.movimentos.slice(0, 3).join(', '))}`;
+        });
+        g.addEventListener('mouseleave', () => {
+          $$('.corpo .art.hover', app).forEach(x => x.classList.remove('hover'));
+          if (focoEl) focoEl.textContent = dicaPadrao;
+        });
+      });
+      $$('[data-art-chip]', app).forEach(b => b.addEventListener('click', () => selecionarArt(b.dataset.artChip)));
+    } else {
+      ligarCorpos(app, (m, pai) => {
+        location.hash = pai ? `#/musculo/${pai}/${m}` : `#/musculo/${m}`;
+      });
+      // Hover: destaca o mesmo músculo nas duas vistas e exibe o foco anatômico
+      $$('.corpo .m', app).forEach(g => {
+        g.addEventListener('mouseenter', () => {
+          const id = g.dataset.m;
+          $$(`.corpo .m[data-m="${id}"]`, app).forEach(x => x.classList.add('sel'));
+          if (!focoEl) return;
+          if (modo === 'avancado') {
+            const det = window.ANATOMIA_DETALHADA?.[id];
+            if (det) focoEl.innerHTML = `<b>${esc(det.nome)}</b> · ${esc(det.funcao)}`;
+          } else {
+            const m = MUSCULOS[id];
+            if (m) focoEl.innerHTML = `<b>${esc(m.nome)}</b> · ${contar(id)} exercícios`;
+          }
+        });
+        g.addEventListener('mouseleave', () => {
+          $$('.corpo .m.sel', app).forEach(x => x.classList.remove('sel'));
+          if (focoEl) focoEl.textContent = dicaPadrao;
+        });
+      });
+    }
     ligarFiltros(app, paginaInicio);
-    // Hover: destaca o mesmo músculo nas duas vistas
-    $$('.corpo .m', app).forEach(g => {
-      g.addEventListener('mouseenter', () => $$(`.corpo .m[data-m="${g.dataset.m}"]`, app).forEach(x => x.classList.add('sel')));
-      g.addEventListener('mouseleave', () => $$('.corpo .m.sel', app).forEach(x => x.classList.remove('sel')));
-    });
   }
 
-  function paginaMusculo(id) {
+  function paginaMusculo(id, sub) {
     const m = MUSCULOS[id];
     if (!m) return pagina404();
+    const det = sub && window.ANATOMIA_DETALHADA?.[sub]?.pai === id ? window.ANATOMIA_DETALHADA[sub] : null;
     const lista = filtrar(EXERCICIOS).filter(e => e.musculo === id);
     const total = EXERCICIOS.filter(e => e.musculo === id).length;
     const vistas = m.vista;
@@ -223,17 +340,25 @@
             <h1>${m.nome}</h1>
             <span class="contagem">${lista.length} de ${total} exercícios</span>
           </div>
+          ${det ? `<div class="cartao foco-anatomico">
+            <div><b>Foco anatômico:</b> ${esc(det.nome)} <span class="muted">— ${esc(det.funcao)}</span></div>
+            <a class="btn btn-peq" href="#/musculo/${id}">Ver grupo completo</a>
+          </div>` : ''}
           ${grade(lista, 'Nenhum exercício para este músculo com os filtros atuais. <br><button class="btn btn-peq" data-limpar-tudo>Limpar filtros</button>')}
         </section>
         <aside class="painel">
           <div class="cartao"><div class="minis">
-            ${vistas.map(v => corpoSVG(v, estado.modelo, { primario: [id], interativo: true })).join('')}
+            ${vistas.map(v => corpoSVG(v, estado.modelo, det
+              ? { modo: 'avancado', primario: [sub], interativo: true }
+              : { primario: [id], interativo: true })).join('')}
           </div></div>
           ${painelFiltros()}
         </aside>
       </div>`;
-    ligarCorpos(app, mm => (location.hash = `#/musculo/${mm}`));
-    ligarFiltros(app, () => paginaMusculo(id));
+    ligarCorpos(app, (mm, pai) => {
+      location.hash = pai ? `#/musculo/${pai}/${mm}` : `#/musculo/${mm}`;
+    });
+    ligarFiltros(app, () => paginaMusculo(id, sub));
     $('[data-limpar-tudo]', app)?.addEventListener('click', () => { estado.equip.clear(); estado.nivel.clear(); salvarFiltros(); render(); });
   }
 
@@ -792,7 +917,7 @@
   }
 
   function render() {
-    const [, rota = '', param] = (location.hash.replace(/^#/, '') || '/').split('/');
+    const [, rota = '', param, subParam] = (location.hash.replace(/^#/, '') || '/').split('/');
     const mapaRota = { '': 'inicio', musculo: 'inicio', exercicio: 'exercicios', exercicios: 'exercicios', gerador: 'gerador', treinos: 'treinos', favoritos: 'favoritos', sobre: 'sobre', config: 'sobre', conta: 'conta', perfil: 'conta', treinar: 'treinar', progresso: 'progresso', historico: 'progresso', planos: 'planos', ia: 'ia', medidas: 'medidas', dieta: 'dieta' };
     $$('.lateral nav a').forEach(a => a.classList.toggle('ativo', a.dataset.rota === mapaRota[rota]));
 
@@ -814,9 +939,10 @@
     }
 
     const p = param && decodeURIComponent(param);
+    const sub = subParam && decodeURIComponent(subParam);
     switch (rota) {
       case '': paginaInicio(); break;
-      case 'musculo': paginaMusculo(p); break;
+      case 'musculo': paginaMusculo(p, sub); break;
       case 'exercicio': paginaExercicio(p); break;
       case 'exercicios': paginaExercicios(); break;
       case 'gerador': paginaGerador(); break;

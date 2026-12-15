@@ -88,4 +88,8 @@ button, a, .chip, .segmentado button { touch-action: manipulation; }
   .descanso span { font-size: 13px; }
   .descanso b { font-size: 20px; min-width: 48px; }
   .descanso button { flex: 1 1 0; min-width: 0; min-height: 38px; padding: 4px 6px; font-size: 14px; }
+
+  /* Seletor de modos do mapa e painel de articulações */
+  .seletor-modo-mapa { grid-template-columns: 1fr; gap: 4px; }
+  .art-blocos { grid-template-columns: 1fr; }
 }

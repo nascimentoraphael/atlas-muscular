@@ -87,25 +87,43 @@ main { padding: 24px; flex: 1; outline: none; }
 .mapa-corpos figcaption { color: var(--txt2); font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 6px; font-weight: 700; }
 .dica-mapa { text-align: center; color: var(--txt2); font-size: 14px; margin: 8px 0 0; position: relative; }
 
-/* Avatar / mapa corporal (estilo clean, inspirado em mapas musculares modernos) */
+/* Avatar / mapa corporal (estilo anatômico inspirado no MuscleWiki) */
+.mapa-topo { position: relative; margin-bottom: 12px; }
+.seletor-modo-mapa {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  background: var(--sup2); padding: 5px; border-radius: 14px; border: 1px solid var(--borda);
+}
+.seletor-modo-mapa button {
+  border: 0; background: transparent; color: var(--txt); text-align: left;
+  padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 2px;
+  transition: background .16s ease, box-shadow .16s ease, color .16s ease;
+}
+.seletor-modo-mapa button strong { font-size: 13px; font-weight: 700; line-height: 1.2; }
+.seletor-modo-mapa button span { font-size: 11px; color: var(--txt2); line-height: 1.25; }
+.seletor-modo-mapa button:hover:not(.ativo) { background: color-mix(in srgb, var(--txt) 6%, transparent); }
+.seletor-modo-mapa button.ativo {
+  background: var(--sup); color: var(--acento);
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+.seletor-modo-mapa button.ativo span { color: var(--txt); opacity: .85; }
+
 .corpo { width: 100%; max-height: 70vh; display: block; }
 .corpo .avatar-sombra { fill: #000; opacity: .07; }
-.corpo .avatar-base path { fill: #e7eaee; stroke: none; }
-.corpo .avatar-contorno path { stroke: #b9c2ce; stroke-width: .9; stroke-linejoin: round; }
-.corpo .avatar-cabelo { fill: #c8ced8; opacity: .85; }
-.corpo .avatar-face path { stroke: #aeb8c5; stroke-width: 1; }
-.corpo .avatar-face circle { fill: #aeb8c5; }
-[data-tema="escuro"] .corpo .avatar-base path { fill: #2a3342; }
-[data-tema="escuro"] .corpo .avatar-contorno path { stroke: #5f6b7d; }
-[data-tema="escuro"] .corpo .avatar-cabelo { fill: #4e596a; }
-[data-tema="escuro"] .corpo .avatar-face path { stroke: #7b8798; }
-[data-tema="escuro"] .corpo .avatar-face circle { fill: #7b8798; }
+.corpo .avatar-base path { fill: #e9ecf1; stroke: none; }
+.corpo .avatar-contorno path { stroke: #b4becb; stroke-width: .95; stroke-linejoin: round; stroke-linecap: round; }
+.corpo .avatar-cabelo { fill: #c6cdd8; opacity: .9; }
+.corpo .avatar-detalhe path, .corpo .avatar-detalhe circle { stroke: #c1cad6; stroke-width: .75; stroke-linecap: round; }
+[data-tema="escuro"] .corpo .avatar-base path { fill: #283242; }
+[data-tema="escuro"] .corpo .avatar-contorno path { stroke: #5a677a; }
+[data-tema="escuro"] .corpo .avatar-cabelo { fill: #4a5669; }
+[data-tema="escuro"] .corpo .avatar-detalhe path, [data-tema="escuro"] .corpo .avatar-detalhe circle { stroke: #4e5b6e; }
 
 /* músculos */
-.corpo .m path { fill: #d7dce3; stroke: #9aa5b3; stroke-width: .8; transition: fill .16s ease, stroke .16s ease, filter .16s ease; }
-.corpo .m path.linha { fill: none; stroke: #aeb8c5; stroke-width: .8; opacity: 1; }
-[data-tema="escuro"] .corpo .m path { fill: #3a4556; stroke: #6a778a; }
-[data-tema="escuro"] .corpo .m path.linha { stroke: #7a8698; }
+.corpo .m path { fill: #d5dbe4; stroke: #94a0b0; stroke-width: .75; stroke-linejoin: round; transition: fill .16s ease, stroke .16s ease, filter .16s ease; }
+.corpo .m path.linha { fill: none; stroke: #aab5c4; stroke-width: .65; opacity: .85; pointer-events: none; }
+[data-tema="escuro"] .corpo .m path { fill: #384457; stroke: #637186; }
+[data-tema="escuro"] .corpo .m path.linha { stroke: #768499; }
 .corpo .m.sec path:not(.linha) { fill: color-mix(in srgb, var(--acento) 28%, #fff); stroke: color-mix(in srgb, var(--acento) 45%, #888); }
 [data-tema="escuro"] .corpo .m.sec path:not(.linha) { fill: color-mix(in srgb, var(--acento) 28%, #2a3342); stroke: color-mix(in srgb, var(--acento) 45%, #6a778a); }
 .corpo .m.prim path:not(.linha), .corpo .m.sel path:not(.linha) { fill: var(--acento); stroke: color-mix(in srgb, var(--acento) 75%, #000); filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--acento) 30%, transparent)); }
@@ -114,6 +132,39 @@ main { padding: 24px; flex: 1; outline: none; }
 .corpo.interativo .m.prim:hover path:not(.linha), .corpo.interativo .m.sel:hover path:not(.linha),
 .corpo.interativo .m.prim:focus-visible path:not(.linha), .corpo.interativo .m.sel:focus-visible path:not(.linha) { fill: var(--acento2); }
 .corpo.interativo .m:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+/* modo articulações */
+.corpo.modo-articulacoes .musculos-fantasma { opacity: .55; }
+.corpo .art { cursor: pointer; outline: none; }
+.corpo .art .art-arco { fill: none; stroke: var(--acento); stroke-width: .9; stroke-dasharray: 4 2.5; opacity: .45; transition: opacity .16s ease, transform .16s ease; }
+.corpo .art .art-anel { fill: color-mix(in srgb, var(--sup) 85%, transparent); stroke: var(--acento); stroke-width: 1.6; transition: fill .16s ease, stroke-width .16s ease; }
+.corpo .art .art-centro { fill: var(--acento); transition: fill .16s ease; }
+.corpo .art.hover .art-arco, .corpo .art:hover .art-arco, .corpo .art.sel .art-arco { opacity: 1; }
+.corpo .art.hover .art-anel, .corpo .art:hover .art-anel { fill: color-mix(in srgb, var(--acento) 25%, var(--sup)); }
+.corpo .art.sel .art-anel { fill: var(--acento); stroke: #fff; stroke-width: 2; filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--acento) 55%, transparent)); }
+.corpo .art.sel .art-centro { fill: #fff; }
+.corpo .art:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+
+.art-detalhe {
+  position: relative; margin-top: 16px; padding: 16px; border-radius: 14px;
+  background: var(--sup); border: 1px solid var(--borda);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.art-detalhe-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.art-detalhe-topo h3 { margin: 0 0 2px; font-size: 17px; }
+.art-seletores { display: flex; flex-wrap: wrap; gap: 6px; }
+.art-seletores .chip { padding: 4px 9px; font-size: 12px; }
+.art-blocos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.art-blocos .rotulo, .art-exercicios .rotulo { display: block; font-size: 12px; font-weight: 700; color: var(--txt2); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+.art-movs { display: flex; flex-wrap: wrap; gap: 6px; }
+.art-dica { margin: 0; font-size: 13px; color: var(--txt2); background: var(--sup2); padding: 9px 12px; border-radius: 10px; }
+.art-ex-lista { display: flex; flex-wrap: wrap; gap: 6px; }
+.art-ex-lista a { text-decoration: none; }
+
+.foco-anatomico {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 16px; border-left: 3px solid var(--acento);
+}
 
 .painel { display: flex; flex-direction: column; gap: 16px; }
 .cartao { background: var(--sup); border-radius: var(--raio); box-shadow: var(--sombra); padding: 16px; }
