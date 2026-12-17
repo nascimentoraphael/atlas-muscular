@@ -116,6 +116,7 @@ const BUSCA = {
   'postura-da-crianca': 'postura da criança yoga balasana',
   'cachorro-olhando-para-baixo': 'postura cachorro olhando para baixo yoga adho mukha',
   'crucifixo-no-cabo': 'crucifixo crossover na polia peitoral',
+  'crossover-na-polia-baixa': 'crossover polia baixa peitoral inferior',
   'abdominal-crunch': 'abdominal supra crunch no chão',
   'remada-sentada-no-cabo': 'remada baixa sentada triângulo polia',
   'alongamento-de-posteriores-sentado': 'alongamento posterior de coxa sentado',

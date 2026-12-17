@@ -16864,5 +16864,80 @@
     "fem": false
    }
   ]
+ },
+ "crossover-na-polia-baixa|m": {
+  "ts": 1797506092143,
+  "refeito": true,
+  "itens": [
+   {
+    "id": "EpUOIQFVQ6g",
+    "titulo": "execução correta do crossover na polia baixa #musculação #academia #fitness #gym #treino",
+    "canal": "GABRIEL RAMOS",
+    "dur": 35,
+    "views": 52802,
+    "nota": 92.8,
+    "fem": false
+   },
+   {
+    "id": "SVVydit3uSw",
+    "titulo": "Como fazer o crossover na polia baixa",
+    "canal": "Thiago Gallina | Treinador",
+    "dur": 233,
+    "views": 739,
+    "nota": 88.2,
+    "fem": false
+   },
+   {
+    "id": "xyQxz4C_AVs",
+    "titulo": "COMO FAZER CROSSOVER COM A POLIA BAIXA PARA PEITORAL",
+    "canal": "Gabriel Tejada ",
+    "dur": 51,
+    "views": 2508,
+    "nota": 81.5,
+    "fem": false
+   },
+   {
+    "id": "cmN0z0b5SXc",
+    "titulo": "Como executar o exercício Cross Over Polia Baixa corretamente",
+    "canal": "Diego Cavalli",
+    "dur": 50,
+    "views": 87252,
+    "nota": 76.7,
+    "fem": false
+   }
+  ]
+ },
+ "crossover-na-polia-baixa|f": {
+  "ts": 1797506092145,
+  "refeito": true,
+  "itens": [
+   {
+    "id": "9DUSfRWyc08",
+    "titulo": "Crucifixo na polia baixa #academia #treino",
+    "canal": "Isabella Duarte Personal Online ",
+    "dur": 56,
+    "views": 23780,
+    "nota": 71.3,
+    "fem": true
+   },
+   {
+    "id": "SVVydit3uSw",
+    "titulo": "Como fazer o crossover na polia baixa",
+    "canal": "Thiago Gallina | Treinador",
+    "dur": 233,
+    "views": 739,
+    "nota": 70.2,
+    "fem": false
+   },
+   {
+    "id": "EpUOIQFVQ6g",
+    "titulo": "execução correta do crossover na polia baixa #musculação #academia #fitness #gym #treino",
+    "canal": "GABRIEL RAMOS",
+    "dur": 35,
+    "views": 52802,
+    "nota": 62.8,
+    "fem": false
+   }
+  ]
  }
 }
